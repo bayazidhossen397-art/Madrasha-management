@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>মাদ্রাসা ব্যবস্থাপনা v50</title>
+<title>Madrasa Management v50</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{-webkit-user-select:text;user-select:text}
@@ -79,31 +79,29 @@ h2{font-size:21px;margin:7px 0 12px}
 </head>
 <body>
 <header>
-  <h1>মাদ্রাসা ব্যবস্থাপনা v50</h1>
-  <p id="statusText">তৈরি আছে — প্রয়োজন অনুযায়ী সেকশন বেছে নিন</p>
+  <h1>Madrasa Management v50</h1>
+  <p id="statusText">Ready - Select a section</p>
 </header>
 
 <main>
-  <!-- হোম স্ক্রিন -->
   <section id="home" class="screen active">
-    <h2>মূল মেনু</h2>
-    <p class="sub">যেকোনো একটি অপশন নির্বাচন করুন। আপনার পরিবর্তন লোকাল স্টোরেজে সংরক্ষিত হবে।</p>
+    <h2>Main Menu</h2>
+    <p class="sub">Choose an option below. Your changes are saved in browser storage.</p>
     <div class="menu">
-      <button type="button" onclick="openSheet('student','শিক্ষার্থী তালিকা')">শিক্ষার্থী তালিকা</button>
-      <button type="button" onclick="openSheet('examfee','পরীক্ষার ফি হিসাব')">পরীক্ষার ফি হিসাব</button>
-      <button type="button" onclick="openSheet('salary','বেতন / মাসিক হিসাব')">বেতন / মাসিক হিসাব</button>
-      <button type="button" onclick="openSheet('result','পরীক্ষার ফলাফল (রেজাল্ট)')">পরীক্ষার ফলাফল (রেজাল্ট)</button>
-      <button type="button" onclick="openRoutine()">ক্লাস ও পরীক্ষার রুটিন</button>
-      <button type="button" onclick="openAdmit()">প্রবেশপত্র (Admit Card)</button>
-      <button type="button" onclick="openQuestion()">প্রশ্নপত্র তৈরি</button>
+      <button type="button" onclick="openSheet('student','Student List')">Student List</button>
+      <button type="button" onclick="openSheet('examfee','Exam Fee')">Exam Fee</button>
+      <button type="button" onclick="openSheet('salary','Monthly / Salary')">Monthly / Salary</button>
+      <button type="button" onclick="openSheet('result','Exam Result')">Exam Result</button>
+      <button type="button" onclick="openRoutine()">Class & Exam Routine</button>
+      <button type="button" onclick="openAdmit()">Admit Card</button>
+      <button type="button" onclick="openQuestion()">Question Paper</button>
     </div>
   </section>
 
-  <!-- ডাইনামিক কনটেন্ট স্ক্রিন -->
   <section id="content" class="screen">
     <div class="no-print">
-      <button type="button" class="back" onclick="goHome()">← মূল মেনুতে ফিরুন</button>
-      <button type="button" class="action" onclick="window.print()">প্রিন্ট / PDF</button>
+      <button type="button" class="back" onclick="goHome()">Back to Menu</button>
+      <button type="button" class="action" onclick="window.print()">Print / PDF</button>
     </div>
     <div id="viewContainer"></div>
   </section>
@@ -112,48 +110,48 @@ h2{font-size:21px;margin:7px 0 12px}
 <script>
 const STORAGE_KEY = 'madrasa_app_v50_data_v1';
 const CLASS_LIST = [
-  'নাজেরা / হিফজ বিভাগ',
-  'নূরানি / প্রথম শ্রেণি',
-  'দ্বিতীয় শ্রেণি',
-  'তৃতীয় শ্রেণি',
-  'চতুর্থ শ্রেণি',
-  'পঞ্চম শ্রেণি'
+  'Nazera / Hifz',
+  'Noorani / Class 1',
+  'Class 2',
+  'Class 3',
+  'Class 4',
+  'Class 5'
 ];
 
 let appData = loadData();
 
 function defaultData() {
   return {
-    institutionName: 'দারুল উলুম মডেল মাদ্রাসা',
-    institutionAddress: 'নড়াইল সদর, খুলনা বিভাগ',
+    institutionName: 'Darul Ulum Model Madrasa',
+    institutionAddress: 'Narail, Khulna',
     sheets: {},
     routine: {
-      examName: 'বার্ষিক পরীক্ষা',
-      days: ['শনিবার', 'রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার'],
-      periods: ['১ম পিরিয়ড', '২য় পিরিয়ড', '৩য় পিরিয়ড', '৪র্থ পিরিয়ড'],
+      examName: 'Annual Exam',
+      days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      periods: ['Period 1', 'Period 2', 'Period 3', 'Period 4'],
       grid: {},
-      rules: '১. পরীক্ষা শুরুর ১৫ মিনিট আগে হলে উপস্থিত হতে হবে।\n২. প্রবেশপত্র সাথে আনা বাধ্যতামূলক।'
+      rules: '1. Arrive 15 minutes before exam starts.\n2. Admit card is mandatory.'
     },
     admit: {
-      school: 'দারুল উলুম মডেল মাদ্রাসা',
-      address: 'নড়াইল সদর, খুলনা বিভাগ',
-      exam: 'বার্ষিক পরীক্ষা',
-      className: 'পঞ্চম শ্রেণি',
+      school: 'Darul Ulum Model Madrasa',
+      address: 'Narail, Khulna',
+      exam: 'Annual Exam',
+      className: 'Class 5',
       studentName: '',
       fatherName: '',
       rollNo: '',
       dakhilaNo: '',
       village: '',
-      session: '২০২৬'
+      session: '2026'
     },
     question: {
-      school: 'দারুল উলুম মডেল মাদ্রাসা',
-      address: 'নড়াইল সদর, খুলনা বিভাগ',
-      subject: 'আরবি / কুরআন মাজিদ',
-      className: 'পঞ্চম শ্রেণি',
-      time: '২ ঘণ্টা ৩০ মিনিট',
-      marks: '১০০',
-      body: '১। যেকোনো ৫টি প্রশ্নের উত্তর দাও: (৫ × ১০ = ৫০)\n(ক) ...\n(খ) ...'
+      school: 'Darul Ulum Model Madrasa',
+      address: 'Narail, Khulna',
+      subject: 'Arabic / Quran',
+      className: 'Class 5',
+      time: '2 Hours 30 Minutes',
+      marks: '100',
+      body: '1. Answer any 5 questions:\n(a) ...\n(b) ...'
     }
   };
 }
@@ -172,7 +170,7 @@ function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     const st = document.getElementById('statusText');
-    if (st) st.textContent = 'সংরক্ষিত হয়েছে (' + new Date().toLocaleTimeString('bn-BD') + ')';
+    if (st) st.textContent = 'Saved (' + new Date().toLocaleTimeString() + ')';
   } catch (e) {}
 }
 
@@ -240,8 +238,8 @@ function renderSheetTable(type, title, cls) {
   const rows = getRows(type, cls);
   const area = document.getElementById('sheetArea');
   const isMoney = (type === 'examfee' || type === 'salary');
-  const labelA = type === 'result' ? 'বিষয়-১' : (isMoney ? 'নির্ধারিত' : 'দাখিলা');
-  const labelB = type === 'result' ? 'বিষয়-২' : (isMoney ? 'জমা' : 'মন্তব্য');
+  const labelA = type === 'result' ? 'Subject 1' : (isMoney ? 'Due' : 'ID No');
+  const labelB = type === 'result' ? 'Subject 2' : (isMoney ? 'Paid' : 'Remarks');
 
   let sumA = 0, sumB = 0;
   rows.forEach(r => {
@@ -252,21 +250,21 @@ function renderSheetTable(type, title, cls) {
   area.innerHTML = `
     <div class="print-only">
       <h3>${esc(appData.institutionName)}</h3>
-      <h4>${esc(title)} — ${esc(cls)}</h4>
+      <h4>${esc(title)} - ${esc(cls)}</h4>
     </div>
     <h3>${esc(title)} (${esc(cls)})</h3>
     <div class="actions no-print">
-      <button type="button" class="action" onclick="addSheetRow('${esc(type)}','${esc(title)}','${esc(cls)}')">+ নতুন সারি যোগ করুন</button>
-      <button type="button" class="action" onclick="saveData()">সংরক্ষণ করুন</button>
+      <button type="button" class="action" onclick="addSheetRow('${esc(type)}','${esc(title)}','${esc(cls)}')">+ Add Row</button>
+      <button type="button" class="action" onclick="saveData()">Save</button>
     </div>
     <div class="sheet-wrap">
       <table class="sheet">
         <thead>
           <tr>
-            <th class="center">রোল</th>
-            <th class="namecol">নাম</th>
-            <th class="fathercol">পিতার নাম</th>
-            <th class="villagecol">ঠিকানা / গ্রাম</th>
+            <th class="center">Roll</th>
+            <th class="namecol">Name</th>
+            <th class="fathercol">Father Name</th>
+            <th class="villagecol">Address</th>
             <th class="${isMoney ? 'moneycol' : 'center'}">${esc(labelA)}</th>
             <th class="${isMoney ? 'moneycol' : 'center'}">${esc(labelB)}</th>
           </tr>
@@ -283,7 +281,7 @@ function renderSheetTable(type, title, cls) {
             </tr>
           `).join('')}
           <tr class="totalrow">
-            <td colspan="4" class="center">মোট</td>
+            <td colspan="4" class="center">Total</td>
             <td class="center" id="sumA">${isMoney ? sumA : ''}</td>
             <td class="center" id="sumB">${isMoney ? sumB : ''}</td>
           </tr>
@@ -329,15 +327,15 @@ function openRoutine() {
   showScreen('content');
   const r = appData.routine;
   document.getElementById('viewContainer').innerHTML = `
-    <h2>ক্লাস ও পরীক্ষার রুটিন</h2>
+    <h2>Class & Exam Routine</h2>
     <div class="card">
       <div class="question-meta-grid">
         <div class="question-meta-row">
-          <label>মাদ্রাসার নাম:</label>
+          <label>Institution:</label>
           <input value="${esc(appData.institutionName)}" oninput="appData.institutionName=this.value;saveData()">
         </div>
         <div class="question-meta-row">
-          <label>পরীক্ষা / শিরোনাম:</label>
+          <label>Exam / Title:</label>
           <input value="${esc(r.examName)}" oninput="appData.routine.examName=this.value;saveData()">
         </div>
       </div>
@@ -345,7 +343,7 @@ function openRoutine() {
         <table class="sheet">
           <thead>
             <tr>
-              <th>বার / দিন</th>
+              <th>Day</th>
               ${r.periods.map(p => `<th>${esc(p)}</th>`).join('')}
             </tr>
           </thead>
@@ -364,7 +362,7 @@ function openRoutine() {
         </table>
       </div>
       <div style="margin-top:12px">
-        <label style="font-weight:700;display:block;margin-bottom:6px">নির্দেশনা / নিয়মাবলি:</label>
+        <label style="font-weight:700;display:block;margin-bottom:6px">Rules / Instructions:</label>
         <textarea style="width:100%;min-height:110px;padding:8px;border:1px solid #777" oninput="appData.routine.rules=this.value;saveData()">${esc(r.rules)}</textarea>
       </div>
     </div>
@@ -375,42 +373,42 @@ function openAdmit() {
   showScreen('content');
   const a = appData.admit;
   document.getElementById('viewContainer').innerHTML = `
-    <h2>প্রবেশপত্র (Admit Card)</h2>
+    <h2>Admit Card</h2>
     <div class="admit-reference-card" id="admitCard">
       <div class="admit-ref-school">
         <textarea id="admitSchoolName" rows="1" oninput="appData.admit.school=this.value;saveData()">${esc(a.school)}</textarea>
         <textarea id="admitAddress" rows="1" oninput="appData.admit.address=this.value;saveData()">${esc(a.address)}</textarea>
-        <div class="admit-ref-title">প্রবেশপত্র</div>
+        <div class="admit-ref-title">Admit Card</div>
       </div>
       <div class="admit-ref-fields">
         <div class="field-row">
-          <label>পরীক্ষা:</label>
+          <label>Exam:</label>
           <input value="${esc(a.exam)}" oninput="appData.admit.exam=this.value;saveData()">
         </div>
         <div class="field-row">
-          <label>জামাত / শ্রেণি:</label>
+          <label>Class:</label>
           <input value="${esc(a.className)}" oninput="appData.admit.className=this.value;saveData()">
         </div>
         <div class="field-row">
-          <label>শিক্ষার্থীর নাম:</label>
+          <label>Student Name:</label>
           <input value="${esc(a.studentName)}" oninput="appData.admit.studentName=this.value;saveData()">
         </div>
         <div class="field-row">
-          <label>পিতার নাম:</label>
+          <label>Father Name:</label>
           <input value="${esc(a.fatherName)}" oninput="appData.admit.fatherName=this.value;saveData()">
         </div>
         <div class="field-row">
-          <label>রোল নম্বর:</label>
+          <label>Roll No:</label>
           <input value="${esc(a.rollNo)}" oninput="appData.admit.rollNo=this.value;saveData()">
         </div>
         <div class="field-row">
-          <label>দাখিলা / শিক্ষাবর্ষ:</label>
+          <label>Session / ID:</label>
           <input value="${esc(a.dakhilaNo || a.session)}" oninput="appData.admit.dakhilaNo=this.value;saveData()">
         </div>
       </div>
       <div class="admit-ref-signatures">
-        <div>পরীক্ষা নিয়ন্ত্রক</div>
-        <div>মুহতামিম / অধ্যক্ষ</div>
+        <div>Controller of Exams</div>
+        <div>Principal</div>
       </div>
     </div>
   `;
@@ -420,25 +418,25 @@ function openQuestion() {
   showScreen('content');
   const q = appData.question;
   document.getElementById('viewContainer').innerHTML = `
-    <h2>প্রশ্নপত্র তৈরি</h2>
+    <h2>Question Paper</h2>
     <div class="question-head">
       <input class="question-school" value="${esc(q.school)}" oninput="appData.question.school=this.value;saveData()">
       <input class="question-address" value="${esc(q.address)}" oninput="appData.question.address=this.value;saveData()">
       <div class="question-meta-grid">
         <div class="question-meta-row">
-          <label>জামাত / শ্রেণি:</label>
+          <label>Class:</label>
           <input value="${esc(q.className)}" oninput="appData.question.className=this.value;saveData()">
         </div>
         <div class="question-meta-row">
-          <label>বিষয়:</label>
+          <label>Subject:</label>
           <input value="${esc(q.subject)}" oninput="appData.question.subject=this.value;saveData()">
         </div>
         <div class="question-meta-row">
-          <label>সময়:</label>
+          <label>Time:</label>
           <input value="${esc(q.time)}" oninput="appData.question.time=this.value;saveData()">
         </div>
         <div class="question-meta-row">
-          <label>পূর্ণমান:</label>
+          <label>Marks:</label>
           <input value="${esc(q.marks)}" oninput="appData.question.marks=this.value;saveData()">
         </div>
       </div>

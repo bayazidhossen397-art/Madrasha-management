@@ -89,6 +89,16 @@ h3{font-size:18px;margin:10px 0 8px}
 .dakhila-suggest-item:hover{background:#eef6f2}
 .num-en{font-variant-numeric:lining-nums}
 .print-only{display:none}
+
+/* পিডিএফ ভিউয়ার মোডাল */
+#pdfViewerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;flex-direction:column}
+#pdfViewerModal.open{display:flex}
+.pdf-viewer-bar{background:#14543f;color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pdf-viewer-bar button{padding:7px 12px;border:1px solid #fff;background:#fff;color:#111;border-radius:3px;font-weight:700;cursor:pointer}
+.pdf-viewer-body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pdf-page-img{max-width:100%;width:794px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,0.4);border-radius:2px}
+.pdf-frame{width:100%;height:100%;border:0;background:#fff}
+
 @media(max-width:680px){
   header h1{font-size:22px}
   .menu,.classes{grid-template-columns:repeat(2,1fr);gap:8px}
@@ -98,21 +108,24 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 textarea{resize:none}
 .print-val-only{display:none;white-space:pre-line;word-break:break-word}
-body.pdf-preview-mode{background:#fff}
-body.pdf-preview-mode .no-print,
-body.pdf-preview-mode .dakhila-suggest-box{display:none!important}
-body.pdf-preview-mode .print-only{display:block!important;text-align:center;margin-bottom:6px}
-body.pdf-preview-mode .sheet-wrap{overflow:visible!important;border:1.5px solid #000!important}
-body.pdf-preview-mode .sheet,
-body.pdf-preview-mode .sheet.wide-sheet{width:100%!important;min-width:100%!important;table-layout:fixed!important}
-body.pdf-preview-mode .sheet th,
-body.pdf-preview-mode .sheet td{height:24px!important;min-height:24px!important;padding:2px 2px!important;font-size:9.5px!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
-body.pdf-preview-mode .sheet input,
-body.pdf-preview-mode .sheet textarea{min-height:18px!important;height:18px!important;padding:0 1px!important;font-size:9.5px!important}
+
+body.pdf-capture-mode{background:#fff}
+body.pdf-capture-mode .no-print,
+body.pdf-capture-mode .dakhila-suggest-box,
+body.pdf-capture-mode #pdfViewerModal{display:none!important}
+body.pdf-capture-mode .print-only{display:block!important;text-align:center;margin-bottom:6px}
+body.pdf-capture-mode .sheet-wrap{overflow:visible!important;border:1.5px solid #000!important}
+body.pdf-capture-mode .sheet,
+body.pdf-capture-mode .sheet.wide-sheet{width:100%!important;min-width:100%!important;table-layout:fixed!important}
+body.pdf-capture-mode .sheet th,
+body.pdf-capture-mode .sheet td{height:24px!important;min-height:24px!important;padding:2px 2px!important;font-size:9.5px!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+body.pdf-capture-mode .sheet input,
+body.pdf-capture-mode .sheet textarea{min-height:18px!important;height:18px!important;padding:0 1px!important;font-size:9.5px!important}
+
 @page{size:A4;margin:8mm}
 @media print{
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box{display:none!important}
+  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,#pdfViewerModal{display:none!important}
   main{padding:0;max-width:none;width:100%}
   .screen.active{display:block!important}
   .print-only{display:block!important;text-align:center;margin-bottom:6px}
@@ -185,8 +198,19 @@ body.pdf-preview-mode .sheet textarea{min-height:18px!important;height:18px!impo
   </section>
 </main>
 
+<div id="pdfViewerModal" class="no-print">
+  <div class="pdf-viewer-bar">
+    <span id="pdfViewerTitle" style="font-weight:800;font-size:15px">📄 পিডিএফ পৃষ্ঠা প্রিভিউ</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" onclick="window.print()">🖨️ প্রিন্ট / সেভ PDF</button>
+      <button type="button" onclick="closePdfViewer()">✖️ বন্ধ করুন</button>
+    </div>
+  </div>
+  <div id="pdfViewerBody" class="pdf-viewer-body"></div>
+</div>
+
 <script>
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.3';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -554,53 +578,91 @@ function deleteSavedArchiveItem(idx) {
   openSavedFilesHub();
 }
 
+function closePdfViewer() {
+  const modal = document.getElementById('pdfViewerModal');
+  const body = document.getElementById('pdfViewerBody');
+  if (modal) modal.classList.remove('open');
+  if (body) body.innerHTML = '';
+}
+
 async function exportPdfAndShare() {
-  const { targetId, fileName } = currentPdfContext;
+  const { targetId, sectionLabel } = currentPdfContext;
   const el = document.getElementById(targetId);
-  if (!el) {
+  const modal = document.getElementById('pdfViewerModal');
+  const viewerBody = document.getElementById('pdfViewerBody');
+  const viewerTitle = document.getElementById('pdfViewerTitle');
+
+  if (!el || !modal || !viewerBody) {
     window.print();
     return;
   }
-  const safeName = (fileName || 'madrasa-document') + '.pdf';
 
-  document.body.classList.add('pdf-preview-mode');
-  await new Promise(r => setTimeout(r, 120));
+  if (viewerTitle) {
+    viewerTitle.textContent = `📄 ${sectionLabel || 'পিডিএফ'} — পরিপূর্ণ পৃষ্ঠা`;
+  }
+  viewerBody.innerHTML = `<div style="color:#fff;font-size:16px;font-weight:700;padding:24px">পরিপূর্ণ পৃষ্ঠা পিডিএফ হিসেবে তৈরি হচ্ছে...</div>`;
+  modal.classList.add('open');
+
+  document.body.classList.add('pdf-capture-mode');
+  await new Promise(r => setTimeout(r, 150));
 
   try {
     if (typeof html2pdf === 'function') {
       const opt = {
-        margin: 8,
-        filename: safeName,
+        margin: 6,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
           scale: 2,
           useCORS: true,
+          scrollX: 0,
           scrollY: 0,
-          windowWidth: el.scrollWidth || document.documentElement.scrollWidth
+          windowWidth: Math.max(el.scrollWidth, document.documentElement.scrollWidth, 900)
         },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       const worker = html2pdf().set(opt).from(el);
+      const pdfDoc = await worker.toPdf().get('pdf');
+      const totalPages = pdfDoc.internal.getNumberOfPages();
       const pdfBlob = await worker.outputPdf('blob');
       const blobUrl = URL.createObjectURL(pdfBlob);
 
-      const win = window.open(blobUrl, '_blank');
-      if (!win) {
-        location.href = blobUrl;
-      }
+      viewerBody.innerHTML = '';
+
+      // PDF iframe ভিউয়ার ও সম্পূর্ণ পৃষ্ঠা প্রিভিউ
+      const frame = document.createElement('iframe');
+      frame.className = 'pdf-frame';
+      frame.src = blobUrl + '#view=FitH';
+      frame.style.minHeight = '75vh';
+      viewerBody.appendChild(frame);
+
+      // নিচে প্রতিটি পৃষ্ঠার পরিপূর্ণ ঝকঝকে প্রিভিউ কার্ডও দেখানো হবে যাতে সব ব্রাউজার/ওয়েবভিউতে নিশ্চিতভাবে দেখা যায়
+      const infoBanner = document.createElement('div');
+      infoBanner.style.cssText = 'background:#fff;padding:8px 14px;border-radius:3px;font-weight:700;font-size:14px';
+      infoBanner.textContent = `মোট পৃষ্ঠা: ${toBnDigits(totalPages)} টি (ডাউনলোড করা হয়নি — সরাসরি প্রিভিউ মোড)`;
+      viewerBody.appendChild(infoBanner);
+
+      const canvas = await worker.toCanvas().get('canvas');
+      const pageImg = document.createElement('img');
+      pageImg.className = 'pdf-page-img';
+      pageImg.src = canvas.toDataURL('image/jpeg', 0.95);
+      pageImg.alt = 'পরিপূর্ণ পৃষ্ঠা পিডিএফ';
+      viewerBody.appendChild(pageImg);
 
       setTimeout(() => {
         URL.revokeObjectURL(blobUrl);
-      }, 60000);
+      }, 120000);
       return;
     }
-  } catch (e) {}
-  finally {
-    document.body.classList.remove('pdf-preview-mode');
+  } catch (e) {
+    viewerBody.innerHTML = `<div style="color:#fff;padding:20px">পিডিএফ প্রিভিউ লোড করা যায়নি, প্রিন্ট ডায়ালগ খোলা হচ্ছে...</div>`;
+    setTimeout(() => {
+      closePdfViewer();
+      window.print();
+    }, 600);
+  } finally {
+    document.body.classList.remove('pdf-capture-mode');
   }
-
-  window.print();
 }
 
 function esc(str) {
@@ -2157,7 +2219,7 @@ async function checkOnlineAutoUpdate() {
     const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '2.2';
+    const localVer = localVerMatch ? localVerMatch[1] : '2.3';
     if (remoteVer && remoteVer !== localVer) {
       const st = document.getElementById('statusText');
       if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';

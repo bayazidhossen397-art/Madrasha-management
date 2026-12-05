@@ -98,6 +98,17 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 textarea{resize:none}
 .print-val-only{display:none;white-space:pre-line;word-break:break-word}
+body.pdf-preview-mode{background:#fff}
+body.pdf-preview-mode .no-print,
+body.pdf-preview-mode .dakhila-suggest-box{display:none!important}
+body.pdf-preview-mode .print-only{display:block!important;text-align:center;margin-bottom:6px}
+body.pdf-preview-mode .sheet-wrap{overflow:visible!important;border:1.5px solid #000!important}
+body.pdf-preview-mode .sheet,
+body.pdf-preview-mode .sheet.wide-sheet{width:100%!important;min-width:100%!important;table-layout:fixed!important}
+body.pdf-preview-mode .sheet th,
+body.pdf-preview-mode .sheet td{height:24px!important;min-height:24px!important;padding:2px 2px!important;font-size:9.5px!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+body.pdf-preview-mode .sheet input,
+body.pdf-preview-mode .sheet textarea{min-height:18px!important;height:18px!important;padding:0 1px!important;font-size:9.5px!important}
 @page{size:A4;margin:8mm}
 @media print{
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -175,7 +186,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.2';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -551,35 +562,44 @@ async function exportPdfAndShare() {
     return;
   }
   const safeName = (fileName || 'madrasa-document') + '.pdf';
-  if (typeof html2pdf === 'function') {
-    const opt = {
-      margin: 8,
-      filename: safeName,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    };
-    try {
+
+  document.body.classList.add('pdf-preview-mode');
+  await new Promise(r => setTimeout(r, 120));
+
+  try {
+    if (typeof html2pdf === 'function') {
+      const opt = {
+        margin: 8,
+        filename: safeName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          scrollY: 0,
+          windowWidth: el.scrollWidth || document.documentElement.scrollWidth
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
       const worker = html2pdf().set(opt).from(el);
       const pdfBlob = await worker.outputPdf('blob');
-      const url = URL.createObjectURL(pdfBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = safeName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      const blobUrl = URL.createObjectURL(pdfBlob);
 
-      const file = new File([pdfBlob], safeName, { type: 'application/pdf' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: safeName,
-          files: [file]
-        });
+      const win = window.open(blobUrl, '_blank');
+      if (!win) {
+        location.href = blobUrl;
       }
+
+      setTimeout(() => {
+        URL.revokeObjectURL(blobUrl);
+      }, 60000);
       return;
-    } catch (e) {}
+    }
+  } catch (e) {}
+  finally {
+    document.body.classList.remove('pdf-preview-mode');
   }
+
   window.print();
 }
 
@@ -2137,7 +2157,7 @@ async function checkOnlineAutoUpdate() {
     const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '2.1';
+    const localVer = localVerMatch ? localVerMatch[1] : '2.2';
     if (remoteVer && remoteVer !== localVer) {
       const st = document.getElementById('statusText');
       if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';

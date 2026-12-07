@@ -26,18 +26,18 @@ h3{font-size:18px;margin:10px 0 8px}
 .classes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
 .classes button{padding:13px 8px;background:#fff;border:1px solid #333;border-radius:3px;font-size:15px;cursor:pointer;font-weight:700;line-height:1.3;text-align:center}
 .classes button:hover,.classes button.active-cls{background:#14543f;color:#fff}
-.sheet-wrap{overflow-x:auto;overflow-y:visible;background:#fff;border:1.5px solid #111;margin-top:8px}
+.sheet-wrap{overflow-x:auto;overflow-y:visible;background:#fff;border:1px solid #333;margin-top:6px}
 .sheet{border-collapse:collapse;width:100%;table-layout:fixed}
 .sheet.wide-sheet{width:max-content;min-width:100%;table-layout:auto}
-.sheet th,.sheet td{border:1px solid #111;padding:2px 4px;height:28px;vertical-align:middle;word-break:break-word;font-size:13.5px}
-.sheet th{background:#eee;font-weight:700;text-align:center;padding:4px 3px;font-size:12.5px}
-.sheet input,.sheet textarea{width:100%;border:0;outline:0;background:transparent;font:inherit;padding:2px 3px;min-height:20px;height:22px}
+.sheet th,.sheet td{border:1px solid #333;padding:2px 3px;height:26px;vertical-align:middle;word-break:break-word;font-size:12.5px}
+.sheet th{background:#eee;font-weight:700;text-align:center;padding:3px 2px;font-size:12px}
+.sheet input,.sheet textarea{width:100%;border:0;outline:0;background:transparent;font:inherit;padding:1px 2px;min-height:18px;height:20px}
 .sheet input:focus,.sheet textarea:focus{background:#fff4a8}
 .center{text-align:center}
 .totalrow td{font-weight:700;background:#eee}
 .words-box{margin-top:8px;padding:10px 12px;background:#fff;border:1px solid #333;border-radius:3px;font-size:15px;font-weight:700}
-.actions{margin:11px 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.card{background:#fff;border:1px solid #333;padding:14px;margin-bottom:14px;border-radius:3px}
+.actions{margin:10px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card{background:#fff;border:1px solid #333;padding:12px;margin-bottom:12px;border-radius:3px}
 .field-block{margin-bottom:12px}
 .field-block label{display:block;font-weight:700;margin-bottom:5px;font-size:15px}
 .field-block textarea,.field-block input,.field-block select{width:100%;padding:8px 10px;border:1px solid #666;border-radius:3px;font-size:15px;background:#fff}
@@ -104,48 +104,40 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 .dakhila-error-banner.show{display:block}
 
-.calendar-date-input{
+.routine-date-only-input{
   width:100%;
-  min-width:118px;
-  border:1px solid #aaa !important;
-  border-radius:3px;
-  background:#fff !important;
-  padding:2px 4px !important;
-  font-size:12.5px !important;
-  height:25px !important;
-  cursor:pointer;
-}
-.auto-weekday-badge{
-  margin-top:3px;
+  border:0;
+  border-bottom:1px dotted #999;
+  background:transparent;
   font-size:12px;
-  font-weight:800;
-  color:#0b397e;
+  padding:1px 2px;
+  height:20px;
   text-align:center;
-  min-height:18px;
 }
 
 .routine-table th.routine-cls-col,
 .routine-table td.routine-cls-col{
-  min-width:1.5in;
-  width:1.5in;
+  min-width:105px;
+  width:105px;
 }
 .routine-table th.routine-cls-col input.routine-cls-edit{
-  font-weight:800;
+  font-weight:700;
   text-align:center;
-  height:24px;
-  font-size:13px;
+  height:18px;
+  font-size:11.5px;
   border-bottom:1px dashed #888;
 }
 .routine-del-cls-btn{
-  margin-top:4px;
-  padding:2px 6px;
-  font-size:11px;
+  margin-top:2px;
+  padding:1px 4px;
+  font-size:10px;
   background:#fff;
   color:#b00020;
   border:1px solid #b00020;
   border-radius:2px;
   cursor:pointer;
   font-weight:700;
+  line-height:1.2;
 }
 .routine-del-cls-btn:hover{
   background:#b00020;
@@ -154,10 +146,10 @@ h3{font-size:18px;margin:10px 0 8px}
 .routine-table td.routine-cls-col textarea.routine-sub-textarea{
   display:block;
   width:100%;
-  min-height:42px;
-  line-height:1.4;
-  padding:4px;
-  font-size:13px;
+  min-height:24px;
+  line-height:1.25;
+  padding:1px 2px;
+  font-size:11.5px;
   white-space:pre-wrap;
   word-break:break-word;
   overflow-wrap:break-word;
@@ -166,8 +158,8 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 .routine-table td.routine-period-col,
 .routine-table th.routine-period-col{
-  min-width:1.35in;
-  width:1.35in;
+  min-width:95px;
+  width:95px;
 }
 
 .student-master-table th,
@@ -205,9 +197,28 @@ textarea{resize:none}
   }
   *{box-shadow:none!important}
   header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.dakhila-error-banner,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
+
+  select,input[type="date"]{
+    -webkit-appearance:none!important;
+    -moz-appearance:none!important;
+    appearance:none!important;
+    background-image:none!important;
+    border:none!important;
+  }
+  select::-ms-expand{display:none!important}
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="date"]::-webkit-inner-spin-button,
+  input[type="date"]::-webkit-clear-button{
+    display:none!important;
+    -webkit-appearance:none!important;
+    opacity:0!important;
+    width:0!important;
+    height:0!important;
+  }
+
   main{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
   .screen.active{display:block!important;width:100%!important}
-  .print-only{display:block!important;text-align:center;margin-bottom:6px}
+  .print-only{display:block!important;text-align:center;margin-bottom:4px}
   .q-print-line{display:block!important}
   .question-head{border:none!important;padding:4px 0!important}
   .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
@@ -217,9 +228,9 @@ textarea{resize:none}
     display:block!important;
     text-align:center!important;
     width:100%!important;
-    margin-bottom:6px!important;
-    padding-bottom:4px!important;
-    border-bottom:1.5px solid #000!important;
+    margin-bottom:4px!important;
+    padding-bottom:2px!important;
+    border-bottom:1px solid #333!important;
   }
   .card{
     border:none!important;
@@ -229,7 +240,7 @@ textarea{resize:none}
   }
   .sheet-wrap{
     overflow:visible!important;
-    border:1px solid #000!important;
+    border:none!important;
     width:100%!important;
     margin:0!important;
   }
@@ -237,15 +248,16 @@ textarea{resize:none}
     width:100%!important;
     min-width:100%!important;
     max-width:100%!important;
-    table-layout:fixed!important;
+    table-layout:auto!important;
     border-collapse:collapse!important;
+    border:1px solid #333!important;
   }
   .sheet th,.sheet td{
     height:auto!important;
-    min-height:20px!important;
-    padding:2px 2px!important;
-    font-size:8.5px!important;
-    border:1px solid #000!important;
+    min-height:16px!important;
+    padding:1.5px 2px!important;
+    font-size:7.5px!important;
+    border:1px solid #333!important;
     white-space:normal!important;
     word-break:break-word!important;
     overflow-wrap:break-word!important;
@@ -258,24 +270,26 @@ textarea{resize:none}
     width:auto!important;
   }
   .sheet input{
-    min-height:15px!important;
-    height:15px!important;
+    min-height:13px!important;
+    height:13px!important;
     padding:0 1px!important;
-    font-size:8.5px!important;
+    font-size:7.5px!important;
     border:none!important;
+    background:transparent!important;
   }
   .sheet textarea{
     display:block!important;
     width:100%!important;
     height:auto!important;
-    min-height:20px!important;
-    padding:1px 2px!important;
-    font-size:8.5px!important;
-    line-height:1.25!important;
+    min-height:15px!important;
+    padding:0 1px!important;
+    font-size:7.5px!important;
+    line-height:1.2!important;
     white-space:pre-wrap!important;
     word-break:break-word!important;
     overflow:visible!important;
     border:none!important;
+    background:transparent!important;
   }
   .admit-reference-card{border:2.5px solid #08254f;outline:1px solid #c39a3a;outline-offset:-5px;break-inside:avoid;page-break-inside:avoid}
   .admit-ref-school input,.admit-ref-school textarea,.admit-ref-fields input,.admit-ref-fields select{border:none!important;background:transparent!important;padding:1px 4px!important}
@@ -344,7 +358,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '2.8';
+const APP_VERSION = '3.0';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -363,7 +377,6 @@ const JAMAT_CLASSES = [
   'ইফতা বিভাগ'
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
-const BANGLA_WEEKDAYS = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 
 function keepScrollPosition(fn) {
   const y = window.scrollY;
@@ -449,45 +462,6 @@ function numberToBanglaWords(num) {
   if (num > 0) parts.push(chunk(num));
 
   return parts.join(' ').trim() + ' টাকা মাত্র';
-}
-
-function detectWeekdayFromDateText(dateStr) {
-  const s = toEnDigits(dateStr || '').trim();
-  if (!s) return '';
-
-  let m = s.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
-  if (m) {
-    const year = parseInt(m[1], 10);
-    const month = parseInt(m[2], 10) - 1;
-    const day = parseInt(m[3], 10);
-    const dt = new Date(year, month, day);
-    if (dt.getFullYear() === year && dt.getMonth() === month && dt.getDate() === day) {
-      return BANGLA_WEEKDAYS[dt.getDay()];
-    }
-  }
-
-  m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-  if (m) {
-    const day = parseInt(m[1], 10);
-    const month = parseInt(m[2], 10) - 1;
-    const year = parseInt(m[3], 10);
-    const dt = new Date(year, month, day);
-    if (dt.getFullYear() === year && dt.getMonth() === month && dt.getDate() === day) {
-      return BANGLA_WEEKDAYS[dt.getDay()];
-    }
-  }
-
-  return '';
-}
-
-function renderCalendarDateField(inputId, badgeId, value, onChangeExpr) {
-  const weekday = detectWeekdayFromDateText(value);
-  return `
-    <div>
-      <input type="date" id="${inputId}" class="calendar-date-input num-en" value="${esc(value || '')}" onchange="${onChangeExpr}">
-      <div id="${badgeId}" class="auto-weekday-badge">${esc(weekday || '')}</div>
-    </div>
-  `;
 }
 
 function getDynamicYears() {
@@ -620,14 +594,14 @@ function normalizeRoutineData(r, key) {
   if (!Array.isArray(r.periods)) r.periods = [];
   r.periods = r.periods.map((p, idx) => {
     if (key === 'exam') {
-      if (typeof p === 'string') return { date: '', day: '' };
-      return { date: p?.date || '', day: p?.day || '' };
+      if (typeof p === 'string') return { date: p, day: '' };
+      return { date: p?.date || '', day: '' };
     } else {
       if (typeof p === 'string') return { label: p, time: '', date: '' };
       return {
         label: p?.label || `${toBnDigits(idx + 1)}ম ঘণ্টা`,
         time: p?.time || '',
-        date: p?.date || ''
+        date: ''
       };
     }
   });
@@ -758,10 +732,10 @@ function renderWatermarkHtml() {
 
 function renderInstHeaderHtml() {
   return `
-    <div class="inst-print-header" style="text-align:center;margin-bottom:8px">
-      ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" style="max-height:66px;margin:0 auto 4px;display:block">` : ''}
-      <div style="font-size:19px;font-weight:900;color:#0b397e;line-height:1.25">${esc(appData.institutionName)}</div>
-      <div style="font-size:13.5px;font-weight:700;color:#17663c;margin-top:2px;line-height:1.2">${esc(appData.institutionAddress)}</div>
+    <div class="inst-print-header" style="text-align:center;margin-bottom:6px">
+      ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" style="max-height:54px;margin:0 auto 3px;display:block">` : ''}
+      <div style="font-size:18px;font-weight:900;color:#0b397e;line-height:1.2">${esc(appData.institutionName)}</div>
+      <div style="font-size:13px;font-weight:700;color:#17663c;margin-top:2px;line-height:1.2">${esc(appData.institutionAddress)}</div>
     </div>
   `;
 }
@@ -783,15 +757,14 @@ function triggerInstantPdfSave() {
   autoResizeAllRoutineTextareas();
   setTimeout(() => {
     window.print();
-  }, 60);
+  }, 50);
 }
 
 function setTopBar(backHtml) {
   const bar = document.getElementById('topBarControls');
   bar.innerHTML = `
     ${backHtml}
-    <button type="button" class="action" onclick="triggerInstantPdfSave()">🖨️ প্রিন্ট</button>
-    <button type="button" class="action" onclick="triggerInstantPdfSave()">📄 পিডিএফ</button>
+    <button type="button" class="action" onclick="triggerInstantPdfSave()">🖨️ প্রিন্ট / পিডিএফ</button>
   `;
 }
 
@@ -1469,11 +1442,11 @@ function removeSheetRow(type, title, cls) {
   }
 }
 
-/* ---------------- পরীক্ষার রুটিন ও ক্লাস রুটিন (স্ক্রল লক সহ শুধু টেবিল আপডেট) ---------------- */
+/* ---------------- পরীক্ষার রুটিন ও ক্লাস রুটিন ---------------- */
 function autoResizeTextarea(ta) {
   if (!ta) return;
   ta.style.height = 'auto';
-  ta.style.height = Math.max(42, ta.scrollHeight) + 'px';
+  ta.style.height = Math.max(24, ta.scrollHeight) + 'px';
 }
 
 function autoResizeAllRoutineTextareas() {
@@ -1493,8 +1466,8 @@ function renderRoutineGridOnly(key, title) {
         <table class="sheet wide-sheet routine-table">
           <thead>
             <tr>
-              <th style="width:46px">ক্রমিক</th>
-              <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও তারিখ'}</th>
+              <th style="width:38px">ক্রমিক</th>
+              <th class="routine-period-col">${key === 'exam' ? 'তারিখ' : 'ঘণ্টা ও সময়'}</th>
               ${visibleClasses.map(c => `
                 <th class="routine-cls-col">
                   <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
@@ -1509,13 +1482,13 @@ function renderRoutineGridOnly(key, title) {
                 return `
                   <tr>
                     <td class="center num-en">${pi + 1}</td>
-                    <td class="routine-period-col" style="padding:4px;height:auto">
-                      ${renderCalendarDateField(`rt_ex_date_${pi}`, `rt_ex_day_${pi}`, p.date, `onRoutineExamDateChange(${pi}, this.value)`)}
+                    <td class="routine-period-col" style="padding:2px;height:auto">
+                      <input type="text" placeholder="তারিখ লিখুন" class="routine-date-only-input num-en" value="${esc(p.date || '')}" oninput="appData.routines.exam.periods[${pi}].date=this.value;saveData()">
                     </td>
                     ${visibleClasses.map(c => {
                       const cellKey = pi + '_' + c;
                       const val = r.grid[cellKey] || '';
-                      return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
+                      return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
                     }).join('')}
                   </tr>
                 `;
@@ -1523,17 +1496,14 @@ function renderRoutineGridOnly(key, title) {
                 return `
                   <tr>
                     <td class="center num-en">${pi + 1}</td>
-                    <td class="routine-period-col" style="padding:4px;height:auto">
-                      <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:21px">
-                      <input placeholder="সময় (যেমন: ৯:০০ - ৯:৪৫)" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:11.5px;color:#333;height:20px;margin-top:2px">
-                      <div style="margin-top:3px">
-                        ${renderCalendarDateField(`rt_cl_date_${pi}`, `rt_cl_day_${pi}`, p.date, `onRoutineClassDateChange(${pi}, this.value)`)}
-                      </div>
+                    <td class="routine-period-col" style="padding:2px;height:auto">
+                      <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:18px;font-size:11.5px">
+                      <input placeholder="সময়" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:11px;color:#333;height:17px;margin-top:1px">
                     </td>
                     ${visibleClasses.map(c => {
                       const cellKey = pi + '_' + c;
                       const val = r.grid[cellKey] || '';
-                      return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
+                      return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
                     }).join('')}
                   </tr>
                 `;
@@ -1543,7 +1513,7 @@ function renderRoutineGridOnly(key, title) {
         </table>
       </div>
     `;
-    setTimeout(autoResizeAllRoutineTextareas, 20);
+    setTimeout(autoResizeAllRoutineTextareas, 15);
   });
 }
 
@@ -1565,10 +1535,9 @@ function openRoutine(key, title) {
       <button type="button" class="action" onclick="removeRoutinePeriod('${esc(key)}','${esc(title)}')">- ${key === 'exam' ? 'তারিখ কমান' : 'ঘণ্টা কমান'}</button>
       <button type="button" class="action" onclick="restoreExcludedRoutineClasses('${esc(key)}','${esc(title)}')">+ শ্রেণী যোগ করুন</button>
       <button type="button" class="action" onclick="excludeLastRoutineClass('${esc(key)}','${esc(title)}')">- শেষ শ্রেণী বাদ দিন</button>
-      <button type="button" class="action" onclick="triggerInstantPdfSave()">🖨️ প্রিন্ট</button>
     </div>
 
-    <div class="card" style="margin-bottom:10px">
+    <div class="card" style="margin-bottom:8px">
       ${renderInstHeaderHtml()}
       <div class="question-meta-grid no-print">
         <div class="question-meta-row">
@@ -1594,9 +1563,9 @@ function openRoutine(key, title) {
         </div>
       </div>
 
-      <div class="routine-sub-heading-print-hide" style="text-align:center;margin:8px 0;font-weight:800">
-        <div style="font-size:15px"><span id="rtExamLabel">${key === 'exam' ? esc(r.examType) : esc(title)}</span></div>
-        <div style="font-size:13px"><span id="rtArLabel">${esc(r.arabicYear)}</span> / <span id="rtEnLabel">${esc(r.englishYear)}</span></div>
+      <div style="text-align:center;margin:6px 0;font-weight:800">
+        <div style="font-size:14px"><span id="rtExamLabel">${key === 'exam' ? esc(r.examType) : esc(title)}</span></div>
+        <div style="font-size:12px"><span id="rtArLabel">${esc(r.arabicYear)}</span> / <span id="rtEnLabel">${esc(r.englishYear)}</span></div>
       </div>
     </div>
 
@@ -1604,9 +1573,9 @@ function openRoutine(key, title) {
       ${renderWatermarkHtml()}
       <div style="position:relative;z-index:1">
         <div id="routineTableHolder"></div>
-        <div style="margin-top:12px">
-          <label style="font-weight:700;display:block;margin-bottom:6px">নির্দেশনা / নিয়মাবলি:</label>
-          <textarea style="width:100%;min-height:95px;padding:8px;border:1px solid #777;background:transparent" oninput="appData.routines['${key}'].rules=this.value;saveData()">${esc(r.rules)}</textarea>
+        <div style="margin-top:8px">
+          <label style="font-weight:700;display:block;margin-bottom:4px;font-size:13px">নির্দেশনা / নিয়মাবলি:</label>
+          <textarea style="width:100%;min-height:60px;padding:6px;border:1px solid #333;background:transparent;font-size:12.5px" oninput="appData.routines['${key}'].rules=this.value;saveData()">${esc(r.rules)}</textarea>
         </div>
       </div>
     </div>
@@ -1635,27 +1604,6 @@ function renameRoutineClass(key, oldName, newName) {
     }
   }
   r.grid = newGrid;
-  saveData();
-}
-
-function onRoutineExamDateChange(pi, val) {
-  const r = appData.routines.exam;
-  if (!r.periods[pi]) return;
-  r.periods[pi].date = val;
-  const detected = detectWeekdayFromDateText(val);
-  r.periods[pi].day = detected;
-  const dayEl = document.getElementById(`rt_ex_day_${pi}`);
-  if (dayEl) dayEl.textContent = detected;
-  saveData();
-}
-
-function onRoutineClassDateChange(pi, val) {
-  const r = appData.routines.class;
-  if (!r.periods[pi]) return;
-  r.periods[pi].date = val;
-  const detected = detectWeekdayFromDateText(val);
-  const dayEl = document.getElementById(`rt_cl_day_${pi}`);
-  if (dayEl) dayEl.textContent = detected;
   saveData();
 }
 
@@ -1839,8 +1787,8 @@ function openPersonalResult() {
             <input id="pr_village" value="${esc(pr.village)}" oninput="appData.personalResult.village=this.value;saveData()">
           </div>
           <div class="field-row">
-            <label>তারিখ ও বার:</label>
-            ${renderCalendarDateField('pr_date', 'pr_day', pr.resultDate || '', `appData.personalResult.resultDate=this.value;document.getElementById('pr_day').textContent=detectWeekdayFromDateText(this.value);saveData()`)}
+            <label>তারিখ:</label>
+            <input type="text" class="num-en" value="${esc(pr.resultDate || '')}" oninput="appData.personalResult.resultDate=this.value;saveData()">
           </div>
         </div>
 
@@ -2087,7 +2035,7 @@ function openSingleAdmit() {
           </div>
           <div class="field-row">
             <label>পরীক্ষার তারিখ:</label>
-            ${renderCalendarDateField('single_exam_date', 'single_exam_day', a.examDate || '', `appData.admit.examDate=this.value;document.getElementById('single_exam_day').textContent=detectWeekdayFromDateText(this.value);saveData()`)}
+            <input type="text" class="num-en" value="${esc(a.examDate || '')}" oninput="appData.admit.examDate=this.value;saveData()">
           </div>
         </div>
 
@@ -2431,8 +2379,8 @@ function openQuestion() {
               <input value="${esc(q.time)}" oninput="appData.question.time=this.value;saveData()">
             </div>
             <div class="question-meta-row">
-              <label>তারিখ ও বার:</label>
-              ${renderCalendarDateField('q_exam_date', 'q_exam_day', q.examDate || '', `appData.question.examDate=this.value;document.getElementById('q_exam_day').textContent=detectWeekdayFromDateText(this.value);saveData()`)}
+              <label>তারিখ:</label>
+              <input type="text" class="num-en" value="${esc(q.examDate || '')}" oninput="appData.question.examDate=this.value;saveData()">
             </div>
           </div>
           <div class="q-print-line"></div>
@@ -2660,7 +2608,7 @@ async function checkOnlineAutoUpdate() {
     const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '2.8';
+    const localVer = localVerMatch ? localVerMatch[1] : '3.0';
     if (remoteVer && remoteVer !== localVer) {
       const st = document.getElementById('statusText');
       if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';

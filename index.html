@@ -91,23 +91,66 @@ h3{font-size:18px;margin:10px 0 8px}
 .print-only{display:none}
 .q-print-line{display:none;border-bottom:2px solid #111;margin:8px 0 12px}
 
+/* তারিখ ক্যালেন্ডার ইনপুট ও অটো বার */
+.calendar-date-input{
+  width:100%;
+  min-width:118px;
+  border:1px solid #aaa !important;
+  border-radius:3px;
+  background:#fff !important;
+  padding:2px 4px !important;
+  font-size:12.5px !important;
+  height:25px !important;
+  cursor:pointer;
+}
+.auto-weekday-badge{
+  margin-top:3px;
+  font-size:12px;
+  font-weight:800;
+  color:#0b397e;
+  text-align:center;
+  min-height:18px;
+}
+
 /* রুটিন কলাম ও ঘর ১.৫ ইঞ্চি */
 .routine-table th.routine-cls-col,
 .routine-table td.routine-cls-col{
   min-width:1.5in;
   width:1.5in;
 }
-.routine-table td.routine-cls-col input{
+.routine-table th.routine-cls-col input.routine-cls-edit{
+  font-weight:800;
+  text-align:center;
+  height:24px;
+  font-size:13px;
+  border-bottom:1px dashed #888;
+}
+.routine-del-cls-btn{
+  margin-top:4px;
+  padding:2px 6px;
+  font-size:11px;
+  background:#fff;
+  color:#b00020;
+  border:1px solid #b00020;
+  border-radius:2px;
+  cursor:pointer;
+  font-weight:700;
+}
+.routine-del-cls-btn:hover{
+  background:#b00020;
+  color:#fff;
+}
+.routine-table td.routine-cls-col input.routine-sub-input{
   height:auto;
-  min-height:32px;
+  min-height:34px;
   line-height:1.4;
   white-space:normal;
   word-break:break-word;
 }
 .routine-table td.routine-period-col,
 .routine-table th.routine-period-col{
-  min-width:1.3in;
-  width:1.3in;
+  min-width:1.35in;
+  width:1.35in;
 }
 
 /* সকল ছাত্র-ছাত্রীর তথ্য: অন্যান্য ফাইলের মতো কম্প্যাক্ট ঘর + কার নাম্বার ১ ইঞ্চি */
@@ -147,7 +190,8 @@ body.pdf-capture-mode .no-print,
 body.pdf-capture-mode .dakhila-suggest-box,
 body.pdf-capture-mode #pdfViewerModal,
 body.pdf-capture-mode .screen-heading-print-hide,
-body.pdf-capture-mode .routine-sub-heading-print-hide{display:none!important}
+body.pdf-capture-mode .routine-sub-heading-print-hide,
+body.pdf-capture-mode .routine-del-cls-btn{display:none!important}
 body.pdf-capture-mode .print-only{display:block!important;text-align:center;margin-bottom:6px}
 body.pdf-capture-mode .q-print-line{display:block!important}
 body.pdf-capture-mode .question-head input,
@@ -163,7 +207,7 @@ body.pdf-capture-mode .sheet textarea{min-height:18px!important;height:18px!impo
 @page{size:A4;margin:8mm}
 @media print{
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,#pdfViewerModal,.screen-heading-print-hide,.routine-sub-heading-print-hide{display:none!important}
+  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,#pdfViewerModal,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
   main{padding:0;max-width:none;width:100%}
   .screen.active{display:block!important}
   .print-only{display:block!important;text-align:center;margin-bottom:6px}
@@ -252,7 +296,7 @@ body.pdf-capture-mode .sheet textarea{min-height:18px!important;height:18px!impo
 </div>
 
 <script>
-const APP_VERSION = '2.4';
+const APP_VERSION = '2.5';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -349,20 +393,8 @@ function detectWeekdayFromDateText(dateStr) {
   const s = toEnDigits(dateStr || '').trim();
   if (!s) return '';
 
-  // DD/MM/YYYY বা DD-MM-YYYY বা DD.MM.YYYY
-  let m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-  if (m) {
-    const day = parseInt(m[1], 10);
-    const month = parseInt(m[2], 10) - 1;
-    const year = parseInt(m[3], 10);
-    const dt = new Date(year, month, day);
-    if (dt.getFullYear() === year && dt.getMonth() === month && dt.getDate() === day) {
-      return BANGLA_WEEKDAYS[dt.getDay()];
-    }
-  }
-
-  // YYYY-MM-DD বা YYYY/MM/DD
-  m = s.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
+  // YYYY-MM-DD (HTML date input)
+  let m = s.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
   if (m) {
     const year = parseInt(m[1], 10);
     const month = parseInt(m[2], 10) - 1;
@@ -373,25 +405,29 @@ function detectWeekdayFromDateText(dateStr) {
     }
   }
 
-  // বাংলা মাসের নামসহ তারিখ যেমন: ৫ ডিসেম্বর ২০২৬ বা 05/12/2026
-  const monthMap = {
-    'জানুয়ারি': 0, 'ফেব্রুয়ারি': 1, 'মার্চ': 2, 'এপ্রিল': 3, 'মে': 4, 'জুন': 5,
-    'জুলাই': 6, 'আগস্ট': 7, 'সেপ্টেম্বর': 8, 'অক্টোবর': 9, 'নভেম্বর': 10, 'ডিসেম্বর': 11
-  };
-  for (const [mName, mIdx] of Object.entries(monthMap)) {
-    if (s.includes(mName)) {
-      const nums = s.match(/\d+/g);
-      if (nums && nums.length >= 2) {
-        const day = parseInt(nums[0], 10);
-        const year = parseInt(nums[nums.length - 1], 10);
-        if (year > 1900 && day >= 1 && day <= 31) {
-          const dt = new Date(year, mIdx, day);
-          if (!isNaN(dt.getTime())) return BANGLA_WEEKDAYS[dt.getDay()];
-        }
-      }
+  // DD/MM/YYYY বা DD-MM-YYYY
+  m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+  if (m) {
+    const day = parseInt(m[1], 10);
+    const month = parseInt(m[2], 10) - 1;
+    const year = parseInt(m[3], 10);
+    const dt = new Date(year, month, day);
+    if (dt.getFullYear() === year && dt.getMonth() === month && dt.getDate() === day) {
+      return BANGLA_WEEKDAYS[dt.getDay()];
     }
   }
+
   return '';
+}
+
+function renderCalendarDateField(inputId, badgeId, value, onChangeExpr) {
+  const weekday = detectWeekdayFromDateText(value);
+  return `
+    <div>
+      <input type="date" id="${inputId}" class="calendar-date-input num-en" value="${esc(value || '')}" onchange="${onChangeExpr}">
+      <div id="${badgeId}" class="auto-weekday-badge">${esc(weekday || '')}</div>
+    </div>
+  `;
 }
 
 function getDynamicYears() {
@@ -433,6 +469,7 @@ function defaultData() {
           { date: '', day: '' },
           { date: '', day: '' }
         ],
+        classNames: null,
         excludedClasses: [],
         grid: {},
         rules: '১. পরীক্ষা শুরুর ১৫ মিনিট আগে হলে উপস্থিত হতে হবে।\n২. প্রবেশপত্র সাথে আনা বাধ্যতামূলক।'
@@ -442,11 +479,12 @@ function defaultData() {
         arabicYear: years.arabicList[3] || '১৪৪৮-১৪৪৯ হিজরী',
         englishYear: years.englishList[6] || '২০২৬-২০২৭ খ্রিস্টাব্দ',
         periods: [
-          { label: '১ম ঘণ্টা', time: '৯:০০ - ৯:৪৫' },
-          { label: '২য় ঘণ্টা', time: '৯:৪৫ - ১০:৩০' },
-          { label: '৩য় ঘণ্টা', time: '১০:৩০ - ১১:১৫' },
-          { label: '৪র্থ ঘণ্টা', time: '১১:১৫ - ১২:০০' }
+          { label: '১ম ঘণ্টা', time: '৯:০০ - ৯:৪৫', date: '' },
+          { label: '২য় ঘণ্টা', time: '৯:৪৫ - ১০:৩০', date: '' },
+          { label: '৩য় ঘণ্টা', time: '১০:৩০ - ১১:১৫', date: '' },
+          { label: '৪র্থ ঘণ্টা', time: '১১:১৫ - ১২:০০', date: '' }
         ],
+        classNames: null,
         excludedClasses: [],
         grid: {},
         rules: '১. সময়মতো ক্লাসে উপস্থিত থাকতে হবে।'
@@ -457,6 +495,7 @@ function defaultData() {
       arabicYear: years.arabicList[3] || '১৪৪৮-১৪৪৯ হিজরী',
       englishYear: years.englishList[6] || '২০২৬-২০২৭ ইংরেজি',
       className: 'প্রথম শ্রেণী',
+      examDate: '',
       dakhilaNo: '',
       studentName: '',
       fatherName: '',
@@ -470,6 +509,7 @@ function defaultData() {
       examName: 'মাসিক পরীক্ষা',
       yearLabel: years.englishList[6] || '২০২৬-২০২৭ খ্রিস্টাব্দ',
       className: 'প্রথম শ্রেণী',
+      examDate: '',
       subject: '',
       marks: '১০০',
       time: '২ ঘণ্টা',
@@ -486,17 +526,24 @@ let appData = loadData();
 let currentPdfContext = { targetId: '', fileName: 'madrasa-file', sectionLabel: 'ফাইল' };
 let selectedQuestionCells = [];
 
-function normalizeRoutinePeriods(r, key) {
+function normalizeRoutineData(r, key) {
   if (!Array.isArray(r.periods)) r.periods = [];
   r.periods = r.periods.map((p, idx) => {
     if (key === 'exam') {
       if (typeof p === 'string') return { date: '', day: '' };
       return { date: p?.date || '', day: p?.day || '' };
     } else {
-      if (typeof p === 'string') return { label: p, time: '' };
-      return { label: p?.label || `${toBnDigits(idx + 1)}ম ঘণ্টা`, time: p?.time || '' };
+      if (typeof p === 'string') return { label: p, time: '', date: '' };
+      return {
+        label: p?.label || `${toBnDigits(idx + 1)}ম ঘণ্টা`,
+        time: p?.time || '',
+        date: p?.date || ''
+      };
     }
   });
+  if (!Array.isArray(r.classNames)) {
+    r.classNames = [...BASIC_CLASSES, ...JAMAT_CLASSES, ...appData.customClasses];
+  }
 }
 
 function loadData() {
@@ -517,8 +564,8 @@ function loadData() {
       admit: Object.assign(base.admit, parsed.admit || {}),
       question: Object.assign(base.question, parsed.question || {})
     });
-    normalizeRoutinePeriods(merged.routines.exam, 'exam');
-    normalizeRoutinePeriods(merged.routines.class, 'class');
+    normalizeRoutineData(merged.routines.exam, 'exam');
+    normalizeRoutineData(merged.routines.class, 'class');
     return merged;
   } catch (e) {
     return defaultData();
@@ -939,7 +986,6 @@ function onMasterDakhilaInput(inputEl, cls, idx) {
 
   list[idx].dakhila = formatted;
 
-  // দাখিলা কেটে দিলে ওই সারির অটো-বসানো তথ্যও পরিষ্কার হবে
   if (!formatted.trim()) {
     list[idx].roll = '';
     list[idx].name = '';
@@ -1411,9 +1457,9 @@ function removeSheetRow(type, title, cls) {
 function openRoutine(key, title) {
   showScreen('content');
   const r = appData.routines[key];
-  normalizeRoutinePeriods(r, key);
+  normalizeRoutineData(r, key);
   const years = getDynamicYears();
-  const visibleClasses = getAllClasses().filter(c => !(r.excludedClasses || []).includes(c));
+  const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
   const examOptions = [...EXAM_TYPES_LIST];
   if (r.examType && !examOptions.includes(r.examType)) examOptions.unshift(r.examType);
 
@@ -1472,26 +1518,29 @@ function openRoutine(key, title) {
           <table class="sheet wide-sheet routine-table">
             <thead>
               <tr>
-                <th style="width:48px">ক্রমিক</th>
-                <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও সময়'}</th>
-                ${visibleClasses.map(c => `<th class="routine-cls-col">${esc(c)}</th>`).join('')}
+                <th style="width:46px">ক্রমিক</th>
+                <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও তারিখ'}</th>
+                ${visibleClasses.map((c, ci) => `
+                  <th class="routine-cls-col">
+                    <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
+                    <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
+                  </th>
+                `).join('')}
               </tr>
             </thead>
             <tbody>
               ${r.periods.map((p, pi) => {
                 if (key === 'exam') {
-                  const autoDay = detectWeekdayFromDateText(p.date) || p.day || '';
                   return `
                     <tr>
                       <td class="center num-en">${pi + 1}</td>
-                      <td class="routine-period-col" style="padding:3px 4px;height:auto">
-                        <input id="rt_date_${pi}" placeholder="তারিখ লিখুন (যেমন: 05/12/2026)" value="${esc(p.date)}" oninput="onRoutineDateInput(${pi}, this.value)" style="font-weight:700;height:22px">
-                        <input id="rt_day_${pi}" placeholder="বার" value="${esc(autoDay)}" oninput="appData.routines.exam.periods[${pi}].day=this.value;saveData()" style="font-size:12px;color:#14543f;font-weight:700;height:20px;margin-top:2px">
+                      <td class="routine-period-col" style="padding:4px;height:auto">
+                        ${renderCalendarDateField(`rt_ex_date_${pi}`, `rt_ex_day_${pi}`, p.date, `onRoutineExamDateChange(${pi}, this.value)`)}
                       </td>
                       ${visibleClasses.map(c => {
                         const cellKey = pi + '_' + c;
                         const val = r.grid[cellKey] || '';
-                        return `<td class="routine-cls-col" style="height:auto"><input value="${esc(val)}" oninput="appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()"></td>`;
+                        return `<td class="routine-cls-col" style="height:auto"><input class="routine-sub-input" value="${esc(val)}" oninput="appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()"></td>`;
                       }).join('')}
                     </tr>
                   `;
@@ -1499,14 +1548,17 @@ function openRoutine(key, title) {
                   return `
                     <tr>
                       <td class="center num-en">${pi + 1}</td>
-                      <td class="routine-period-col" style="padding:3px 4px;height:auto">
-                        <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:22px">
-                        <input placeholder="সময় (যেমন: ৯:০০ - ৯:৪৫)" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:12px;color:#333;height:20px;margin-top:2px">
+                      <td class="routine-period-col" style="padding:4px;height:auto">
+                        <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:21px">
+                        <input placeholder="সময় (যেমন: ৯:০০ - ৯:৪৫)" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:11.5px;color:#333;height:20px;margin-top:2px">
+                        <div style="margin-top:3px">
+                          ${renderCalendarDateField(`rt_cl_date_${pi}`, `rt_cl_day_${pi}`, p.date, `onRoutineClassDateChange(${pi}, this.value)`)}
+                        </div>
                       </td>
                       ${visibleClasses.map(c => {
                         const cellKey = pi + '_' + c;
                         const val = r.grid[cellKey] || '';
-                        return `<td class="routine-cls-col" style="height:auto"><input value="${esc(val)}" oninput="appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()"></td>`;
+                        return `<td class="routine-cls-col" style="height:auto"><input class="routine-sub-input" value="${esc(val)}" oninput="appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()"></td>`;
                       }).join('')}
                     </tr>
                   `;
@@ -1525,26 +1577,58 @@ function openRoutine(key, title) {
   `;
 }
 
-function onRoutineDateInput(pi, val) {
+function renameRoutineClass(key, oldName, newName) {
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const idx = r.classNames.indexOf(oldName);
+  if (idx === -1) return;
+  const trimmed = newName || oldName;
+  r.classNames[idx] = trimmed;
+
+  // পুরনো নামের সেলের ডাটা নতুন নামে স্থানান্তর
+  const newGrid = {};
+  for (const [k, v] of Object.entries(r.grid || {})) {
+    const parts = k.split('_');
+    const pIdx = parts[0];
+    const clsPart = parts.slice(1).join('_');
+    if (clsPart === oldName) {
+      newGrid[`${pIdx}_${trimmed}`] = v;
+    } else {
+      newGrid[k] = v;
+    }
+  }
+  r.grid = newGrid;
+  saveData();
+}
+
+function onRoutineExamDateChange(pi, val) {
   const r = appData.routines.exam;
   if (!r.periods[pi]) return;
   r.periods[pi].date = val;
   const detected = detectWeekdayFromDateText(val);
-  if (detected) {
-    r.periods[pi].day = detected;
-    const dayEl = document.getElementById(`rt_day_${pi}`);
-    if (dayEl) dayEl.value = detected;
-  }
+  r.periods[pi].day = detected;
+  const dayEl = document.getElementById(`rt_ex_day_${pi}`);
+  if (dayEl) dayEl.textContent = detected;
+  saveData();
+}
+
+function onRoutineClassDateChange(pi, val) {
+  const r = appData.routines.class;
+  if (!r.periods[pi]) return;
+  r.periods[pi].date = val;
+  const detected = detectWeekdayFromDateText(val);
+  const dayEl = document.getElementById(`rt_cl_day_${pi}`);
+  if (dayEl) dayEl.textContent = detected;
   saveData();
 }
 
 function addRoutinePeriod(key, title) {
   const r = appData.routines[key];
-  normalizeRoutinePeriods(r, key);
+  normalizeRoutineData(r, key);
   if (key === 'exam') {
     r.periods.push({ date: '', day: '' });
   } else {
-    r.periods.push({ label: toBnDigits(r.periods.length + 1) + 'ম ঘণ্টা', time: '' });
+    r.periods.push({ label: toBnDigits(r.periods.length + 1) + 'ম ঘণ্টা', time: '', date: '' });
   }
   saveData();
   openRoutine(key, title);
@@ -1559,6 +1643,14 @@ function removeRoutinePeriod(key, title) {
   }
 }
 
+function excludeRoutineClass(key, title, cls) {
+  const r = appData.routines[key];
+  if (!Array.isArray(r.excludedClasses)) r.excludedClasses = [];
+  if (!r.excludedClasses.includes(cls)) r.excludedClasses.push(cls);
+  saveData();
+  openRoutine(key, title);
+}
+
 function restoreExcludedRoutineClasses(key, title) {
   const exc = appData.routines[key].excludedClasses || [];
   if (exc.length > 0) exc.pop();
@@ -1568,7 +1660,8 @@ function restoreExcludedRoutineClasses(key, title) {
 
 function excludeLastRoutineClass(key, title) {
   const r = appData.routines[key];
-  const visible = getAllClasses().filter(c => !(r.excludedClasses || []).includes(c));
+  normalizeRoutineData(r, key);
+  const visible = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
   if (visible.length > 1) {
     const lastCls = visible[visible.length - 1];
     if (!Array.isArray(r.excludedClasses)) r.excludedClasses = [];
@@ -1608,6 +1701,7 @@ function openPersonalResult() {
       arabicYear: years.arabicList[3] || '১৪৪৮-১৪৪৯ হিজরী',
       englishYear: years.englishList[6] || '২০২৬-২০২৭ খ্রিস্টাব্দ',
       className: 'প্রথম শ্রেণী',
+      resultDate: '',
       dakhilaNo: '',
       rollNo: '',
       studentName: '',
@@ -1718,8 +1812,8 @@ function openPersonalResult() {
             <input id="pr_village" value="${esc(pr.village)}" oninput="appData.personalResult.village=this.value;saveData()">
           </div>
           <div class="field-row">
-            <label>মেধাস্থান / বিভাগ:</label>
-            <input id="pr_merit" placeholder="যেমন: ১ম / মুমতায" value="${esc(pr.meritPos)}" oninput="appData.personalResult.meritPos=this.value;saveData()">
+            <label>তারিখ ও বার:</label>
+            ${renderCalendarDateField('pr_date', 'pr_day', pr.resultDate || '', `appData.personalResult.resultDate=this.value;document.getElementById('pr_day').textContent=detectWeekdayFromDateText(this.value);saveData()`)}
           </div>
         </div>
 
@@ -1949,6 +2043,10 @@ function openSingleAdmit() {
           <div class="field-row">
             <label>সিট নাম্বার:</label>
             <input type="text" inputmode="numeric" class="num-en" id="single_seat" value="${esc(a.seatNo)}" oninput="handleEnDigitsInput(this, v => { appData.admit.seatNo=v; saveData(); })">
+          </div>
+          <div class="field-row">
+            <label>পরীক্ষার তারিখ:</label>
+            ${renderCalendarDateField('single_exam_date', 'single_exam_day', a.examDate || '', `appData.admit.examDate=this.value;document.getElementById('single_exam_day').textContent=detectWeekdayFromDateText(this.value);saveData()`)}
           </div>
         </div>
 
@@ -2241,6 +2339,10 @@ function openQuestion() {
               <label>সময়:</label>
               <input value="${esc(q.time)}" oninput="appData.question.time=this.value;saveData()">
             </div>
+            <div class="question-meta-row">
+              <label>তারিখ ও বার:</label>
+              ${renderCalendarDateField('q_exam_date', 'q_exam_day', q.examDate || '', `appData.question.examDate=this.value;document.getElementById('q_exam_day').textContent=detectWeekdayFromDateText(this.value);saveData()`)}
+            </div>
           </div>
           <div class="q-print-line"></div>
         </div>
@@ -2467,7 +2569,7 @@ async function checkOnlineAutoUpdate() {
     const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '2.4';
+    const localVer = localVerMatch ? localVerMatch[1] : '2.5';
     if (remoteVer && remoteVer !== localVer) {
       const st = document.getElementById('statusText');
       if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';

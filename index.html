@@ -91,6 +91,24 @@ h3{font-size:18px;margin:10px 0 8px}
 .print-only{display:none}
 .q-print-line{display:none;border-bottom:2px solid #111;margin:8px 0 12px}
 
+/* লাল সতর্কবার্তা ব্যানার */
+.dakhila-error-banner{
+  display:none;
+  background:#c60000;
+  color:#fff;
+  border:2px solid #780000;
+  border-radius:4px;
+  padding:10px 14px;
+  margin:8px 0 12px;
+  font-size:14.5px;
+  font-weight:800;
+  line-height:1.45;
+  box-shadow:0 3px 10px rgba(198,0,0,0.28);
+}
+.dakhila-error-banner.show{
+  display:block;
+}
+
 /* তারিখ ক্যালেন্ডার ইনপুট ও অটো বার */
 .calendar-date-input{
   width:100%;
@@ -112,7 +130,7 @@ h3{font-size:18px;margin:10px 0 8px}
   min-height:18px;
 }
 
-/* রুটিন কলাম ও ঘর ১.৫ ইঞ্চি */
+/* রুটিন কলাম ও ঘর ১.৫ ইঞ্চি এবং কিতাবের নাম একাধিক লাইনে */
 .routine-table th.routine-cls-col,
 .routine-table td.routine-cls-col{
   min-width:1.5in;
@@ -140,12 +158,18 @@ h3{font-size:18px;margin:10px 0 8px}
   background:#b00020;
   color:#fff;
 }
-.routine-table td.routine-cls-col input.routine-sub-input{
-  height:auto;
-  min-height:34px;
+.routine-table td.routine-cls-col textarea.routine-sub-textarea{
+  display:block;
+  width:100%;
+  min-height:42px;
   line-height:1.4;
-  white-space:normal;
+  padding:4px;
+  font-size:13px;
+  white-space:pre-wrap;
   word-break:break-word;
+  overflow-wrap:break-word;
+  overflow:hidden;
+  resize:none;
 }
 .routine-table td.routine-period-col,
 .routine-table th.routine-period-col{
@@ -153,7 +177,7 @@ h3{font-size:18px;margin:10px 0 8px}
   width:1.35in;
 }
 
-/* সকল ছাত্র-ছাত্রীর তথ্য: অন্যান্য ফাইলের মতো কম্প্যাক্ট ঘর + কার নাম্বার ১ ইঞ্চি */
+/* সকল ছাত্র-ছাত্রীর তথ্য */
 .student-master-table th,
 .student-master-table td{
   height:27px;
@@ -168,13 +192,12 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 
 /* পিডিএফ ভিউয়ার মোডাল */
-#pdfViewerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;flex-direction:column}
+#pdfViewerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99999;flex-direction:column}
 #pdfViewerModal.open{display:flex}
 .pdf-viewer-bar{background:#14543f;color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pdf-viewer-bar button{padding:7px 12px;border:1px solid #fff;background:#fff;color:#111;border-radius:3px;font-weight:700;cursor:pointer}
 .pdf-viewer-body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.pdf-page-img{max-width:100%;width:794px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,0.4);border-radius:2px}
-.pdf-frame{width:100%;height:100%;border:0;background:#fff}
+.pdf-page-img{max-width:100%;width:794px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,0.45);border-radius:2px}
 
 @media(max-width:680px){
   header h1{font-size:22px}
@@ -185,9 +208,17 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 textarea{resize:none}
 
-body.pdf-capture-mode{background:#fff}
+/* প্রিন্ট ও পিডিএফ ক্যাপচারে সাইডের অপ্রয়োজনীয় দাগ বা কাটা এড়াতে পরিপূর্ণ লেআউট */
+body.pdf-capture-mode,
+body.pdf-capture-mode *{
+  box-shadow:none!important;
+}
+body.pdf-capture-mode{
+  background:#fff!important;
+}
 body.pdf-capture-mode .no-print,
 body.pdf-capture-mode .dakhila-suggest-box,
+body.pdf-capture-mode .dakhila-error-banner,
 body.pdf-capture-mode #pdfViewerModal,
 body.pdf-capture-mode .screen-heading-print-hide,
 body.pdf-capture-mode .routine-sub-heading-print-hide,
@@ -195,32 +226,92 @@ body.pdf-capture-mode .routine-del-cls-btn{display:none!important}
 body.pdf-capture-mode .print-only{display:block!important;text-align:center;margin-bottom:6px}
 body.pdf-capture-mode .q-print-line{display:block!important}
 body.pdf-capture-mode .question-head input,
-body.pdf-capture-mode .question-head select{border:none!important;background:transparent!important;padding:1px 3px!important;box-shadow:none!important}
-body.pdf-capture-mode .sheet-wrap{overflow:visible!important;border:1.5px solid #000!important}
+body.pdf-capture-mode .question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
+body.pdf-capture-mode .sheet-wrap{overflow:visible!important;border:1px solid #000!important}
 body.pdf-capture-mode .sheet,
 body.pdf-capture-mode .sheet.wide-sheet{width:100%!important;min-width:100%!important;table-layout:fixed!important}
 body.pdf-capture-mode .sheet th,
-body.pdf-capture-mode .sheet td{height:24px!important;min-height:24px!important;padding:2px 2px!important;font-size:9.5px!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
-body.pdf-capture-mode .sheet input,
-body.pdf-capture-mode .sheet textarea{min-height:18px!important;height:18px!important;padding:0 1px!important;font-size:9.5px!important}
+body.pdf-capture-mode .sheet td{
+  height:auto!important;
+  min-height:22px!important;
+  padding:2px 2px!important;
+  font-size:9px!important;
+  white-space:normal!important;
+  word-break:break-word!important;
+  overflow-wrap:break-word!important;
+}
+body.pdf-capture-mode .sheet input{
+  min-height:17px!important;
+  height:17px!important;
+  padding:0 1px!important;
+  font-size:9px!important;
+}
+body.pdf-capture-mode .sheet textarea{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:22px!important;
+  padding:1px 2px!important;
+  font-size:9px!important;
+  line-height:1.3!important;
+  white-space:pre-wrap!important;
+  word-break:break-word!important;
+  overflow:visible!important;
+}
 
-@page{size:A4;margin:8mm}
+@page{size:A4 portrait;margin:6mm}
 @media print{
-  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,#pdfViewerModal,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
-  main{padding:0;max-width:none;width:100%}
-  .screen.active{display:block!important}
+  html,body{
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+    overflow:visible!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  *{
+    box-shadow:none!important;
+  }
+  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.dakhila-error-banner,#pdfViewerModal,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
+  main{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
+  .screen.active{display:block!important;width:100%!important}
   .print-only{display:block!important;text-align:center;margin-bottom:6px}
   .q-print-line{display:block!important}
   .question-head{border:none!important;padding:4px 0!important}
-  .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important;box-shadow:none!important}
+  .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
   .question-editor{border:none!important;padding:6px 0!important;min-height:auto!important;margin-top:4px!important}
-  .sheet-wrap{overflow:visible!important;border:1.5px solid #000!important}
-  .sheet,.sheet.wide-sheet{width:100%!important;min-width:100%!important;table-layout:fixed!important}
-  .sheet th,.sheet td{height:24px!important;min-height:24px!important;padding:2px 2px!important;font-size:9.5px!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
-  .sheet input,.sheet textarea{min-height:18px!important;height:18px!important;padding:0 1px!important;font-size:9.5px!important}
+  .sheet-wrap{overflow:visible!important;border:1px solid #000!important;width:100%!important}
+  .sheet,.sheet.wide-sheet{width:100%!important;min-width:100%!important;max-width:100%!important;table-layout:fixed!important}
+  .sheet th,.sheet td{
+    height:auto!important;
+    min-height:22px!important;
+    padding:2px 2px!important;
+    font-size:8.5px!important;
+    white-space:normal!important;
+    word-break:break-word!important;
+    overflow-wrap:break-word!important;
+  }
+  .sheet input{
+    min-height:16px!important;
+    height:16px!important;
+    padding:0 1px!important;
+    font-size:8.5px!important;
+  }
+  .sheet textarea{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:22px!important;
+    padding:1px 2px!important;
+    font-size:8.5px!important;
+    line-height:1.3!important;
+    white-space:pre-wrap!important;
+    word-break:break-word!important;
+    overflow:visible!important;
+  }
   .admit-reference-card{border:2.5px solid #08254f;outline:1px solid #c39a3a;outline-offset:-5px;break-inside:avoid;page-break-inside:avoid}
-  .admit-ref-school input,.admit-ref-school textarea,.admit-ref-fields input,.admit-ref-fields select{border:none!important;background:transparent!important;padding:1px 4px!important;box-shadow:none!important}
+  .admit-ref-school input,.admit-ref-school textarea,.admit-ref-fields input,.admit-ref-fields select{border:none!important;background:transparent!important;padding:1px 4px!important}
   .admit-a4-page{page-break-after:always;break-after:page;height:276mm}
   .admit-a4-page:last-child{page-break-after:auto;break-after:auto}
 }
@@ -280,6 +371,7 @@ body.pdf-capture-mode .sheet textarea{min-height:18px!important;height:18px!impo
 
   <section id="content" class="screen">
     <div id="topBarControls" class="no-print"></div>
+    <div id="dakhilaLockBanner" class="dakhila-error-banner no-print"></div>
     <div id="viewContainer"></div>
   </section>
 </main>
@@ -296,7 +388,7 @@ body.pdf-capture-mode .sheet textarea{min-height:18px!important;height:18px!impo
 </div>
 
 <script>
-const APP_VERSION = '2.5';
+const APP_VERSION = '2.6';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -338,6 +430,10 @@ function formatEnglishWithDashEvery5(val) {
     parts.push(digits.slice(i, i + 5));
   }
   return parts.join('-');
+}
+
+function normalizeDakhilaKey(val) {
+  return toEnDigits(val || '').replace(/[^0-9]/g, '').trim();
 }
 
 function parseNum(val) {
@@ -393,7 +489,6 @@ function detectWeekdayFromDateText(dateStr) {
   const s = toEnDigits(dateStr || '').trim();
   if (!s) return '';
 
-  // YYYY-MM-DD (HTML date input)
   let m = s.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
   if (m) {
     const year = parseInt(m[1], 10);
@@ -405,7 +500,6 @@ function detectWeekdayFromDateText(dateStr) {
     }
   }
 
-  // DD/MM/YYYY বা DD-MM-YYYY
   m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
   if (m) {
     const day = parseInt(m[1], 10);
@@ -526,6 +620,38 @@ let appData = loadData();
 let currentPdfContext = { targetId: '', fileName: 'madrasa-file', sectionLabel: 'ফাইল' };
 let selectedQuestionCells = [];
 
+function showDakhilaLockWarning(msg) {
+  const banner = document.getElementById('dakhilaLockBanner');
+  if (!banner) return;
+  banner.innerHTML = `⛔ ${esc(msg)}`;
+  banner.classList.add('show');
+}
+
+function clearDakhilaLockWarning() {
+  const banner = document.getElementById('dakhilaLockBanner');
+  if (!banner) return;
+  banner.innerHTML = '';
+  banner.classList.remove('show');
+}
+
+/* মাদ্রাসার শুরু থেকে শেষ পর্যন্ত সংরক্ষিত দাখিলা রেকর্ড খুঁজে বের করা */
+function findLockedStudentByDakhila(dakhilaVal, excludeStudentId) {
+  const key = normalizeDakhilaKey(dakhilaVal);
+  if (!key) return null;
+
+  for (const cls of getAllClasses()) {
+    const list = appData.studentsByClass[cls] || [];
+    for (const st of list) {
+      if (excludeStudentId && st.id === excludeStudentId) continue;
+      const stKey = normalizeDakhilaKey(st.dakhila);
+      if (stKey === key && (st.name || '').trim()) {
+        return Object.assign({ className: cls }, st);
+      }
+    }
+  }
+  return null;
+}
+
 function normalizeRoutineData(r, key) {
   if (!Array.isArray(r.periods)) r.periods = [];
   r.periods = r.periods.map((p, idx) => {
@@ -598,10 +724,10 @@ function getAllSavedStudentsWithClass() {
 }
 
 function findMatchingStudentsByDakhila(queryVal) {
-  const q = toEnDigits(queryVal).replace(/-/g, '').trim().toLowerCase();
+  const q = normalizeDakhilaKey(queryVal);
   if (!q) return [];
   return getAllSavedStudentsWithClass().filter(st => {
-    const dak = toEnDigits(st.dakhila || '').replace(/-/g, '').toLowerCase();
+    const dak = normalizeDakhilaKey(st.dakhila || '');
     return dak.includes(q);
   });
 }
@@ -677,6 +803,7 @@ function renderInstHeaderHtml() {
 }
 
 function showScreen(id) {
+  clearDakhilaLockWarning();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById(id);
   if (target) target.classList.add('active');
@@ -750,6 +877,20 @@ function closePdfViewer() {
   if (body) body.innerHTML = '';
 }
 
+/* পুরো এলিমেন্টকে স্কেল করে পরিপূর্ণ A4 পৃষ্ঠায় ক্যানভাস তৈরি */
+async function renderFullPageCanvas(el) {
+  const targetWidth = Math.max(el.scrollWidth, el.offsetWidth, 780);
+  const canvas = await html2canvas(el, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#ffffff',
+    scrollX: 0,
+    scrollY: 0,
+    windowWidth: targetWidth
+  });
+  return canvas;
+}
+
 async function exportPdfAndShare() {
   const { targetId, sectionLabel } = currentPdfContext;
   const el = document.getElementById(targetId);
@@ -765,66 +906,56 @@ async function exportPdfAndShare() {
   if (viewerTitle) {
     viewerTitle.textContent = `📄 ${sectionLabel || 'পিডিএফ'} — পরিপূর্ণ পৃষ্ঠা`;
   }
-  viewerBody.innerHTML = `<div style="color:#fff;font-size:16px;font-weight:700;padding:24px">পরিপূর্ণ পৃষ্ঠা পিডিএফ হিসেবে তৈরি হচ্ছে...</div>`;
+  viewerBody.innerHTML = `<div style="color:#fff;font-size:16px;font-weight:700;padding:24px">পরিপূর্ণ পেজ পিডিএফ হিসেবে তৈরি হচ্ছে...</div>`;
   modal.classList.add('open');
 
   document.body.classList.add('pdf-capture-mode');
-  await new Promise(r => setTimeout(r, 150));
+  autoResizeAllRoutineTextareas();
+  await new Promise(r => setTimeout(r, 180));
 
   try {
-    if (typeof html2pdf === 'function') {
-      const opt = {
-        margin: 6,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: Math.max(el.scrollWidth, document.documentElement.scrollWidth, 900)
-        },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
-
-      const worker = html2pdf().set(opt).from(el);
-      const pdfDoc = await worker.toPdf().get('pdf');
-      const totalPages = pdfDoc.internal.getNumberOfPages();
-      const pdfBlob = await worker.outputPdf('blob');
-      const blobUrl = URL.createObjectURL(pdfBlob);
+    if (typeof html2canvas === 'function') {
+      const sourceCanvas = await renderFullPageCanvas(el);
+      const a4Ratio = 297 / 210; // A4 অনুপাত
+      const pageWidthPx = sourceCanvas.width;
+      const pageHeightPx = Math.floor(pageWidthPx * a4Ratio);
+      const totalPages = Math.max(1, Math.ceil(sourceCanvas.height / pageHeightPx));
 
       viewerBody.innerHTML = '';
 
-      const frame = document.createElement('iframe');
-      frame.className = 'pdf-frame';
-      frame.src = blobUrl + '#view=FitH';
-      frame.style.minHeight = '75vh';
-      viewerBody.appendChild(frame);
+      const banner = document.createElement('div');
+      banner.style.cssText = 'background:#fff;padding:8px 14px;border-radius:3px;font-weight:800;font-size:14px;text-align:center';
+      banner.textContent = `পরিপূর্ণ পেজ তৈরি হয়েছে (মোট পৃষ্ঠা: ${toBnDigits(totalPages)} টি) — জুম করে স্পষ্ট দেখতে পারবেন`;
+      viewerBody.appendChild(banner);
 
-      const infoBanner = document.createElement('div');
-      infoBanner.style.cssText = 'background:#fff;padding:8px 14px;border-radius:3px;font-weight:700;font-size:14px';
-      infoBanner.textContent = `মোট পৃষ্ঠা: ${toBnDigits(totalPages)} টি (ডাউনলোড করা হয়নি — সরাসরি প্রিভিউ মোড)`;
-      viewerBody.appendChild(infoBanner);
+      for (let p = 0; p < totalPages; p++) {
+        const sy = p * pageHeightPx;
+        const sh = Math.min(pageHeightPx, sourceCanvas.height - sy);
+        const pageCanvas = document.createElement('canvas');
+        pageCanvas.width = pageWidthPx;
+        pageCanvas.height = pageHeightPx;
+        const ctx = pageCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pageWidthPx, pageHeightPx);
+        ctx.drawImage(sourceCanvas, 0, sy, pageWidthPx, sh, 0, 0, pageWidthPx, sh);
 
-      const canvas = await worker.toCanvas().get('canvas');
-      const pageImg = document.createElement('img');
-      pageImg.className = 'pdf-page-img';
-      pageImg.src = canvas.toDataURL('image/jpeg', 0.95);
-      pageImg.alt = 'পরিপূর্ণ পৃষ্ঠা পিডিএফ';
-      viewerBody.appendChild(pageImg);
-
-      setTimeout(() => {
-        URL.revokeObjectURL(blobUrl);
-      }, 120000);
+        const img = document.createElement('img');
+        img.className = 'pdf-page-img';
+        img.src = pageCanvas.toDataURL('image/jpeg', 0.96);
+        img.alt = `পৃষ্ঠা ${p + 1}`;
+        viewerBody.appendChild(img);
+      }
       return;
     }
   } catch (e) {
-    viewerBody.innerHTML = `<div style="color:#fff;padding:20px">পিডিএফ প্রিভিউ লোড করা যায়নি, প্রিন্ট ডায়ালগ খোলা হচ্ছে...</div>`;
+    viewerBody.innerHTML = `<div style="color:#fff;padding:20px">পিডিএফ তৈরি করতে সমস্যা হয়েছে, প্রিন্ট ডায়ালগ খোলা হচ্ছে...</div>`;
     setTimeout(() => {
       closePdfViewer();
       window.print();
     }, 600);
   } finally {
     document.body.classList.remove('pdf-capture-mode');
+    autoResizeAllRoutineTextareas();
   }
 }
 
@@ -965,7 +1096,7 @@ function renderStudentMasterTable(cls) {
                 <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterDakhilaInput(this, '${esc(cls)}', ${i})">
               </td>
               <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this, v => updateMasterStudent('${esc(cls)}',${i},'roll',v))"></td>
-              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="updateMasterStudent('${esc(cls)}',${i},'name',this.value)"></td>
+              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterStudentNameInput(this, '${esc(cls)}', ${i})"></td>
               <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="updateMasterStudent('${esc(cls)}',${i},'father',this.value)"></td>
               <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="updateMasterStudent('${esc(cls)}',${i},'village',this.value)"></td>
               <td><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(st.mobile)}" oninput="handleEnDashInput(this, v => updateMasterStudent('${esc(cls)}',${i},'mobile',v))"></td>
@@ -982,74 +1113,65 @@ function onMasterDakhilaInput(inputEl, cls, idx) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
   const list = getStudents(cls);
-  if (!list[idx]) return;
-
-  list[idx].dakhila = formatted;
+  const currentSt = list[idx];
+  if (!currentSt) return;
 
   if (!formatted.trim()) {
-    list[idx].roll = '';
-    list[idx].name = '';
-    list[idx].father = '';
-    list[idx].village = '';
-    list[idx].mobile = '';
-    list[idx].numOwner = '';
-    const rEl = document.getElementById(`mst_roll_${idx}`);
-    const nEl = document.getElementById(`mst_name_${idx}`);
-    const fEl = document.getElementById(`mst_fat_${idx}`);
-    const vEl = document.getElementById(`mst_vil_${idx}`);
-    const mEl = document.getElementById(`mst_mob_${idx}`);
-    const oEl = document.getElementById(`mst_own_${idx}`);
-    if (rEl) rEl.value = '';
-    if (nEl) nEl.value = '';
-    if (fEl) fEl.value = '';
-    if (vEl) vEl.value = '';
-    if (mEl) mEl.value = '';
-    if (oEl) oEl.value = '';
+    currentSt.dakhila = '';
+    currentSt.roll = '';
+    currentSt.name = '';
+    currentSt.father = '';
+    currentSt.village = '';
+    currentSt.mobile = '';
+    currentSt.numOwner = '';
+    ['roll','name','fat','vil','mob','own'].forEach(f => {
+      const el = document.getElementById(`mst_${f}_${idx}`);
+      if (el) el.value = '';
+    });
+    clearDakhilaLockWarning();
     saveData();
     hideAllDakhilaPopups();
     return;
   }
 
+  const existingOwner = findLockedStudentByDakhila(formatted, currentSt.id);
+  if (existingOwner) {
+    // এই দাখিলায় ইতিমধ্যে একজনের নাম সংরক্ষিত আছে
+    showDakhilaLockWarning(
+      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না। আগে সকল ছাত্র-ছাত্রীর তথ্য থেকে ওই দাখিলার শিক্ষার্থী মুছে ফেলতে হবে।`
+    );
+    return;
+  }
+
+  clearDakhilaLockWarning();
+  currentSt.dakhila = formatted;
   saveData();
   hideAllDakhilaPopups();
-  const matches = findMatchingStudentsByDakhila(formatted).filter(s => s.id !== list[idx].id);
-  if (!matches.length) return;
+}
 
-  const popup = document.createElement('div');
-  popup.className = 'dakhila-suggest-box';
-  matches.slice(0, 6).forEach(st => {
-    const item = document.createElement('div');
-    item.className = 'dakhila-suggest-item';
-    item.textContent = `${st.name || 'নামহীন'} (দাখিলা: ${st.dakhila || '-'} | ${st.className || ''})`;
-    item.onclick = () => {
-      list[idx].dakhila = formatEnglishWithDashEvery5(st.dakhila || formatted);
-      list[idx].roll = formatEnglishDigits(st.roll || '');
-      list[idx].name = st.name || '';
-      list[idx].father = st.father || '';
-      list[idx].village = st.village || '';
-      list[idx].mobile = formatEnglishWithDashEvery5(st.mobile || '');
-      list[idx].numOwner = st.numOwner || '';
+function onMasterStudentNameInput(inputEl, cls, idx) {
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt) return;
 
-      const dEl = document.getElementById(`mst_dak_${idx}`);
-      const rEl = document.getElementById(`mst_roll_${idx}`);
-      const nEl = document.getElementById(`mst_name_${idx}`);
-      const fEl = document.getElementById(`mst_fat_${idx}`);
-      const vEl = document.getElementById(`mst_vil_${idx}`);
-      const mEl = document.getElementById(`mst_mob_${idx}`);
-      const oEl = document.getElementById(`mst_own_${idx}`);
-      if (dEl) dEl.value = list[idx].dakhila;
-      if (rEl) rEl.value = list[idx].roll;
-      if (nEl) nEl.value = list[idx].name;
-      if (fEl) fEl.value = list[idx].father;
-      if (vEl) vEl.value = list[idx].village;
-      if (mEl) mEl.value = list[idx].mobile;
-      if (oEl) oEl.value = list[idx].numOwner;
-      saveData();
-      hideAllDakhilaPopups();
-    };
-    popup.appendChild(item);
-  });
-  inputEl.parentElement.appendChild(popup);
+  const dakEl = document.getElementById(`mst_dak_${idx}`);
+  const dakVal = dakEl ? dakEl.value : currentSt.dakhila;
+  const existingOwner = findLockedStudentByDakhila(dakVal, currentSt.id);
+
+  if (existingOwner && inputEl.value.trim() && inputEl.value.trim() !== (currentSt.name || '').trim()) {
+    inputEl.value = currentSt.name || '';
+    showDakhilaLockWarning(
+      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং লেখা যাবে না। আগে সকল ছাত্র-ছাত্রীর তথ্য থেকে ওই দাখিলার শিক্ষার্থী মুছে ফেলতে হবে।`
+    );
+    return;
+  }
+
+  clearDakhilaLockWarning();
+  currentSt.name = inputEl.value;
+  if (dakVal && !currentSt.dakhila) {
+    currentSt.dakhila = formatEnglishWithDashEvery5(dakVal);
+  }
+  saveData();
 }
 
 function handleEnDigitsInput(inputEl, cb) {
@@ -1190,7 +1312,7 @@ function renderSheetContent(type, title, cls) {
             <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sal_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this, 'salary', '${esc(cls)}', ${i})">
           </td>
           <td class="center" style="width:44px"><input type="text" inputmode="numeric" class="num-en" id="sal_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this, v => updateSheetField('salary','${esc(cls)}',${i},'roll',v))"></td>
-          <td style="width:115px"><input id="sal_name_${i}" value="${esc(r.name)}" oninput="updateSheetField('salary','${esc(cls)}',${i},'name',this.value)"></td>
+          <td style="width:115px"><input id="sal_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this, 'salary', '${esc(cls)}', ${i})"></td>
           <td style="width:98px"><input id="sal_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('salary','${esc(cls)}',${i},'father',this.value)"></td>
           <td style="width:82px"><input id="sal_vil_${i}" value="${esc(r.village)}" oninput="updateSheetField('salary','${esc(cls)}',${i},'village',this.value)"></td>
           ${MONTHS_BN.map((_, mIdx) => `
@@ -1253,7 +1375,7 @@ function renderSheetContent(type, title, cls) {
             <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sh_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this, '${esc(type)}', '${esc(cls)}', ${i})">
           </td>
           <td class="center" style="width:11%"><input type="text" inputmode="numeric" class="num-en" id="sh_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this, v => updateSheetField('${esc(type)}','${esc(cls)}',${i},'roll',v))"></td>
-          <td style="width:22%"><input id="sh_name_${i}" value="${esc(r.name)}" oninput="updateSheetField('${esc(type)}','${esc(cls)}',${i},'name',this.value)"></td>
+          <td style="width:22%"><input id="sh_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this, '${esc(type)}', '${esc(cls)}', ${i})"></td>
           <td style="width:15%"><input id="sh_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('${esc(type)}','${esc(cls)}',${i},'father',this.value)"></td>
           <td style="width:11%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colA)}" oninput="handleEnDigitsInput(this, v => updateColAB('${esc(type)}','${esc(cls)}',${i},'colA',v))"></td>
           <td style="width:9%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colB)}" oninput="handleEnDigitsInput(this, v => updateColAB('${esc(type)}','${esc(cls)}',${i},'colB',v))"></td>
@@ -1301,6 +1423,28 @@ function renderSheetContent(type, title, cls) {
   }
 }
 
+function onSheetNameTyping(inputEl, type, cls, idx) {
+  const rows = getSheetRows(type, cls);
+  const row = rows[idx];
+  if (!row) return;
+  const prefix = type === 'salary' ? 'sal' : 'sh';
+  const dakEl = document.getElementById(`${prefix}_dak_${idx}`);
+  const dakVal = dakEl ? dakEl.value : row.dakhila;
+  const lockedOwner = findLockedStudentByDakhila(dakVal);
+
+  if (lockedOwner && inputEl.value.trim() && inputEl.value.trim() !== (lockedOwner.name || '').trim()) {
+    inputEl.value = lockedOwner.name || '';
+    showDakhilaLockWarning(
+      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
+    );
+    return;
+  }
+
+  clearDakhilaLockWarning();
+  row.name = inputEl.value;
+  saveData();
+}
+
 function onDakhilaTyping(inputEl, type, cls, idx) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
@@ -1315,17 +1459,24 @@ function onDakhilaTyping(inputEl, type, cls, idx) {
     rows[idx].name = '';
     rows[idx].father = '';
     rows[idx].village = '';
-    const rEl = document.getElementById(`${prefix}_roll_${idx}`);
-    const nEl = document.getElementById(`${prefix}_name_${idx}`);
-    const fEl = document.getElementById(`${prefix}_fat_${idx}`);
-    const vEl = document.getElementById(`${prefix}_vil_${idx}`);
-    if (rEl) rEl.value = '';
-    if (nEl) nEl.value = '';
-    if (fEl) fEl.value = '';
-    if (vEl) vEl.value = '';
+    ['roll','name','fat','vil'].forEach(f => {
+      const el = document.getElementById(`${prefix}_${f}_${idx}`);
+      if (el) el.value = '';
+    });
+    clearDakhilaLockWarning();
     saveData();
     hideAllDakhilaPopups();
     return;
+  }
+
+  const lockedOwner = findLockedStudentByDakhila(formatted);
+  if (lockedOwner) {
+    applyStudentToSheetRow(type, cls, idx, lockedOwner);
+    showDakhilaLockWarning(
+      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এই দাখিলায় অন্য কারও নাম সেভ হবে না বা লেখা যাবে না।`
+    );
+  } else {
+    clearDakhilaLockWarning();
   }
 
   saveData();
@@ -1454,6 +1605,16 @@ function removeSheetRow(type, title, cls) {
 }
 
 /* ---------------- পরীক্ষার রুটিন ও ক্লাস রুটিন ---------------- */
+function autoResizeTextarea(ta) {
+  if (!ta) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(42, ta.scrollHeight) + 'px';
+}
+
+function autoResizeAllRoutineTextareas() {
+  document.querySelectorAll('textarea.routine-sub-textarea').forEach(ta => autoResizeTextarea(ta));
+}
+
 function openRoutine(key, title) {
   showScreen('content');
   const r = appData.routines[key];
@@ -1520,7 +1681,7 @@ function openRoutine(key, title) {
               <tr>
                 <th style="width:46px">ক্রমিক</th>
                 <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও তারিখ'}</th>
-                ${visibleClasses.map((c, ci) => `
+                ${visibleClasses.map(c => `
                   <th class="routine-cls-col">
                     <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
                     <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
@@ -1540,7 +1701,7 @@ function openRoutine(key, title) {
                       ${visibleClasses.map(c => {
                         const cellKey = pi + '_' + c;
                         const val = r.grid[cellKey] || '';
-                        return `<td class="routine-cls-col" style="height:auto"><input class="routine-sub-input" value="${esc(val)}" oninput="appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()"></td>`;
+                        return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
                       }).join('')}
                     </tr>
                   `;
@@ -1558,7 +1719,7 @@ function openRoutine(key, title) {
                       ${visibleClasses.map(c => {
                         const cellKey = pi + '_' + c;
                         const val = r.grid[cellKey] || '';
-                        return `<td class="routine-cls-col" style="height:auto"><input class="routine-sub-input" value="${esc(val)}" oninput="appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()"></td>`;
+                        return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
                       }).join('')}
                     </tr>
                   `;
@@ -1575,6 +1736,8 @@ function openRoutine(key, title) {
       </div>
     </div>
   `;
+
+  setTimeout(autoResizeAllRoutineTextareas, 30);
 }
 
 function renameRoutineClass(key, oldName, newName) {
@@ -1585,7 +1748,6 @@ function renameRoutineClass(key, oldName, newName) {
   const trimmed = newName || oldName;
   r.classNames[idx] = trimmed;
 
-  // পুরনো নামের সেলের ডাটা নতুন নামে স্থানান্তর
   const newGrid = {};
   for (const [k, v] of Object.entries(r.grid || {})) {
     const parts = k.split('_');
@@ -1671,7 +1833,7 @@ function excludeLastRoutineClass(key, title) {
   }
 }
 
-/* ---------------- পরীক্ষার ফলাফল (১. ক্লাস ভিত্তিক ফলাফল, ২. ব্যক্তিগত ফলাফল) ---------------- */
+/* ---------------- পরীক্ষার ফলাফল ---------------- */
 function openResultModeSelect() {
   showScreen('content');
   setTopBar(
@@ -1793,7 +1955,7 @@ function openPersonalResult() {
         <div class="admit-ref-fields">
           <div class="field-row">
             <label>পরীক্ষার্থীর নাম:</label>
-            <input id="pr_name" value="${esc(pr.studentName)}" oninput="appData.personalResult.studentName=this.value;saveData()">
+            <input id="pr_name" value="${esc(pr.studentName)}" oninput="onPersonalResultNameInput(this)">
           </div>
           <div class="field-row">
             <label>দাখিলা নাম্বার:</label>
@@ -1857,10 +2019,34 @@ function openPersonalResult() {
   `;
 }
 
+function onPersonalResultNameInput(inputEl) {
+  const dakVal = document.getElementById('pr_dak')?.value || appData.personalResult.dakhilaNo;
+  const lockedOwner = findLockedStudentByDakhila(dakVal);
+  if (lockedOwner && inputEl.value.trim() && inputEl.value.trim() !== (lockedOwner.name || '').trim()) {
+    inputEl.value = lockedOwner.name || '';
+    showDakhilaLockWarning(
+      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
+    );
+    return;
+  }
+  clearDakhilaLockWarning();
+  appData.personalResult.studentName = inputEl.value;
+  saveData();
+}
+
 function onPersonalResultDakhilaInput(inputEl) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
   appData.personalResult.dakhilaNo = formatted;
+
+  const lockedOwner = findLockedStudentByDakhila(formatted);
+  if (lockedOwner) {
+    showDakhilaLockWarning(
+      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
+    );
+  } else {
+    clearDakhilaLockWarning();
+  }
   saveData();
 
   hideAllDakhilaPopups();
@@ -1929,7 +2115,7 @@ function removePersonalResultSubject() {
   }
 }
 
-/* ---------------- প্রবেশপত্র তৈরি (একক ও একসঙ্গে চারটি করে) ---------------- */
+/* ---------------- প্রবেশপত্র তৈরি ---------------- */
 function openAdmitModeSelect() {
   showScreen('content');
   setTopBar(
@@ -2022,7 +2208,7 @@ function openSingleAdmit() {
         <div class="admit-ref-fields">
           <div class="field-row">
             <label>পরীক্ষার্থীর নাম:</label>
-            <input id="single_name" value="${esc(a.studentName)}" oninput="appData.admit.studentName=this.value;saveData()">
+            <input id="single_name" value="${esc(a.studentName)}" oninput="onSingleAdmitNameInput(this)">
           </div>
           <div class="field-row">
             <label>দাখিলা নাম্বার:</label>
@@ -2063,10 +2249,34 @@ function openSingleAdmit() {
   `;
 }
 
+function onSingleAdmitNameInput(inputEl) {
+  const dakVal = document.getElementById('single_dak')?.value || appData.admit.dakhilaNo;
+  const lockedOwner = findLockedStudentByDakhila(dakVal);
+  if (lockedOwner && inputEl.value.trim() && inputEl.value.trim() !== (lockedOwner.name || '').trim()) {
+    inputEl.value = lockedOwner.name || '';
+    showDakhilaLockWarning(
+      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
+    );
+    return;
+  }
+  clearDakhilaLockWarning();
+  appData.admit.studentName = inputEl.value;
+  saveData();
+}
+
 function onSingleAdmitDakhilaInput(inputEl) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
   appData.admit.dakhilaNo = formatted;
+
+  const lockedOwner = findLockedStudentByDakhila(formatted);
+  if (lockedOwner) {
+    showDakhilaLockWarning(
+      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
+    );
+  } else {
+    clearDakhilaLockWarning();
+  }
   saveData();
 
   hideAllDakhilaPopups();
@@ -2190,7 +2400,7 @@ function openBulkFourAdmit(selectedClass) {
           <div class="student-pick-grid">
             <div class="sp-row">
               <label>দাখিলা নাম্বার</label>
-              <input type="text" inputmode="numeric" class="num-en" value="${esc(st.dakhila)}" oninput="handleEnDashInput(this, v => updateBulkStudentField('${esc(cls)}',${idx},'dakhila',v))">
+              <input type="text" inputmode="numeric" class="num-en" value="${esc(st.dakhila)}" oninput="onBulkStudentDakhilaInput(this, '${esc(cls)}', ${idx})">
             </div>
             <div class="sp-row">
               <label>রোল নাম্বার</label>
@@ -2198,7 +2408,7 @@ function openBulkFourAdmit(selectedClass) {
             </div>
             <div class="sp-row">
               <label>শিক্ষার্থীর নাম</label>
-              <input value="${esc(st.name)}" oninput="updateBulkStudentField('${esc(cls)}',${idx},'name',this.value)">
+              <input value="${esc(st.name)}" oninput="onBulkStudentNameInput(this, '${esc(cls)}', ${idx})">
             </div>
             <div class="sp-row">
               <label>পিতার নাম</label>
@@ -2259,6 +2469,42 @@ function openBulkFourAdmit(selectedClass) {
       `).join('')}
     </div>
   `;
+}
+
+function onBulkStudentDakhilaInput(inputEl, cls, idx) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  const list = getStudents(cls);
+  const st = list[idx];
+  if (!st) return;
+
+  const existingOwner = findLockedStudentByDakhila(formatted, st.id);
+  if (existingOwner) {
+    showDakhilaLockWarning(
+      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
+    );
+    return;
+  }
+  clearDakhilaLockWarning();
+  st.dakhila = formatted;
+  saveData();
+}
+
+function onBulkStudentNameInput(inputEl, cls, idx) {
+  const list = getStudents(cls);
+  const st = list[idx];
+  if (!st) return;
+  const existingOwner = findLockedStudentByDakhila(st.dakhila, st.id);
+  if (existingOwner && inputEl.value.trim() && inputEl.value.trim() !== (st.name || '').trim()) {
+    inputEl.value = st.name || '';
+    showDakhilaLockWarning(
+      `${st.dakhila} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং লেখা যাবে না।`
+    );
+    return;
+  }
+  clearDakhilaLockWarning();
+  st.name = inputEl.value;
+  saveData();
 }
 
 function updateBulkStudentField(cls, idx, field, val) {
@@ -2569,7 +2815,7 @@ async function checkOnlineAutoUpdate() {
     const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '2.5';
+    const localVer = localVerMatch ? localVerMatch[1] : '2.6';
     if (remoteVer && remoteVer !== localVer) {
       const st = document.getElementById('statusText');
       if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';

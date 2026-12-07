@@ -24,8 +24,10 @@ h2{font-size:21px;margin:7px 0 8px}
 h3{font-size:18px;margin:10px 0 8px}
 .sub{font-size:13px;color:#555;margin:0 0 12px}
 .classes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
-.classes button{padding:13px 8px;background:#fff;border:1px solid #333;border-radius:3px;font-size:15px;cursor:pointer;font-weight:700;line-height:1.3;text-align:center}
+.classes button{padding:11px 8px;background:#fff;border:1px solid #333;border-radius:3px;font-size:15px;cursor:pointer;font-weight:700;line-height:1.3;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .classes button:hover,.classes button.active-cls{background:#14543f;color:#fff}
+.cls-count-badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;background:#eef6f2;color:#14543f;border:1px solid #14543f}
+.classes button:hover .cls-count-badge{background:#fff;color:#14543f}
 .sheet-wrap{overflow-x:auto;overflow-y:visible;background:#fff;border:1px solid #333;margin-top:6px}
 .sheet{border-collapse:collapse;width:100%;table-layout:fixed}
 .sheet.wide-sheet{width:max-content;min-width:100%;table-layout:auto}
@@ -89,6 +91,24 @@ h3{font-size:18px;margin:10px 0 8px}
 .num-en{font-variant-numeric:lining-nums}
 .print-only{display:none}
 .q-print-line{display:none;border-bottom:2px solid #111;margin:8px 0 12px}
+
+.inst-header-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  text-align:center;
+  margin-bottom:6px;
+}
+.inst-header-logo{
+  max-height:46px;
+  max-width:46px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+.inst-header-text{
+  text-align:center;
+}
 
 .dakhila-error-banner{
   display:none;
@@ -192,7 +212,7 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 textarea{resize:none}
 
-@page{size:A4 landscape;margin:6mm}
+@page{size:A4 landscape;margin:8mm}
 @media print{
   html,body{
     width:100%!important;
@@ -203,7 +223,7 @@ textarea{resize:none}
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  *{box-shadow:none!important}
+  *{box-sizing:border-box!important;box-shadow:none!important}
   header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.dakhila-error-banner,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
 
   select,input{
@@ -228,21 +248,26 @@ textarea{resize:none}
   main{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
   .screen.active{display:block!important;width:100%!important}
   #viewContainer{width:100%!important;margin:0!important;padding:0!important}
-  .print-only{display:block!important;text-align:center;margin-bottom:4px}
+  .print-only{display:block!important;text-align:center;margin-bottom:4px;width:100%!important}
   .q-print-line{display:block!important}
   .question-head{border:none!important;padding:4px 0!important}
   .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
   .question-editor{border:none!important;padding:6px 0!important;min-height:auto!important;margin-top:4px!important}
 
-  .inst-print-header{
-    display:block!important;
-    text-align:center!important;
+  .inst-header-row{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
     width:100%!important;
     margin:0 0 6px 0!important;
     padding:0 0 4px 0!important;
-    border:none!important;
     border-bottom:1px solid #333!important;
-    background:transparent!important;
+  }
+  .inst-header-logo{
+    max-height:38px!important;
+    max-width:38px!important;
+    flex-shrink:0!important;
   }
   .card{
     border:none!important;
@@ -256,11 +281,12 @@ textarea{resize:none}
     border:none!important;
     width:100%!important;
     margin:0!important;
+    padding-right:2px!important;
   }
   .sheet,.sheet.wide-sheet{
-    width:100%!important;
-    min-width:100%!important;
-    max-width:100%!important;
+    width:calc(100% - 2px)!important;
+    min-width:0!important;
+    max-width:calc(100% - 2px)!important;
     table-layout:fixed!important;
     border-collapse:collapse!important;
     border:1px solid #333!important;
@@ -269,7 +295,7 @@ textarea{resize:none}
     height:auto!important;
     min-height:18px!important;
     padding:2px!important;
-    font-size:8px!important;
+    font-size:7.5px!important;
     border:1px solid #333!important;
     white-space:normal!important;
     word-break:break-word!important;
@@ -286,7 +312,7 @@ textarea{resize:none}
     min-height:14px!important;
     height:14px!important;
     padding:0 1px!important;
-    font-size:8px!important;
+    font-size:7.5px!important;
     border:none!important;
     background:transparent!important;
   }
@@ -296,7 +322,7 @@ textarea{resize:none}
     height:auto!important;
     min-height:16px!important;
     padding:0 1px!important;
-    font-size:8px!important;
+    font-size:7.5px!important;
     line-height:1.25!important;
     white-space:pre-wrap!important;
     word-break:break-word!important;
@@ -371,7 +397,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '3.2';
+const APP_VERSION = '3.3';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const DAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
@@ -398,16 +424,6 @@ function getBanglaDayFromIsoDate(isoStr) {
   const dt = new Date(parts[0], parts[1] - 1, parts[2]);
   if (isNaN(dt.getTime())) return '';
   return DAYS_BN[dt.getDay()] || '';
-}
-
-function keepScrollPosition(fn) {
-  const y = window.scrollY;
-  const x = window.scrollX;
-  const result = fn();
-  requestAnimationFrame(() => {
-    window.scrollTo(x, y);
-  });
-  return result;
 }
 
 function toBnDigits(num) {
@@ -683,6 +699,11 @@ function getAllClasses() {
   return [...BASIC_CLASSES, ...JAMAT_CLASSES, ...appData.customClasses];
 }
 
+function getSavedStudentCountForClass(cls) {
+  const list = appData.studentsByClass[cls] || [];
+  return list.filter(st => (st.name || '').trim() !== '').length;
+}
+
 function getAllSavedStudentsWithClass() {
   const out = [];
   for (const cls of getAllClasses()) {
@@ -767,10 +788,12 @@ function renderWatermarkHtml() {
 
 function renderInstHeaderHtml() {
   return `
-    <div class="inst-print-header" style="text-align:center;margin-bottom:6px">
-      ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" style="max-height:54px;margin:0 auto 3px;display:block">` : ''}
-      <div style="font-size:18px;font-weight:900;color:#0b397e;line-height:1.2">${esc(appData.institutionName)}</div>
-      <div style="font-size:13px;font-weight:700;color:#17663c;margin-top:2px;line-height:1.2">${esc(appData.institutionAddress)}</div>
+    <div class="inst-header-row">
+      ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" class="inst-header-logo">` : ''}
+      <div class="inst-header-text">
+        <div style="font-size:15px;font-weight:900;color:#0b397e;line-height:1.2">${esc(appData.institutionName)}</div>
+        <div style="font-size:11.5px;font-weight:700;color:#17663c;margin-top:2px;line-height:1.2">${esc(appData.institutionAddress)}</div>
+      </div>
     </div>
   `;
 }
@@ -896,9 +919,15 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
       </div>
 
       <div class="classes">
-        ${gridItems.map(cls => `
-          <button type="button" onclick="openStudentsHub('${esc(cls)}', false)">${esc(cls)}</button>
-        `).join('')}
+        ${gridItems.map(cls => {
+          const cnt = getSavedStudentCountForClass(cls);
+          return `
+            <button type="button" onclick="openStudentsHub('${esc(cls)}', false)">
+              <span>${esc(cls)}</span>
+              <span class="cls-count-badge num-en">মোট: ${toBnDigits(cnt)} জন</span>
+            </button>
+          `;
+        }).join('')}
       </div>
     `;
     return;
@@ -952,8 +981,9 @@ function getStudents(cls) {
 
 function renderStudentMasterTable(cls) {
   const list = getStudents(cls);
+  const savedCount = getSavedStudentCountForClass(cls);
   return `
-    <h2 class="screen-heading-print-hide" style="text-align:center">শিক্ষার্থী তালিকা — ${esc(cls)}</h2>
+    <h2 class="screen-heading-print-hide" style="text-align:center">শিক্ষার্থী তালিকা — ${esc(cls)} (মোট: <span id="clsTotalSavedCount" class="num-en">${toBnDigits(savedCount)}</span> জন)</h2>
     <div class="actions no-print">
       <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
       <button type="button" class="action" onclick="addStudentMasterRow('${esc(cls)}')">➕ ছাত্র যোগ করুন</button>
@@ -994,6 +1024,11 @@ function renderStudentMasterTable(cls) {
   `;
 }
 
+function refreshMasterCountLabel(cls) {
+  const el = document.getElementById('clsTotalSavedCount');
+  if (el) el.textContent = toBnDigits(getSavedStudentCountForClass(cls));
+}
+
 function onMasterDakhilaInput(inputEl, cls, idx) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
@@ -1015,6 +1050,7 @@ function onMasterDakhilaInput(inputEl, cls, idx) {
     });
     clearDakhilaLockWarning();
     saveData();
+    refreshMasterCountLabel(cls);
     hideAllDakhilaPopups();
     return;
   }
@@ -1056,6 +1092,7 @@ function onMasterStudentNameInput(inputEl, cls, idx) {
     currentSt.dakhila = formatEnglishWithDashEvery5(dakVal);
   }
   saveData();
+  refreshMasterCountLabel(cls);
 }
 
 function handleEnDigitsInput(inputEl, cb) {
@@ -2420,9 +2457,13 @@ function openQuestion() {
       ${renderWatermarkHtml()}
       <div style="position:relative;z-index:1">
         <div class="question-head">
-          ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" style="max-height:60px;margin:0 auto 4px;display:block">` : ''}
-          <input class="question-school" value="${esc(appData.institutionName)}" oninput="appData.institutionName=this.value;saveData()">
-          <input class="question-address" value="${esc(appData.institutionAddress)}" oninput="appData.institutionAddress=this.value;saveData()">
+          <div class="inst-header-row">
+            ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" class="inst-header-logo">` : ''}
+            <div class="inst-header-text" style="flex:1">
+              <input class="question-school" value="${esc(appData.institutionName)}" oninput="appData.institutionName=this.value;saveData()">
+              <input class="question-address" value="${esc(appData.institutionAddress)}" oninput="appData.institutionAddress=this.value;saveData()">
+            </div>
+          </div>
           <div class="question-meta-grid">
             <div class="question-meta-row">
               <label>পরীক্ষা:</label>

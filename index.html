@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>মাদ্রাসা ব্যবস্থাপনা</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{-webkit-user-select:text;user-select:text}
@@ -27,7 +26,7 @@ h3{font-size:18px;margin:10px 0 8px}
 .classes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
 .classes button{padding:13px 8px;background:#fff;border:1px solid #333;border-radius:3px;font-size:15px;cursor:pointer;font-weight:700;line-height:1.3;text-align:center}
 .classes button:hover,.classes button.active-cls{background:#14543f;color:#fff}
-.sheet-wrap{overflow:auto;background:#fff;border:2px solid #222;margin-top:8px}
+.sheet-wrap{overflow-x:auto;overflow-y:visible;background:#fff;border:2px solid #222;margin-top:8px}
 .sheet{border-collapse:collapse;width:100%;table-layout:fixed}
 .sheet.wide-sheet{width:max-content;min-width:100%;table-layout:auto}
 .sheet th,.sheet td{border:1px solid #222;padding:2px 4px;height:28px;vertical-align:middle;word-break:break-word;font-size:13.5px}
@@ -91,7 +90,6 @@ h3{font-size:18px;margin:10px 0 8px}
 .print-only{display:none}
 .q-print-line{display:none;border-bottom:2px solid #111;margin:8px 0 12px}
 
-/* লাল সতর্কবার্তা ব্যানার */
 .dakhila-error-banner{
   display:none;
   background:#c60000;
@@ -103,13 +101,9 @@ h3{font-size:18px;margin:10px 0 8px}
   font-size:14.5px;
   font-weight:800;
   line-height:1.45;
-  box-shadow:0 3px 10px rgba(198,0,0,0.28);
 }
-.dakhila-error-banner.show{
-  display:block;
-}
+.dakhila-error-banner.show{display:block}
 
-/* তারিখ ক্যালেন্ডার ইনপুট ও অটো বার */
 .calendar-date-input{
   width:100%;
   min-width:118px;
@@ -130,7 +124,7 @@ h3{font-size:18px;margin:10px 0 8px}
   min-height:18px;
 }
 
-/* রুটিন কলাম ও ঘর ১.৫ ইঞ্চি এবং কিতাবের নাম একাধিক লাইনে */
+/* শুধু রুটিনের কিতাব/বিষয়ের ঘর ১.৫ ইঞ্চি ও একাধিক লাইনে */
 .routine-table th.routine-cls-col,
 .routine-table td.routine-cls-col{
   min-width:1.5in;
@@ -177,7 +171,6 @@ h3{font-size:18px;margin:10px 0 8px}
   width:1.35in;
 }
 
-/* সকল ছাত্র-ছাত্রীর তথ্য */
 .student-master-table th,
 .student-master-table td{
   height:27px;
@@ -191,14 +184,6 @@ h3{font-size:18px;margin:10px 0 8px}
   max-width:1in;
 }
 
-/* পিডিএফ ভিউয়ার মোডাল */
-#pdfViewerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99999;flex-direction:column}
-#pdfViewerModal.open{display:flex}
-.pdf-viewer-bar{background:#14543f;color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.pdf-viewer-bar button{padding:7px 12px;border:1px solid #fff;background:#fff;color:#111;border-radius:3px;font-weight:700;cursor:pointer}
-.pdf-viewer-body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.pdf-page-img{max-width:100%;width:794px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,0.45);border-radius:2px}
-
 @media(max-width:680px){
   header h1{font-size:22px}
   .menu,.classes{grid-template-columns:repeat(2,1fr);gap:8px}
@@ -207,57 +192,6 @@ h3{font-size:18px;margin:10px 0 8px}
   .admit-ref-fields,.question-meta-grid{grid-template-columns:1fr}
 }
 textarea{resize:none}
-
-/* প্রিন্ট ও পিডিএফ ক্যাপচারে সাইডের অপ্রয়োজনীয় দাগ বা কাটা এড়াতে পরিপূর্ণ লেআউট */
-body.pdf-capture-mode,
-body.pdf-capture-mode *{
-  box-shadow:none!important;
-}
-body.pdf-capture-mode{
-  background:#fff!important;
-}
-body.pdf-capture-mode .no-print,
-body.pdf-capture-mode .dakhila-suggest-box,
-body.pdf-capture-mode .dakhila-error-banner,
-body.pdf-capture-mode #pdfViewerModal,
-body.pdf-capture-mode .screen-heading-print-hide,
-body.pdf-capture-mode .routine-sub-heading-print-hide,
-body.pdf-capture-mode .routine-del-cls-btn{display:none!important}
-body.pdf-capture-mode .print-only{display:block!important;text-align:center;margin-bottom:6px}
-body.pdf-capture-mode .q-print-line{display:block!important}
-body.pdf-capture-mode .question-head input,
-body.pdf-capture-mode .question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
-body.pdf-capture-mode .sheet-wrap{overflow:visible!important;border:1px solid #000!important}
-body.pdf-capture-mode .sheet,
-body.pdf-capture-mode .sheet.wide-sheet{width:100%!important;min-width:100%!important;table-layout:fixed!important}
-body.pdf-capture-mode .sheet th,
-body.pdf-capture-mode .sheet td{
-  height:auto!important;
-  min-height:22px!important;
-  padding:2px 2px!important;
-  font-size:9px!important;
-  white-space:normal!important;
-  word-break:break-word!important;
-  overflow-wrap:break-word!important;
-}
-body.pdf-capture-mode .sheet input{
-  min-height:17px!important;
-  height:17px!important;
-  padding:0 1px!important;
-  font-size:9px!important;
-}
-body.pdf-capture-mode .sheet textarea{
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:22px!important;
-  padding:1px 2px!important;
-  font-size:9px!important;
-  line-height:1.3!important;
-  white-space:pre-wrap!important;
-  word-break:break-word!important;
-  overflow:visible!important;
-}
 
 @page{size:A4 portrait;margin:6mm}
 @media print{
@@ -270,10 +204,8 @@ body.pdf-capture-mode .sheet textarea{
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  *{
-    box-shadow:none!important;
-  }
-  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.dakhila-error-banner,#pdfViewerModal,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
+  *{box-shadow:none!important}
+  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.dakhila-error-banner,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
   main{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
   .screen.active{display:block!important;width:100%!important}
   .print-only{display:block!important;text-align:center;margin-bottom:6px}
@@ -281,13 +213,34 @@ body.pdf-capture-mode .sheet textarea{
   .question-head{border:none!important;padding:4px 0!important}
   .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
   .question-editor{border:none!important;padding:6px 0!important;min-height:auto!important;margin-top:4px!important}
-  .sheet-wrap{overflow:visible!important;border:1px solid #000!important;width:100%!important}
-  .sheet,.sheet.wide-sheet{width:100%!important;min-width:100%!important;max-width:100%!important;table-layout:fixed!important}
+
+  /* মাদ্রাসার হেডার ও রুটিন টেবিল আলাদা পরিচ্ছন্ন লেআউটে */
+  .inst-print-header{
+    display:block!important;
+    text-align:center!important;
+    width:100%!important;
+    margin-bottom:8px!important;
+    padding-bottom:6px!important;
+    border-bottom:1.5px solid #111!important;
+  }
+  .sheet-wrap{
+    overflow:visible!important;
+    border:1px solid #000!important;
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  .sheet,.sheet.wide-sheet{
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+  }
   .sheet th,.sheet td{
     height:auto!important;
     min-height:22px!important;
     padding:2px 2px!important;
-    font-size:8.5px!important;
+    font-size:8.2px!important;
     white-space:normal!important;
     word-break:break-word!important;
     overflow-wrap:break-word!important;
@@ -296,7 +249,7 @@ body.pdf-capture-mode .sheet textarea{
     min-height:16px!important;
     height:16px!important;
     padding:0 1px!important;
-    font-size:8.5px!important;
+    font-size:8.2px!important;
   }
   .sheet textarea{
     display:block!important;
@@ -304,7 +257,7 @@ body.pdf-capture-mode .sheet textarea{
     height:auto!important;
     min-height:22px!important;
     padding:1px 2px!important;
-    font-size:8.5px!important;
+    font-size:8.2px!important;
     line-height:1.3!important;
     white-space:pre-wrap!important;
     word-break:break-word!important;
@@ -376,19 +329,8 @@ body.pdf-capture-mode .sheet textarea{
   </section>
 </main>
 
-<div id="pdfViewerModal" class="no-print">
-  <div class="pdf-viewer-bar">
-    <span id="pdfViewerTitle" style="font-weight:800;font-size:15px">📄 পিডিএফ পৃষ্ঠা প্রিভিউ</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" onclick="window.print()">🖨️ প্রিন্ট / সেভ PDF</button>
-      <button type="button" onclick="closePdfViewer()">✖️ বন্ধ করুন</button>
-    </div>
-  </div>
-  <div id="pdfViewerBody" class="pdf-viewer-body"></div>
-</div>
-
 <script>
-const APP_VERSION = '2.6';
+const APP_VERSION = '2.7';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -617,7 +559,6 @@ function defaultData() {
 }
 
 let appData = loadData();
-let currentPdfContext = { targetId: '', fileName: 'madrasa-file', sectionLabel: 'ফাইল' };
 let selectedQuestionCells = [];
 
 function showDakhilaLockWarning(msg) {
@@ -634,7 +575,6 @@ function clearDakhilaLockWarning() {
   banner.classList.remove('show');
 }
 
-/* মাদ্রাসার শুরু থেকে শেষ পর্যন্ত সংরক্ষিত দাখিলা রেকর্ড খুঁজে বের করা */
 function findLockedStudentByDakhila(dakhilaVal, excludeStudentId) {
   const key = normalizeDakhilaKey(dakhilaVal);
   if (!key) return null;
@@ -794,7 +734,7 @@ function renderWatermarkHtml() {
 
 function renderInstHeaderHtml() {
   return `
-    <div style="text-align:center;margin-bottom:8px">
+    <div class="inst-print-header" style="text-align:center;margin-bottom:8px">
       ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" style="max-height:66px;margin:0 auto 4px;display:block">` : ''}
       <div style="font-size:19px;font-weight:900;color:#0b397e;line-height:1.25">${esc(appData.institutionName)}</div>
       <div style="font-size:13.5px;font-weight:700;color:#17663c;margin-top:2px;line-height:1.2">${esc(appData.institutionAddress)}</div>
@@ -815,28 +755,23 @@ function goHome() {
   showScreen('home');
 }
 
-function setTopBar(backHtml, pdfTargetId, pdfFilename, sectionLabel) {
-  currentPdfContext = {
-    targetId: pdfTargetId,
-    fileName: pdfFilename || 'madrasa-file',
-    sectionLabel: sectionLabel || 'ফাইল'
-  };
+function triggerInstantPdfSave() {
+  autoResizeAllRoutineTextareas();
+  window.print();
+}
+
+function setTopBar(backHtml) {
   const bar = document.getElementById('topBarControls');
   bar.innerHTML = `
     ${backHtml}
     <button type="button" class="action" onclick="window.print()">🖨️ প্রিন্ট</button>
-    <button type="button" class="action" onclick="exportPdfAndShare()">📄 পিডিএফ</button>
+    <button type="button" class="action" onclick="triggerInstantPdfSave()">📄 পিডিএফ</button>
   `;
 }
 
 function openSavedFilesHub() {
   showScreen('content');
-  setTopBar(
-    `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`,
-    'savedFilesViewArea',
-    'সেভ-করা-ফাইল',
-    'সেভ করা ফাইল'
-  );
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
   const container = document.getElementById('viewContainer');
   container.innerHTML = `
     <h2 class="screen-heading-print-hide">📁 সেভ করা ফাইল</h2>
@@ -870,95 +805,6 @@ function deleteSavedArchiveItem(idx) {
   openSavedFilesHub();
 }
 
-function closePdfViewer() {
-  const modal = document.getElementById('pdfViewerModal');
-  const body = document.getElementById('pdfViewerBody');
-  if (modal) modal.classList.remove('open');
-  if (body) body.innerHTML = '';
-}
-
-/* পুরো এলিমেন্টকে স্কেল করে পরিপূর্ণ A4 পৃষ্ঠায় ক্যানভাস তৈরি */
-async function renderFullPageCanvas(el) {
-  const targetWidth = Math.max(el.scrollWidth, el.offsetWidth, 780);
-  const canvas = await html2canvas(el, {
-    scale: 2,
-    useCORS: true,
-    backgroundColor: '#ffffff',
-    scrollX: 0,
-    scrollY: 0,
-    windowWidth: targetWidth
-  });
-  return canvas;
-}
-
-async function exportPdfAndShare() {
-  const { targetId, sectionLabel } = currentPdfContext;
-  const el = document.getElementById(targetId);
-  const modal = document.getElementById('pdfViewerModal');
-  const viewerBody = document.getElementById('pdfViewerBody');
-  const viewerTitle = document.getElementById('pdfViewerTitle');
-
-  if (!el || !modal || !viewerBody) {
-    window.print();
-    return;
-  }
-
-  if (viewerTitle) {
-    viewerTitle.textContent = `📄 ${sectionLabel || 'পিডিএফ'} — পরিপূর্ণ পৃষ্ঠা`;
-  }
-  viewerBody.innerHTML = `<div style="color:#fff;font-size:16px;font-weight:700;padding:24px">পরিপূর্ণ পেজ পিডিএফ হিসেবে তৈরি হচ্ছে...</div>`;
-  modal.classList.add('open');
-
-  document.body.classList.add('pdf-capture-mode');
-  autoResizeAllRoutineTextareas();
-  await new Promise(r => setTimeout(r, 180));
-
-  try {
-    if (typeof html2canvas === 'function') {
-      const sourceCanvas = await renderFullPageCanvas(el);
-      const a4Ratio = 297 / 210; // A4 অনুপাত
-      const pageWidthPx = sourceCanvas.width;
-      const pageHeightPx = Math.floor(pageWidthPx * a4Ratio);
-      const totalPages = Math.max(1, Math.ceil(sourceCanvas.height / pageHeightPx));
-
-      viewerBody.innerHTML = '';
-
-      const banner = document.createElement('div');
-      banner.style.cssText = 'background:#fff;padding:8px 14px;border-radius:3px;font-weight:800;font-size:14px;text-align:center';
-      banner.textContent = `পরিপূর্ণ পেজ তৈরি হয়েছে (মোট পৃষ্ঠা: ${toBnDigits(totalPages)} টি) — জুম করে স্পষ্ট দেখতে পারবেন`;
-      viewerBody.appendChild(banner);
-
-      for (let p = 0; p < totalPages; p++) {
-        const sy = p * pageHeightPx;
-        const sh = Math.min(pageHeightPx, sourceCanvas.height - sy);
-        const pageCanvas = document.createElement('canvas');
-        pageCanvas.width = pageWidthPx;
-        pageCanvas.height = pageHeightPx;
-        const ctx = pageCanvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, pageWidthPx, pageHeightPx);
-        ctx.drawImage(sourceCanvas, 0, sy, pageWidthPx, sh, 0, 0, pageWidthPx, sh);
-
-        const img = document.createElement('img');
-        img.className = 'pdf-page-img';
-        img.src = pageCanvas.toDataURL('image/jpeg', 0.96);
-        img.alt = `পৃষ্ঠা ${p + 1}`;
-        viewerBody.appendChild(img);
-      }
-      return;
-    }
-  } catch (e) {
-    viewerBody.innerHTML = `<div style="color:#fff;padding:20px">পিডিএফ তৈরি করতে সমস্যা হয়েছে, প্রিন্ট ডায়ালগ খোলা হচ্ছে...</div>`;
-    setTimeout(() => {
-      closePdfViewer();
-      window.print();
-    }, 600);
-  } finally {
-    document.body.classList.remove('pdf-capture-mode');
-    autoResizeAllRoutineTextareas();
-  }
-}
-
 function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -986,10 +832,7 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
   setTopBar(
     isGridView
       ? `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`
-      : `<button type="button" class="back" onclick="openStudentsHub(null, true)">← শ্রেণী নির্বাচন</button>`,
-    'studentsPrintableArea',
-    activeCls ? `ছাত্র-তথ্য-${activeCls}` : 'সকল-ছাত্র-ছাত্রীর-তথ্য',
-    activeCls ? `ছাত্র তথ্য — ${activeCls}` : 'সকল ছাত্র-ছাত্রীর তথ্য'
+      : `<button type="button" class="back" onclick="openStudentsHub(null, true)">← শ্রেণী নির্বাচন</button>`
   );
 
   if (isGridView) {
@@ -1136,7 +979,6 @@ function onMasterDakhilaInput(inputEl, cls, idx) {
 
   const existingOwner = findLockedStudentByDakhila(formatted, currentSt.id);
   if (existingOwner) {
-    // এই দাখিলায় ইতিমধ্যে একজনের নাম সংরক্ষিত আছে
     showDakhilaLockWarning(
       `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না। আগে সকল ছাত্র-ছাত্রীর তথ্য থেকে ওই দাখিলার শিক্ষার্থী মুছে ফেলতে হবে।`
     );
@@ -1219,10 +1061,7 @@ function openSheet(type, title, selectedClass, inJamatMode) {
   setTopBar(
     showClassPicker
       ? `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`
-      : `<button type="button" class="back" onclick="openSheet('${esc(type)}','${esc(title)}',null,false)">← শ্রেণী নির্বাচন</button>`,
-    'sheetPrintableArea',
-    activeCls ? `${title}-${activeCls}` : title,
-    activeCls ? `${title} — ${activeCls}` : title
+      : `<button type="button" class="back" onclick="openSheet('${esc(type)}','${esc(title)}',null,false)">← শ্রেণী নির্বাচন</button>`
   );
 
   if (showClassPicker) {
@@ -1604,7 +1443,7 @@ function removeSheetRow(type, title, cls) {
   }
 }
 
-/* ---------------- পরীক্ষার রুটিন ও ক্লাস রুটিন ---------------- */
+/* ---------------- পরীক্ষার রুটিন ও ক্লাস রুটিন (স্ক্রল ধরে রেখে শুধু টেবিল আপডেট) ---------------- */
 function autoResizeTextarea(ta) {
   if (!ta) return;
   ta.style.height = 'auto';
@@ -1615,21 +1454,80 @@ function autoResizeAllRoutineTextareas() {
   document.querySelectorAll('textarea.routine-sub-textarea').forEach(ta => autoResizeTextarea(ta));
 }
 
+function renderRoutineGridOnly(key, title) {
+  const tableHolder = document.getElementById('routineTableHolder');
+  if (!tableHolder) return;
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
+
+  tableHolder.innerHTML = `
+    <div class="sheet-wrap">
+      <table class="sheet wide-sheet routine-table">
+        <thead>
+          <tr>
+            <th style="width:46px">ক্রমিক</th>
+            <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও তারিখ'}</th>
+            ${visibleClasses.map(c => `
+              <th class="routine-cls-col">
+                <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
+                <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${r.periods.map((p, pi) => {
+            if (key === 'exam') {
+              return `
+                <tr>
+                  <td class="center num-en">${pi + 1}</td>
+                  <td class="routine-period-col" style="padding:4px;height:auto">
+                    ${renderCalendarDateField(`rt_ex_date_${pi}`, `rt_ex_day_${pi}`, p.date, `onRoutineExamDateChange(${pi}, this.value)`)}
+                  </td>
+                  ${visibleClasses.map(c => {
+                    const cellKey = pi + '_' + c;
+                    const val = r.grid[cellKey] || '';
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
+                  }).join('')}
+                </tr>
+              `;
+            } else {
+              return `
+                <tr>
+                  <td class="center num-en">${pi + 1}</td>
+                  <td class="routine-period-col" style="padding:4px;height:auto">
+                    <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:21px">
+                    <input placeholder="সময় (যেমন: ৯:০০ - ৯:৪৫)" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:11.5px;color:#333;height:20px;margin-top:2px">
+                    <div style="margin-top:3px">
+                      ${renderCalendarDateField(`rt_cl_date_${pi}`, `rt_cl_day_${pi}`, p.date, `onRoutineClassDateChange(${pi}, this.value)`)}
+                    </div>
+                  </td>
+                  ${visibleClasses.map(c => {
+                    const cellKey = pi + '_' + c;
+                    const val = r.grid[cellKey] || '';
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
+                  }).join('')}
+                </tr>
+              `;
+            }
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  setTimeout(autoResizeAllRoutineTextareas, 20);
+}
+
 function openRoutine(key, title) {
   showScreen('content');
   const r = appData.routines[key];
   normalizeRoutineData(r, key);
   const years = getDynamicYears();
-  const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
   const examOptions = [...EXAM_TYPES_LIST];
   if (r.examType && !examOptions.includes(r.examType)) examOptions.unshift(r.examType);
 
-  setTopBar(
-    `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`,
-    'routinePrintableArea',
-    title,
-    title
-  );
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">${esc(title)}</h2>
@@ -1642,93 +1540,42 @@ function openRoutine(key, title) {
       <button type="button" class="action" onclick="window.print()">🖨️ প্রিন্ট</button>
     </div>
 
+    <div class="card" style="margin-bottom:10px">
+      ${renderInstHeaderHtml()}
+      <div class="question-meta-grid no-print">
+        <div class="question-meta-row">
+          <label>${key === 'exam' ? 'পরীক্ষা নির্বাচন:' : 'রুটিনের ধরন:'}</label>
+          ${key === 'exam'
+            ? `<select onchange="appData.routines['${key}'].examType=this.value;document.getElementById('rtExamLabel').textContent=this.value;saveData()">
+                 ${examOptions.map(ex => `<option value="${esc(ex)}" ${ex === r.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}
+               </select>`
+            : `<input value="${esc(r.examType)}" oninput="appData.routines['${key}'].examType=this.value;saveData()">`
+          }
+        </div>
+        <div class="question-meta-row">
+          <label>হিজরী সন:</label>
+          <select onchange="appData.routines['${key}'].arabicYear=this.value;document.getElementById('rtArLabel').textContent=this.value;saveData()">
+            ${years.arabicList.map(y => `<option value="${esc(y)}" ${y === r.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="question-meta-row">
+          <label>ইংরেজি সন:</label>
+          <select onchange="appData.routines['${key}'].englishYear=this.value;document.getElementById('rtEnLabel').textContent=this.value;saveData()">
+            ${years.englishList.map(y => `<option value="${esc(y)}" ${y === r.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="routine-sub-heading-print-hide" style="text-align:center;margin:8px 0;font-weight:800">
+        <div style="font-size:15px"><span id="rtExamLabel">${key === 'exam' ? esc(r.examType) : esc(title)}</span></div>
+        <div style="font-size:13px"><span id="rtArLabel">${esc(r.arabicYear)}</span> / <span id="rtEnLabel">${esc(r.englishYear)}</span></div>
+      </div>
+    </div>
+
     <div id="routinePrintableArea" class="card" style="position:relative">
       ${renderWatermarkHtml()}
       <div style="position:relative;z-index:1">
-        ${renderInstHeaderHtml()}
-        <div class="question-meta-grid no-print">
-          <div class="question-meta-row">
-            <label>${key === 'exam' ? 'পরীক্ষা নির্বাচন:' : 'রুটিনের ধরন:'}</label>
-            ${key === 'exam'
-              ? `<select onchange="appData.routines['${key}'].examType=this.value;saveData();openRoutine('${esc(key)}','${esc(title)}')">
-                   ${examOptions.map(ex => `<option value="${esc(ex)}" ${ex === r.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}
-                 </select>`
-              : `<input value="${esc(r.examType)}" oninput="appData.routines['${key}'].examType=this.value;saveData()">`
-            }
-          </div>
-          <div class="question-meta-row">
-            <label>হিজরী সন:</label>
-            <select onchange="appData.routines['${key}'].arabicYear=this.value;saveData();openRoutine('${esc(key)}','${esc(title)}')">
-              ${years.arabicList.map(y => `<option value="${esc(y)}" ${y === r.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="question-meta-row">
-            <label>ইংরেজি সন:</label>
-            <select onchange="appData.routines['${key}'].englishYear=this.value;saveData();openRoutine('${esc(key)}','${esc(title)}')">
-              ${years.englishList.map(y => `<option value="${esc(y)}" ${y === r.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        <div class="routine-sub-heading-print-hide" style="text-align:center;margin:8px 0;font-weight:800">
-          <div style="font-size:15px">${key === 'exam' ? esc(r.examType) : esc(title)}</div>
-          <div style="font-size:13px">${esc(r.arabicYear)} / ${esc(r.englishYear)}</div>
-        </div>
-
-        <div class="sheet-wrap">
-          <table class="sheet wide-sheet routine-table">
-            <thead>
-              <tr>
-                <th style="width:46px">ক্রমিক</th>
-                <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও তারিখ'}</th>
-                ${visibleClasses.map(c => `
-                  <th class="routine-cls-col">
-                    <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
-                    <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
-                  </th>
-                `).join('')}
-              </tr>
-            </thead>
-            <tbody>
-              ${r.periods.map((p, pi) => {
-                if (key === 'exam') {
-                  return `
-                    <tr>
-                      <td class="center num-en">${pi + 1}</td>
-                      <td class="routine-period-col" style="padding:4px;height:auto">
-                        ${renderCalendarDateField(`rt_ex_date_${pi}`, `rt_ex_day_${pi}`, p.date, `onRoutineExamDateChange(${pi}, this.value)`)}
-                      </td>
-                      ${visibleClasses.map(c => {
-                        const cellKey = pi + '_' + c;
-                        const val = r.grid[cellKey] || '';
-                        return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
-                      }).join('')}
-                    </tr>
-                  `;
-                } else {
-                  return `
-                    <tr>
-                      <td class="center num-en">${pi + 1}</td>
-                      <td class="routine-period-col" style="padding:4px;height:auto">
-                        <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:21px">
-                        <input placeholder="সময় (যেমন: ৯:০০ - ৯:৪৫)" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:11.5px;color:#333;height:20px;margin-top:2px">
-                        <div style="margin-top:3px">
-                          ${renderCalendarDateField(`rt_cl_date_${pi}`, `rt_cl_day_${pi}`, p.date, `onRoutineClassDateChange(${pi}, this.value)`)}
-                        </div>
-                      </td>
-                      ${visibleClasses.map(c => {
-                        const cellKey = pi + '_' + c;
-                        const val = r.grid[cellKey] || '';
-                        return `<td class="routine-cls-col" style="height:auto"><textarea rows="2" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
-                      }).join('')}
-                    </tr>
-                  `;
-                }
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-
+        <div id="routineTableHolder"></div>
         <div style="margin-top:12px">
           <label style="font-weight:700;display:block;margin-bottom:6px">নির্দেশনা / নিয়মাবলি:</label>
           <textarea style="width:100%;min-height:95px;padding:8px;border:1px solid #777;background:transparent" oninput="appData.routines['${key}'].rules=this.value;saveData()">${esc(r.rules)}</textarea>
@@ -1737,7 +1584,7 @@ function openRoutine(key, title) {
     </div>
   `;
 
-  setTimeout(autoResizeAllRoutineTextareas, 30);
+  renderRoutineGridOnly(key, title);
 }
 
 function renameRoutineClass(key, oldName, newName) {
@@ -1793,7 +1640,7 @@ function addRoutinePeriod(key, title) {
     r.periods.push({ label: toBnDigits(r.periods.length + 1) + 'ম ঘণ্টা', time: '', date: '' });
   }
   saveData();
-  openRoutine(key, title);
+  renderRoutineGridOnly(key, title);
 }
 
 function removeRoutinePeriod(key, title) {
@@ -1801,7 +1648,7 @@ function removeRoutinePeriod(key, title) {
   if (r.periods.length > 1) {
     r.periods.pop();
     saveData();
-    openRoutine(key, title);
+    renderRoutineGridOnly(key, title);
   }
 }
 
@@ -1810,14 +1657,14 @@ function excludeRoutineClass(key, title, cls) {
   if (!Array.isArray(r.excludedClasses)) r.excludedClasses = [];
   if (!r.excludedClasses.includes(cls)) r.excludedClasses.push(cls);
   saveData();
-  openRoutine(key, title);
+  renderRoutineGridOnly(key, title);
 }
 
 function restoreExcludedRoutineClasses(key, title) {
   const exc = appData.routines[key].excludedClasses || [];
   if (exc.length > 0) exc.pop();
   saveData();
-  openRoutine(key, title);
+  renderRoutineGridOnly(key, title);
 }
 
 function excludeLastRoutineClass(key, title) {
@@ -1829,19 +1676,14 @@ function excludeLastRoutineClass(key, title) {
     if (!Array.isArray(r.excludedClasses)) r.excludedClasses = [];
     r.excludedClasses.push(lastCls);
     saveData();
-    openRoutine(key, title);
+    renderRoutineGridOnly(key, title);
   }
 }
 
 /* ---------------- পরীক্ষার ফলাফল ---------------- */
 function openResultModeSelect() {
   showScreen('content');
-  setTopBar(
-    `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`,
-    'resultModeCard',
-    'পরীক্ষার-ফলাফল',
-    'পরীক্ষার ফলাফল'
-  );
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
   document.getElementById('viewContainer').innerHTML = `
     <div id="resultModeCard">
       <h2 class="screen-heading-print-hide">পরীক্ষার ফলাফল</h2>
@@ -1883,12 +1725,7 @@ function openPersonalResult() {
   const years = getDynamicYears();
   const allCls = getAllClasses();
 
-  setTopBar(
-    `<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`,
-    'personalResultCard',
-    'ব্যক্তিগত-ফলাফল',
-    'ব্যক্তিগত ফলাফল'
-  );
+  setTopBar(`<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`);
 
   let totalFull = 0, totalObt = 0;
   pr.subjects.forEach(s => {
@@ -2118,12 +1955,7 @@ function removePersonalResultSubject() {
 /* ---------------- প্রবেশপত্র তৈরি ---------------- */
 function openAdmitModeSelect() {
   showScreen('content');
-  setTopBar(
-    `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`,
-    'admitModeCard',
-    'প্রবেশপত্র',
-    'প্রবেশপত্র তৈরি করুন'
-  );
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
 
   document.getElementById('viewContainer').innerHTML = `
     <div id="admitModeCard">
@@ -2144,12 +1976,7 @@ function openSingleAdmit() {
   const allCls = getAllClasses();
   if (!EXAM_TYPES_LIST.includes(a.examType)) a.examType = EXAM_TYPES_LIST[0];
 
-  setTopBar(
-    `<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`,
-    'singleAdmitCard',
-    'একক-প্রবেশপত্র',
-    'একক প্রবেশপত্র'
-  );
+  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">একক প্রবেশপত্র</h2>
@@ -2341,12 +2168,7 @@ function openBulkFourAdmit(selectedClass) {
     a.selectedIds = students.slice(0, 4).map(s => s.id);
   }
 
-  setTopBar(
-    `<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`,
-    'bulkFourAdmitSheet',
-    `প্রবেশপত্র-চারটি-${cls}`,
-    `একসঙ্গে চারটি প্রবেশপত্র — ${cls}`
-  );
+  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`);
 
   const chosenStudents = students.filter(s => a.selectedIds.includes(s.id));
   const pages = [];
@@ -2540,12 +2362,7 @@ function openQuestion() {
   const allCls = getAllClasses();
   selectedQuestionCells = [];
 
-  setTopBar(
-    `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`,
-    'questionPrintableArea',
-    'প্রশ্নপত্র',
-    'প্রশ্ন তৈরি করুন'
-  );
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">প্রশ্ন তৈরি করুন</h2>
@@ -2815,7 +2632,7 @@ async function checkOnlineAutoUpdate() {
     const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
     const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '2.6';
+    const localVer = localVerMatch ? localVerMatch[1] : '2.7';
     if (remoteVer && remoteVer !== localVer) {
       const st = document.getElementById('statusText');
       if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';

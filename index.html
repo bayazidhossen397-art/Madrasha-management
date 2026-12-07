@@ -29,9 +29,9 @@ h3{font-size:18px;margin:10px 0 8px}
 .sheet-wrap{overflow-x:auto;overflow-y:visible;background:#fff;border:1px solid #333;margin-top:6px}
 .sheet{border-collapse:collapse;width:100%;table-layout:fixed}
 .sheet.wide-sheet{width:max-content;min-width:100%;table-layout:auto}
-.sheet th,.sheet td{border:1px solid #333;padding:2px 3px;height:26px;vertical-align:middle;word-break:break-word;font-size:12.5px}
-.sheet th{background:#eee;font-weight:700;text-align:center;padding:3px 2px;font-size:12px}
-.sheet input,.sheet textarea{width:100%;border:0;outline:0;background:transparent;font:inherit;padding:1px 2px;min-height:18px;height:20px}
+.sheet th,.sheet td{border:1px solid #333;padding:3px 4px;min-height:28px;vertical-align:middle;word-break:break-word;font-size:13px}
+.sheet th{background:#eee;font-weight:700;text-align:center;padding:4px 3px;font-size:12.5px}
+.sheet input,.sheet textarea{width:100%;border:0;outline:0;background:transparent;font:inherit;padding:2px;min-height:20px}
 .sheet input:focus,.sheet textarea:focus{background:#fff4a8}
 .center{text-align:center}
 .totalrow td{font-weight:700;background:#eee}
@@ -107,7 +107,6 @@ h3{font-size:18px;margin:10px 0 8px}
 .routine-date-only-input{
   width:100%;
   border:0;
-  border-bottom:1px dotted #999;
   background:transparent;
   font-size:12px;
   padding:1px 2px;
@@ -117,15 +116,16 @@ h3{font-size:18px;margin:10px 0 8px}
 
 .routine-table th.routine-cls-col,
 .routine-table td.routine-cls-col{
-  min-width:105px;
-  width:105px;
+  min-width:110px;
+  width:110px;
 }
 .routine-table th.routine-cls-col input.routine-cls-edit{
   font-weight:700;
   text-align:center;
   height:18px;
-  font-size:11.5px;
-  border-bottom:1px dashed #888;
+  font-size:12px;
+  border:0;
+  background:transparent;
 }
 .routine-del-cls-btn{
   margin-top:2px;
@@ -149,7 +149,7 @@ h3{font-size:18px;margin:10px 0 8px}
   min-height:24px;
   line-height:1.25;
   padding:1px 2px;
-  font-size:11.5px;
+  font-size:12px;
   white-space:pre-wrap;
   word-break:break-word;
   overflow-wrap:break-word;
@@ -184,7 +184,7 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 textarea{resize:none}
 
-@page{size:A4 landscape;margin:5mm}
+@page{size:A4 landscape;margin:6mm}
 @media print{
   html,body{
     width:100%!important;
@@ -198,12 +198,13 @@ textarea{resize:none}
   *{box-shadow:none!important}
   header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.dakhila-error-banner,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
 
-  select,input[type="date"]{
+  select,input{
     -webkit-appearance:none!important;
     -moz-appearance:none!important;
     appearance:none!important;
     background-image:none!important;
     border:none!important;
+    outline:none!important;
   }
   select::-ms-expand{display:none!important}
   input[type="date"]::-webkit-calendar-picker-indicator,
@@ -218,6 +219,7 @@ textarea{resize:none}
 
   main{padding:0!important;max-width:none!important;width:100%!important;margin:0!important}
   .screen.active{display:block!important;width:100%!important}
+  #viewContainer{width:100%!important;margin:0!important;padding:0!important}
   .print-only{display:block!important;text-align:center;margin-bottom:4px}
   .q-print-line{display:block!important}
   .question-head{border:none!important;padding:4px 0!important}
@@ -228,15 +230,18 @@ textarea{resize:none}
     display:block!important;
     text-align:center!important;
     width:100%!important;
-    margin-bottom:4px!important;
-    padding-bottom:2px!important;
+    margin:0 0 6px 0!important;
+    padding:0 0 4px 0!important;
+    border:none!important;
     border-bottom:1px solid #333!important;
+    background:transparent!important;
   }
   .card{
     border:none!important;
     padding:0!important;
-    margin:0!important;
+    margin:0 0 6px 0!important;
     width:100%!important;
+    background:transparent!important;
   }
   .sheet-wrap{
     overflow:visible!important;
@@ -248,15 +253,15 @@ textarea{resize:none}
     width:100%!important;
     min-width:100%!important;
     max-width:100%!important;
-    table-layout:auto!important;
+    table-layout:fixed!important;
     border-collapse:collapse!important;
     border:1px solid #333!important;
   }
   .sheet th,.sheet td{
     height:auto!important;
-    min-height:16px!important;
-    padding:1.5px 2px!important;
-    font-size:7.5px!important;
+    min-height:18px!important;
+    padding:2px!important;
+    font-size:8px!important;
     border:1px solid #333!important;
     white-space:normal!important;
     word-break:break-word!important;
@@ -270,10 +275,10 @@ textarea{resize:none}
     width:auto!important;
   }
   .sheet input{
-    min-height:13px!important;
-    height:13px!important;
+    min-height:14px!important;
+    height:14px!important;
     padding:0 1px!important;
-    font-size:7.5px!important;
+    font-size:8px!important;
     border:none!important;
     background:transparent!important;
   }
@@ -281,10 +286,10 @@ textarea{resize:none}
     display:block!important;
     width:100%!important;
     height:auto!important;
-    min-height:15px!important;
+    min-height:16px!important;
     padding:0 1px!important;
-    font-size:7.5px!important;
-    line-height:1.2!important;
+    font-size:8px!important;
+    line-height:1.25!important;
     white-space:pre-wrap!important;
     word-break:break-word!important;
     overflow:visible!important;
@@ -358,7 +363,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '3.0';
+const APP_VERSION = '3.1';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -1466,7 +1471,7 @@ function renderRoutineGridOnly(key, title) {
         <table class="sheet wide-sheet routine-table">
           <thead>
             <tr>
-              <th style="width:38px">ক্রমিক</th>
+              <th style="width:40px">ক্রমিক</th>
               <th class="routine-period-col">${key === 'exam' ? 'তারিখ' : 'ঘণ্টা ও সময়'}</th>
               ${visibleClasses.map(c => `
                 <th class="routine-cls-col">
@@ -1497,8 +1502,8 @@ function renderRoutineGridOnly(key, title) {
                   <tr>
                     <td class="center num-en">${pi + 1}</td>
                     <td class="routine-period-col" style="padding:2px;height:auto">
-                      <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700;height:18px;font-size:11.5px">
-                      <input placeholder="সময়" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:11px;color:#333;height:17px;margin-top:1px">
+                      <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700">
+                      <input placeholder="সময়" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:12px;color:#333">
                     </td>
                     ${visibleClasses.map(c => {
                       const cellKey = pi + '_' + c;
@@ -1537,9 +1542,10 @@ function openRoutine(key, title) {
       <button type="button" class="action" onclick="excludeLastRoutineClass('${esc(key)}','${esc(title)}')">- শেষ শ্রেণী বাদ দিন</button>
     </div>
 
-    <div class="card" style="margin-bottom:8px">
-      ${renderInstHeaderHtml()}
-      <div class="question-meta-grid no-print">
+    ${renderInstHeaderHtml()}
+
+    <div class="card no-print" style="margin-bottom:8px">
+      <div class="question-meta-grid">
         <div class="question-meta-row">
           <label>${key === 'exam' ? 'পরীক্ষা নির্বাচন:' : 'রুটিনের ধরন:'}</label>
           ${key === 'exam'
@@ -1562,11 +1568,11 @@ function openRoutine(key, title) {
           </select>
         </div>
       </div>
+    </div>
 
-      <div style="text-align:center;margin:6px 0;font-weight:800">
-        <div style="font-size:14px"><span id="rtExamLabel">${key === 'exam' ? esc(r.examType) : esc(title)}</span></div>
-        <div style="font-size:12px"><span id="rtArLabel">${esc(r.arabicYear)}</span> / <span id="rtEnLabel">${esc(r.englishYear)}</span></div>
-      </div>
+    <div style="text-align:center;margin:4px 0 6px;font-weight:800">
+      <div style="font-size:14px"><span id="rtExamLabel">${key === 'exam' ? esc(r.examType) : esc(title)}</span></div>
+      <div style="font-size:12px"><span id="rtArLabel">${esc(r.arabicYear)}</span> / <span id="rtEnLabel">${esc(r.englishYear)}</span></div>
     </div>
 
     <div id="routinePrintableArea" class="card" style="position:relative">
@@ -2596,38 +2602,6 @@ function saveQuestionBody() {
 
 renderHomeFields();
 saveData();
-
-const REMOTE_UPDATE_URL = 'https://raw.githubusercontent.com/bayazidhossen397-art/Madrasha-management/main/index.html';
-
-async function checkOnlineAutoUpdate() {
-  if (!navigator.onLine) return;
-  try {
-    const res = await fetch(REMOTE_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const remoteHtml = await res.text();
-    const remoteVerMatch = remoteHtml.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
-    const localVerMatch = document.documentElement.outerHTML.match(/const APP_VERSION = ['"]([^'"]+)['"]/);
-    const remoteVer = remoteVerMatch ? remoteVerMatch[1] : '';
-    const localVer = localVerMatch ? localVerMatch[1] : '3.0';
-    if (remoteVer && remoteVer !== localVer) {
-      const st = document.getElementById('statusText');
-      if (st) st.textContent = 'নতুন আপডেট পাওয়া গেছে (v' + remoteVer + ') • ইন্টারনেট চালু আছে';
-      if (confirm('নতুন আপডেট (' + remoteVer + ') পাওয়া গেছে। এখনই আপডেট ডাউনলোড করবেন?')) {
-        const blob = new Blob([remoteHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      }
-    }
-  } catch (e) {}
-}
-window.addEventListener('online', checkOnlineAutoUpdate);
-setTimeout(checkOnlineAutoUpdate, 1500);
 </script>
 </body>
 </html>

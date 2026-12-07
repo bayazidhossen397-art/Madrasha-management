@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>মাদ্রাসা ব্যবস্থাপনা</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>মাদ্রাসা ব্যবস্থাপনা — v3.4</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{-webkit-user-select:text;user-select:text}
@@ -112,17 +115,24 @@ h3{font-size:18px;margin:10px 0 8px}
 
 .dakhila-error-banner{
   display:none;
-  background:#c60000;
-  color:#fff;
-  border:2px solid #780000;
+  background:#d50000;
+  color:#ffffff;
+  border:2px solid #6b0000;
   border-radius:4px;
-  padding:10px 14px;
+  padding:11px 14px;
   margin:8px 0 12px;
-  font-size:14.5px;
-  font-weight:800;
+  font-size:15px;
+  font-weight:900;
   line-height:1.45;
+  box-shadow:0 2px 8px rgba(180,0,0,0.25);
 }
 .dakhila-error-banner.show{display:block}
+
+.locked-field-highlight{
+  background:#ffe5e5!important;
+  color:#990000!important;
+  outline:1.5px solid #d50000!important;
+}
 
 .exam-date-picker-input{
   width:100%;
@@ -340,11 +350,12 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v3.4)</p>
 </header>
 
 <main>
   <section id="home" class="screen active">
+    <div id="homeDakhilaBanner" class="dakhila-error-banner no-print"></div>
     <div class="card">
       <h2>মাদ্রাসার পরিচিতি ও জলছাপ</h2>
       <div class="field-block">
@@ -397,7 +408,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '3.3';
+const APP_VERSION = '3.4';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const DAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
@@ -599,18 +610,37 @@ function defaultData() {
 let appData = loadData();
 let selectedQuestionCells = [];
 
-function showDakhilaLockWarning(msg) {
-  const banner = document.getElementById('dakhilaLockBanner');
-  if (!banner) return;
-  banner.innerHTML = `⛔ ${esc(msg)}`;
-  banner.classList.add('show');
+function getActiveWarningBanner() {
+  const contentBanner = document.getElementById('dakhilaLockBanner');
+  if (contentBanner && document.getElementById('content')?.classList.contains('active')) {
+    return contentBanner;
+  }
+  return document.getElementById('homeDakhilaBanner') || contentBanner;
+}
+
+function showDakhilaLockWarning(msg, targetInputEl) {
+  const banner = getActiveWarningBanner();
+  if (banner) {
+    banner.innerHTML = `⛔ ${esc(msg)}`;
+    banner.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  if (targetInputEl) {
+    targetInputEl.classList.add('locked-field-highlight');
+    setTimeout(() => {
+      targetInputEl.classList.remove('locked-field-highlight');
+    }, 1800);
+  }
 }
 
 function clearDakhilaLockWarning() {
-  const banner = document.getElementById('dakhilaLockBanner');
-  if (!banner) return;
-  banner.innerHTML = '';
-  banner.classList.remove('show');
+  ['dakhilaLockBanner', 'homeDakhilaBanner'].forEach(id => {
+    const banner = document.getElementById(id);
+    if (banner) {
+      banner.innerHTML = '';
+      banner.classList.remove('show');
+    }
+  });
 }
 
 function findLockedStudentByDakhila(dakhilaVal, excludeStudentId) {
@@ -628,6 +658,11 @@ function findLockedStudentByDakhila(dakhilaVal, excludeStudentId) {
     }
   }
   return null;
+}
+
+function buildDakhilaConflictMessage(dakDisplay, owner) {
+  const dakText = dakDisplay || owner.dakhila || '';
+  return `এই "${dakText}" দাখিলা নাম্বারে ইতিমধ্যে "${owner.name}" (${owner.className}) সেভ করা আছে! একটি দাখিলা নাম্বারে একজনের বেশি হতে পারবে না এবং এখানে অন্য কারও কিছু লেখা বা সেভ করা যাবে না।`;
 }
 
 function normalizeRoutineData(r, key) {
@@ -691,7 +726,7 @@ function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     const st = document.getElementById('statusText');
-    if (st) st.textContent = 'সংরক্ষিত হয়েছে • ' + new Date().toLocaleTimeString('bn-BD');
+    if (st) st.textContent = 'সংরক্ষিত হয়েছে • ' + new Date().toLocaleTimeString('bn-BD') + ` (v${APP_VERSION})`;
   } catch (e) {}
 }
 
@@ -1010,12 +1045,12 @@ function renderStudentMasterTable(cls) {
               <td style="position:relative">
                 <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterDakhilaInput(this, '${esc(cls)}', ${i})">
               </td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this, v => updateMasterStudent('${esc(cls)}',${i},'roll',v))"></td>
+              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'roll', true)"></td>
               <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterStudentNameInput(this, '${esc(cls)}', ${i})"></td>
-              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="updateMasterStudent('${esc(cls)}',${i},'father',this.value)"></td>
-              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="updateMasterStudent('${esc(cls)}',${i},'village',this.value)"></td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(st.mobile)}" oninput="handleEnDashInput(this, v => updateMasterStudent('${esc(cls)}',${i},'mobile',v))"></td>
-              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="updateMasterStudent('${esc(cls)}',${i},'numOwner',this.value)"></td>
+              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'father', false)"></td>
+              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'village', false)"></td>
+              <td><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(st.mobile)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'mobile', 'dash')"></td>
+              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'numOwner', false)"></td>
             </tr>
           `).join('')}
         </tbody>
@@ -1057,15 +1092,20 @@ function onMasterDakhilaInput(inputEl, cls, idx) {
 
   const existingOwner = findLockedStudentByDakhila(formatted, currentSt.id);
   if (existingOwner) {
-    showDakhilaLockWarning(
-      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না। আগে সকল ছাত্র-ছাত্রীর তথ্য থেকে ওই দাখিলার শিক্ষার্থী মুছে ফেলতে হবে।`
-    );
+    currentSt.dakhila = '';
+    currentSt.name = '';
+    const nameEl = document.getElementById(`mst_name_${idx}`);
+    if (nameEl) nameEl.value = '';
+    showDakhilaLockWarning(buildDakhilaConflictMessage(formatted, existingOwner), inputEl);
+    saveData();
+    refreshMasterCountLabel(cls);
     return;
   }
 
   clearDakhilaLockWarning();
   currentSt.dakhila = formatted;
   saveData();
+  refreshMasterCountLabel(cls);
   hideAllDakhilaPopups();
 }
 
@@ -1078,11 +1118,12 @@ function onMasterStudentNameInput(inputEl, cls, idx) {
   const dakVal = dakEl ? dakEl.value : currentSt.dakhila;
   const existingOwner = findLockedStudentByDakhila(dakVal, currentSt.id);
 
-  if (existingOwner && inputEl.value.trim() && inputEl.value.trim() !== (currentSt.name || '').trim()) {
-    inputEl.value = currentSt.name || '';
-    showDakhilaLockWarning(
-      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং লেখা যাবে না। আগে সকল ছাত্র-ছাত্রীর তথ্য থেকে ওই দাখিলার শিক্ষার্থী মুছে ফেলতে হবে।`
-    );
+  if (existingOwner) {
+    inputEl.value = '';
+    currentSt.name = '';
+    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, existingOwner), inputEl);
+    saveData();
+    refreshMasterCountLabel(cls);
     return;
   }
 
@@ -1093,6 +1134,33 @@ function onMasterStudentNameInput(inputEl, cls, idx) {
   }
   saveData();
   refreshMasterCountLabel(cls);
+}
+
+function onMasterOtherFieldInput(inputEl, cls, idx, field, fmtMode) {
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt) return;
+
+  const dakEl = document.getElementById(`mst_dak_${idx}`);
+  const dakVal = dakEl ? dakEl.value : currentSt.dakhila;
+  const existingOwner = findLockedStudentByDakhila(dakVal, currentSt.id);
+
+  if (existingOwner && inputEl.value.trim()) {
+    inputEl.value = currentSt[field] || '';
+    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, existingOwner), inputEl);
+    return;
+  }
+
+  let val = inputEl.value;
+  if (fmtMode === true) {
+    val = formatEnglishDigits(val);
+    if (inputEl.value !== val) inputEl.value = val;
+  } else if (fmtMode === 'dash') {
+    val = formatEnglishWithDashEvery5(val);
+    if (inputEl.value !== val) inputEl.value = val;
+  }
+  currentSt[field] = val;
+  saveData();
 }
 
 function handleEnDigitsInput(inputEl, cb) {
@@ -1352,9 +1420,7 @@ function onSheetNameTyping(inputEl, type, cls, idx) {
 
   if (lockedOwner && inputEl.value.trim() && inputEl.value.trim() !== (lockedOwner.name || '').trim()) {
     inputEl.value = lockedOwner.name || '';
-    showDakhilaLockWarning(
-      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
-    );
+    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, lockedOwner), inputEl);
     return;
   }
 
@@ -1390,9 +1456,7 @@ function onDakhilaTyping(inputEl, type, cls, idx) {
   const lockedOwner = findLockedStudentByDakhila(formatted);
   if (lockedOwner) {
     applyStudentToSheetRow(type, cls, idx, lockedOwner);
-    showDakhilaLockWarning(
-      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এই দাখিলায় অন্য কারও নাম সেভ হবে না বা লেখা যাবে না।`
-    );
+    showDakhilaLockWarning(buildDakhilaConflictMessage(formatted, lockedOwner), inputEl);
   } else {
     clearDakhilaLockWarning();
   }
@@ -1948,9 +2012,7 @@ function onPersonalResultNameInput(inputEl) {
   const lockedOwner = findLockedStudentByDakhila(dakVal);
   if (lockedOwner && inputEl.value.trim() && inputEl.value.trim() !== (lockedOwner.name || '').trim()) {
     inputEl.value = lockedOwner.name || '';
-    showDakhilaLockWarning(
-      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
-    );
+    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, lockedOwner), inputEl);
     return;
   }
   clearDakhilaLockWarning();
@@ -1965,9 +2027,7 @@ function onPersonalResultDakhilaInput(inputEl) {
 
   const lockedOwner = findLockedStudentByDakhila(formatted);
   if (lockedOwner) {
-    showDakhilaLockWarning(
-      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
-    );
+    showDakhilaLockWarning(buildDakhilaConflictMessage(formatted, lockedOwner), inputEl);
   } else {
     clearDakhilaLockWarning();
   }
@@ -2168,9 +2228,7 @@ function onSingleAdmitNameInput(inputEl) {
   const lockedOwner = findLockedStudentByDakhila(dakVal);
   if (lockedOwner && inputEl.value.trim() && inputEl.value.trim() !== (lockedOwner.name || '').trim()) {
     inputEl.value = lockedOwner.name || '';
-    showDakhilaLockWarning(
-      `${dakVal} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
-    );
+    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, lockedOwner), inputEl);
     return;
   }
   clearDakhilaLockWarning();
@@ -2185,9 +2243,7 @@ function onSingleAdmitDakhilaInput(inputEl) {
 
   const lockedOwner = findLockedStudentByDakhila(formatted);
   if (lockedOwner) {
-    showDakhilaLockWarning(
-      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${lockedOwner.name}" (${lockedOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
-    );
+    showDakhilaLockWarning(buildDakhilaConflictMessage(formatted, lockedOwner), inputEl);
   } else {
     clearDakhilaLockWarning();
   }
@@ -2389,9 +2445,11 @@ function onBulkStudentDakhilaInput(inputEl, cls, idx) {
 
   const existingOwner = findLockedStudentByDakhila(formatted, st.id);
   if (existingOwner) {
-    showDakhilaLockWarning(
-      `${formatted} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং অন্য কারও নাম লেখা যাবে না।`
-    );
+    st.dakhila = '';
+    st.name = '';
+    inputEl.value = '';
+    showDakhilaLockWarning(buildDakhilaConflictMessage(formatted, existingOwner), inputEl);
+    saveData();
     return;
   }
   clearDakhilaLockWarning();
@@ -2405,10 +2463,10 @@ function onBulkStudentNameInput(inputEl, cls, idx) {
   if (!st) return;
   const existingOwner = findLockedStudentByDakhila(st.dakhila, st.id);
   if (existingOwner && inputEl.value.trim() && inputEl.value.trim() !== (st.name || '').trim()) {
-    inputEl.value = st.name || '';
-    showDakhilaLockWarning(
-      `${st.dakhila} দাখিলা নাম্বারে ইতিমধ্যে "${existingOwner.name}" (${existingOwner.className}) এর নাম সংরক্ষিত আছে। এটি সেভ হবে না এবং লেখা যাবে না।`
-    );
+    inputEl.value = '';
+    st.name = '';
+    showDakhilaLockWarning(buildDakhilaConflictMessage(st.dakhila, existingOwner), inputEl);
+    saveData();
     return;
   }
   clearDakhilaLockWarning();

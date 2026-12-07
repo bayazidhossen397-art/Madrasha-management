@@ -104,7 +104,7 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 .dakhila-error-banner.show{display:block}
 
-.routine-date-only-input{
+.exam-date-picker-input{
   width:100%;
   border:0;
   background:transparent;
@@ -112,6 +112,14 @@ h3{font-size:18px;margin:10px 0 8px}
   padding:1px 2px;
   height:20px;
   text-align:center;
+  cursor:pointer;
+}
+.exam-day-auto{
+  font-size:11.5px;
+  font-weight:800;
+  color:#14543f;
+  text-align:center;
+  padding-top:1px;
 }
 
 .routine-table th.routine-cls-col,
@@ -158,8 +166,8 @@ h3{font-size:18px;margin:10px 0 8px}
 }
 .routine-table td.routine-period-col,
 .routine-table th.routine-period-col{
-  min-width:95px;
-  width:95px;
+  min-width:115px;
+  width:115px;
 }
 
 .student-master-table th,
@@ -363,9 +371,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '3.1';
+const APP_VERSION = '3.2';
 const STORAGE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const DAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
 const JAMAT_CLASSES = [
   'ইবতেদায়ী প্রথম বর্ষ (ইয়ায দহম)',
@@ -382,6 +391,14 @@ const JAMAT_CLASSES = [
   'ইফতা বিভাগ'
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
+
+function getBanglaDayFromIsoDate(isoStr) {
+  if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+  const parts = isoStr.split('-').map(Number);
+  const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  if (isNaN(dt.getTime())) return '';
+  return DAYS_BN[dt.getDay()] || '';
+}
 
 function keepScrollPosition(fn) {
   const y = window.scrollY;
@@ -506,6 +523,8 @@ function defaultData() {
         periods: [
           { date: '', day: '' },
           { date: '', day: '' },
+          { date: '', day: '' },
+          { date: '', day: '' },
           { date: '', day: '' }
         ],
         classNames: null,
@@ -597,19 +616,30 @@ function findLockedStudentByDakhila(dakhilaVal, excludeStudentId) {
 
 function normalizeRoutineData(r, key) {
   if (!Array.isArray(r.periods)) r.periods = [];
-  r.periods = r.periods.map((p, idx) => {
-    if (key === 'exam') {
-      if (typeof p === 'string') return { date: p, day: '' };
-      return { date: p?.date || '', day: '' };
-    } else {
+  if (key === 'exam') {
+    if (r.periods.length < 5 && !r._userAdjustedExamPeriods) {
+      while (r.periods.length < 5) {
+        r.periods.push({ date: '', day: '' });
+      }
+    }
+    r.periods = r.periods.map(p => {
+      const dateStr = typeof p === 'string' ? p : (p?.date || '');
+      const autoDay = getBanglaDayFromIsoDate(dateStr);
+      return {
+        date: dateStr,
+        day: autoDay || (typeof p === 'object' ? (p?.day || '') : '')
+      };
+    });
+  } else {
+    r.periods = r.periods.map((p, idx) => {
       if (typeof p === 'string') return { label: p, time: '', date: '' };
       return {
         label: p?.label || `${toBnDigits(idx + 1)}ম ঘণ্টা`,
         time: p?.time || '',
         date: ''
       };
-    }
-  });
+    });
+  }
   if (!Array.isArray(r.classNames)) {
     r.classNames = [...BASIC_CLASSES, ...JAMAT_CLASSES, ...appData.customClasses];
   }
@@ -758,7 +788,14 @@ function goHome() {
   showScreen('home');
 }
 
-function triggerInstantPdfSave() {
+function triggerPrintAction() {
+  autoResizeAllRoutineTextareas();
+  setTimeout(() => {
+    window.print();
+  }, 50);
+}
+
+function triggerPdfAction() {
   autoResizeAllRoutineTextareas();
   setTimeout(() => {
     window.print();
@@ -769,7 +806,8 @@ function setTopBar(backHtml) {
   const bar = document.getElementById('topBarControls');
   bar.innerHTML = `
     ${backHtml}
-    <button type="button" class="action" onclick="triggerInstantPdfSave()">🖨️ প্রিন্ট / পিডিএফ</button>
+    <button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
+    <button type="button" class="action" onclick="triggerPdfAction()">📄 পিডিএফ</button>
   `;
 }
 
@@ -1458,67 +1496,95 @@ function autoResizeAllRoutineTextareas() {
   document.querySelectorAll('textarea.routine-sub-textarea').forEach(ta => autoResizeTextarea(ta));
 }
 
-function renderRoutineGridOnly(key, title) {
-  keepScrollPosition(() => {
-    const tableHolder = document.getElementById('routineTableHolder');
-    if (!tableHolder) return;
-    const r = appData.routines[key];
-    normalizeRoutineData(r, key);
-    const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
+function onExamDatePicked(pi, isoDateVal) {
+  const r = appData.routines.exam;
+  normalizeRoutineData(r, 'exam');
+  const dayName = getBanglaDayFromIsoDate(isoDateVal);
+  r.periods[pi].date = isoDateVal || '';
+  r.periods[pi].day = dayName;
+  const dayEl = document.getElementById(`exam_auto_day_${pi}`);
+  if (dayEl) dayEl.textContent = dayName;
+  saveData();
+}
 
-    tableHolder.innerHTML = `
-      <div class="sheet-wrap">
-        <table class="sheet wide-sheet routine-table">
-          <thead>
-            <tr>
-              <th style="width:40px">ক্রমিক</th>
-              <th class="routine-period-col">${key === 'exam' ? 'তারিখ' : 'ঘণ্টা ও সময়'}</th>
-              ${visibleClasses.map(c => `
-                <th class="routine-cls-col">
-                  <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
-                  <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
-                </th>
-              `).join('')}
-            </tr>
-          </thead>
-          <tbody>
-            ${r.periods.map((p, pi) => {
-              if (key === 'exam') {
-                return `
-                  <tr>
-                    <td class="center num-en">${pi + 1}</td>
-                    <td class="routine-period-col" style="padding:2px;height:auto">
-                      <input type="text" placeholder="তারিখ লিখুন" class="routine-date-only-input num-en" value="${esc(p.date || '')}" oninput="appData.routines.exam.periods[${pi}].date=this.value;saveData()">
-                    </td>
-                    ${visibleClasses.map(c => {
-                      const cellKey = pi + '_' + c;
-                      const val = r.grid[cellKey] || '';
-                      return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
-                    }).join('')}
-                  </tr>
-                `;
-              } else {
-                return `
-                  <tr>
-                    <td class="center num-en">${pi + 1}</td>
-                    <td class="routine-period-col" style="padding:2px;height:auto">
-                      <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700">
-                      <input placeholder="সময়" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:12px;color:#333">
-                    </td>
-                    ${visibleClasses.map(c => {
-                      const cellKey = pi + '_' + c;
-                      const val = r.grid[cellKey] || '';
-                      return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
-                    }).join('')}
-                  </tr>
-                `;
-              }
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
-    setTimeout(autoResizeAllRoutineTextareas, 15);
+function renderRoutineGridOnly(key, title) {
+  const prevScrollX = window.scrollX;
+  const prevScrollY = window.scrollY;
+  const wrapEl = document.querySelector('#routineTableHolder .sheet-wrap');
+  const prevWrapScrollLeft = wrapEl ? wrapEl.scrollLeft : 0;
+
+  const tableHolder = document.getElementById('routineTableHolder');
+  if (!tableHolder) return;
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
+
+  tableHolder.innerHTML = `
+    <div class="sheet-wrap">
+      <table class="sheet wide-sheet routine-table">
+        <thead>
+          <tr>
+            <th style="width:40px">ক্রমিক</th>
+            <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও সময়'}</th>
+            ${visibleClasses.map(c => `
+              <th class="routine-cls-col">
+                <input class="routine-cls-edit" value="${esc(c)}" title="ক্লাসের নাম পরিবর্তন করতে লিখুন" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
+                <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${r.periods.map((p, pi) => {
+            if (key === 'exam') {
+              const autoDay = p.day || getBanglaDayFromIsoDate(p.date || '');
+              return `
+                <tr>
+                  <td class="center num-en">${pi + 1}</td>
+                  <td class="routine-period-col" style="padding:2px;height:auto">
+                    <input type="date" class="exam-date-picker-input num-en" value="${esc(p.date || '')}" onchange="onExamDatePicked(${pi}, this.value)" oninput="onExamDatePicked(${pi}, this.value)">
+                    <div class="exam-day-auto" id="exam_auto_day_${pi}">${esc(autoDay)}</div>
+                  </td>
+                  ${visibleClasses.map(c => {
+                    const cellKey = pi + '_' + c;
+                    const val = r.grid[cellKey] || '';
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
+                  }).join('')}
+                </tr>
+              `;
+            } else {
+              return `
+                <tr>
+                  <td class="center num-en">${pi + 1}</td>
+                  <td class="routine-period-col" style="padding:2px;height:auto">
+                    <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700">
+                    <input placeholder="সময়" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:12px;color:#333">
+                  </td>
+                  ${visibleClasses.map(c => {
+                    const cellKey = pi + '_' + c;
+                    const val = r.grid[cellKey] || '';
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(val)}</textarea></td>`;
+                  }).join('')}
+                </tr>
+              `;
+            }
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const nextWrapEl = document.querySelector('#routineTableHolder .sheet-wrap');
+  if (nextWrapEl && prevWrapScrollLeft > 0) {
+    nextWrapEl.scrollLeft = prevWrapScrollLeft;
+  }
+  window.scrollTo(prevScrollX, prevScrollY);
+  requestAnimationFrame(() => {
+    window.scrollTo(prevScrollX, prevScrollY);
+    if (nextWrapEl && prevWrapScrollLeft > 0) {
+      nextWrapEl.scrollLeft = prevWrapScrollLeft;
+    }
+    autoResizeAllRoutineTextareas();
   });
 }
 
@@ -1617,6 +1683,7 @@ function addRoutinePeriod(key, title) {
   const r = appData.routines[key];
   normalizeRoutineData(r, key);
   if (key === 'exam') {
+    r._userAdjustedExamPeriods = true;
     r.periods.push({ date: '', day: '' });
   } else {
     r.periods.push({ label: toBnDigits(r.periods.length + 1) + 'ম ঘণ্টা', time: '', date: '' });
@@ -1628,6 +1695,7 @@ function addRoutinePeriod(key, title) {
 function removeRoutinePeriod(key, title) {
   const r = appData.routines[key];
   if (r.periods.length > 1) {
+    if (key === 'exam') r._userAdjustedExamPeriods = true;
     r.periods.pop();
     saveData();
     renderRoutineGridOnly(key, title);

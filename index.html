@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v3.6</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v3.7</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{-webkit-user-select:text;user-select:text}
@@ -43,8 +43,6 @@ h3{font-size:18px;margin:10px 0 8px}
 .words-box{margin-top:8px;padding:10px 12px;background:#fff;border:1px solid #333;border-radius:3px;font-size:15px;font-weight:700}
 .actions{margin:10px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .card{background:#fff;border:1px solid #333;padding:12px;margin-bottom:12px;border-radius:3px}
-.profile-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef6f2;border:1px solid #14543f;padding:10px;border-radius:3px;margin-bottom:12px}
-.profile-bar select,.profile-bar input{padding:7px 9px;border:1px solid #555;border-radius:3px;font-size:14px;background:#fff}
 .field-block{margin-bottom:12px}
 .field-block label{display:block;font-weight:700;margin-bottom:5px;font-size:15px}
 .field-block textarea,.field-block input,.field-block select{width:100%;padding:8px 10px;border:1px solid #666;border-radius:3px;font-size:15px;background:#fff}
@@ -407,7 +405,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v3.6)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v3.7)</p>
 </header>
 
 <main>
@@ -415,16 +413,6 @@ textarea{resize:none}
     <div id="homeDakhilaBanner" class="dakhila-error-banner no-print"></div>
 
     <div class="card">
-      <h2>মাদ্রাসা / ব্যবহারকারীর প্রোফাইল</h2>
-      <p class="sub">প্রত্যেক ব্যবহারকারী বা মাদ্রাসার তথ্য সম্পূর্ণ আলাদা থাকে। নতুন প্রোফাইল তৈরি করলে বা প্রোফাইল পরিবর্তন করলে সেই প্রোফাইলের নিজস্ব তথ্য লোড হবে।</p>
-      <div class="profile-bar">
-        <label style="font-weight:700">সক্রিয় প্রোফাইল:</label>
-        <select id="profileSelect" onchange="switchActiveProfile(this.value)"></select>
-        <input id="newProfileNameInput" placeholder="নতুন মাদ্রাসা/প্রোফাইলের নাম">
-        <button type="button" class="action" style="margin:0" onclick="createNewProfile()">➕ নতুন প্রোফাইল</button>
-        <button type="button" class="action" style="margin:0" onclick="deleteCurrentProfile()">🗑️ প্রোফাইল মুছুন</button>
-      </div>
-
       <h2>মাদ্রাসার পরিচিতি ও জলছাপ</h2>
       <div class="field-block">
         <label>মাদ্রাসার পূর্ণ নাম</label>
@@ -444,11 +432,11 @@ textarea{resize:none}
         </div>
       </div>
       <div class="field-block">
-        <label>জলছাপ ছবি (সব জায়গায় স্বয়ংক্রিয়ভাবে যাবে)</label>
+        <label>জলছাপ ছবি</label>
         <input type="file" accept="image/*" onchange="handleWatermarkUpload(this)">
         <div class="logo-box" id="wmPreviewBox"></div>
         <div class="question-meta-row" style="margin-top:8px">
-          <label>জলছাপের হালকা/গাঢ় মাত্রা:</label>
+          <label>জলছাপের মাত্রা:</label>
           <input id="wmOpacityRange" type="range" min="0.05" max="0.5" step="0.02" value="0.15" oninput="appData.watermarkOpacity=parseFloat(this.value);saveData()">
           <button type="button" class="action" style="margin:0" onclick="removeWatermark()">🚫 জলছাপ সরান</button>
         </div>
@@ -476,7 +464,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '3.6';
+const APP_VERSION = '3.7';
 const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v1';
 const LEGACY_STORE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
@@ -529,7 +517,6 @@ function formatEnglishWithDashEvery5(val) {
   return parts.join('-');
 }
 
-/* ১১ সংখ্যার মোবাইল নাম্বার: ৫টি সংখ্যার পর একটি মাত্র হাইফেন (01704-408668), এরপর আর হাইফেন নয় */
 function formatMobile11WithSingleDash(val) {
   const digits = formatEnglishDigits(val).slice(0, 11);
   if (digits.length <= 5) return digits;
@@ -755,62 +742,6 @@ initMultiStore();
 let appData = multiStore.profiles[multiStore.activeProfileId];
 let selectedQuestionCells = [];
 
-function renderProfileSwitcher() {
-  const sel = document.getElementById('profileSelect');
-  if (!sel) return;
-  const entries = Object.entries(multiStore.profiles);
-  sel.innerHTML = entries.map(([pid, pObj]) => {
-    const label = pObj.profileLabel || pObj.institutionName || pid;
-    return `<option value="${esc(pid)}" ${pid === multiStore.activeProfileId ? 'selected' : ''}>${esc(label)}</option>`;
-  }).join('');
-}
-
-function switchActiveProfile(newPid) {
-  if (!newPid || !multiStore.profiles[newPid]) return;
-  multiStore.activeProfileId = newPid;
-  appData = multiStore.profiles[newPid];
-  persistMultiStore();
-  renderProfileSwitcher();
-  renderHomeFields();
-  saveData();
-}
-
-function createNewProfile() {
-  const inp = document.getElementById('newProfileNameInput');
-  const customName = (inp?.value || '').trim();
-  const idx = Object.keys(multiStore.profiles).length + 1;
-  const label = customName || `নতুন প্রোফাইল ${toBnDigits(idx)}`;
-  const newPid = 'prof_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-  multiStore.profiles[newPid] = defaultProfileData(label, true);
-  multiStore.activeProfileId = newPid;
-  appData = multiStore.profiles[newPid];
-  if (inp) inp.value = '';
-  persistMultiStore();
-  renderProfileSwitcher();
-  renderHomeFields();
-  saveData();
-}
-
-function deleteCurrentProfile() {
-  const pids = Object.keys(multiStore.profiles);
-  if (pids.length <= 1) {
-    multiStore.profiles[multiStore.activeProfileId] = defaultProfileData('মাদ্রাসা প্রোফাইল ১', true);
-    appData = multiStore.profiles[multiStore.activeProfileId];
-    persistMultiStore();
-    renderProfileSwitcher();
-    renderHomeFields();
-    saveData();
-    return;
-  }
-  delete multiStore.profiles[multiStore.activeProfileId];
-  multiStore.activeProfileId = Object.keys(multiStore.profiles)[0];
-  appData = multiStore.profiles[multiStore.activeProfileId];
-  persistMultiStore();
-  renderProfileSwitcher();
-  renderHomeFields();
-  saveData();
-}
-
 function getActiveWarningBanner() {
   const contentBanner = document.getElementById('dakhilaLockBanner');
   if (contentBanner && document.getElementById('content')?.classList.contains('active')) {
@@ -904,8 +835,7 @@ function saveData() {
     }
     persistMultiStore();
     const st = document.getElementById('statusText');
-    const pName = appData?.profileLabel || appData?.institutionName || '';
-    if (st) st.textContent = `${pName ? pName + ' • ' : ''}সংরক্ষিত হয়েছে • ` + new Date().toLocaleTimeString('bn-BD') + ` (v${APP_VERSION})`;
+    if (st) st.textContent = `সংরক্ষিত হয়েছে • ` + new Date().toLocaleTimeString('bn-BD') + ` (v${APP_VERSION})`;
   } catch (e) {}
 }
 
@@ -931,7 +861,6 @@ function getAllSavedStudentsWithClass() {
   return out;
 }
 
-/* দাখিলা নাম্বার দিয়ে সেভ করা ছাত্র খোঁজা */
 function findMatchingStudentsByDakhila(queryVal) {
   const q = normalizeDakhilaKey(queryVal);
   if (!q) return [];
@@ -978,7 +907,6 @@ function findSavedResultMarksByDakhila(dakhilaVal) {
 }
 
 function renderHomeFields() {
-  renderProfileSwitcher();
   const n = document.getElementById('instNameInput');
   const a = document.getElementById('instAddrInput');
   const r = document.getElementById('wmOpacityRange');
@@ -1077,22 +1005,22 @@ function triggerPdfAction() {
   }, 50);
 }
 
-function setTopBar(backHtml) {
+/* showPrintPdf true হলেই শুধুমাত্র প্রিন্ট ও পিডিএফ বাটন দেখাবে */
+function setTopBar(backHtml, showPrintPdf) {
   const bar = document.getElementById('topBarControls');
-  bar.innerHTML = `
-    ${backHtml}
-    <button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
-    <button type="button" class="action" onclick="triggerPdfAction()">📄 পিডিএফ</button>
-  `;
+  const printPdfHtml = showPrintPdf
+    ? `<button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
+       <button type="button" class="action" onclick="triggerPdfAction()">📄 পিডিএফ</button>`
+    : '';
+  bar.innerHTML = `${backHtml}${printPdfHtml}`;
 }
 
 function openSavedFilesHub() {
   showScreen('content');
-  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
   const container = document.getElementById('viewContainer');
   container.innerHTML = `
     <h2 class="screen-heading-print-hide">📁 সেভ করা ফাইল</h2>
-    <p class="sub no-print">এখানে আপনার সংরক্ষিত ফাইলগুলোর তালিকা রয়েছে। যেকোনো ফাইল খুলতে, প্রিন্ট/পিডিএফ করতে বা মুছতে পারবেন।</p>
     <div id="savedFilesViewArea">
       ${appData.savedFiles.length === 0 ? `<div class="card">এখনো কোনো ফাইল সংরক্ষণ করা হয়নি।</div>` : appData.savedFiles.map((f, idx) => `
         <div class="card">
@@ -1149,7 +1077,8 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
   setTopBar(
     isGridView
       ? `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`
-      : `<button type="button" class="back" onclick="openStudentsHub(null, true)">← শ্রেণী নির্বাচন</button>`
+      : `<button type="button" class="back" onclick="openStudentsHub(null, true)">← শ্রেণী নির্বাচন</button>`,
+    !isGridView
   );
 
   if (isGridView) {
@@ -1160,7 +1089,6 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
     ];
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">সকল ছাত্র-ছাত্রীর তথ্য — শ্রেণী নির্বাচন</h2>
-      <p class="sub no-print">একটি শ্রেণীতে চাপ দিলে সরাসরি সেই শ্রেণীর পেজ খুলবে।</p>
 
       <div class="card no-print">
         <div class="question-meta-row">
@@ -1426,6 +1354,7 @@ function openSheet(type, title, selectedClass, inJamatMode) {
   const activeCls = selectedClass || '';
   const showClassPicker = !activeCls && !inJamatMode;
   const showJamatPicker = Boolean(inJamatMode && !activeCls);
+  const isInsideClassSheet = Boolean(activeCls);
 
   const backTarget = type === 'result'
     ? `<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`
@@ -1434,14 +1363,14 @@ function openSheet(type, title, selectedClass, inJamatMode) {
   setTopBar(
     showClassPicker
       ? backTarget
-      : `<button type="button" class="back" onclick="openSheet('${esc(type)}','${esc(title)}',null,false)">← শ্রেণী নির্বাচন</button>`
+      : `<button type="button" class="back" onclick="openSheet('${esc(type)}','${esc(title)}',null,false)">← শ্রেণী নির্বাচন</button>`,
+    isInsideClassSheet
   );
 
   if (showClassPicker) {
     const mainGrid = [...BASIC_CLASSES, ...appData.customClasses, 'জামাত বিভাগ'];
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">${esc(title)} — শ্রেণী নির্বাচন</h2>
-      <p class="sub no-print">একটি শ্রেণীতে চাপ দিলে সরাসরি সেই শ্রেণীর পেজ খুলবে।</p>
       <div class="classes">
         ${mainGrid.map(b => `
           <button type="button" onclick="handleSheetClassButton('${esc(type)}','${esc(title)}','${esc(b)}')">${esc(b)}</button>
@@ -1454,7 +1383,6 @@ function openSheet(type, title, selectedClass, inJamatMode) {
   if (showJamatPicker) {
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">${esc(title)} — জামাত বিভাগ</h2>
-      <p class="sub no-print">একটি জামাতে চাপ দিলে সরাসরি সেই জামাতের পেজ খুলবে।</p>
       <div class="classes">
         ${JAMAT_CLASSES.map(j => `
           <button type="button" onclick="selectSheetClass('${esc(type)}','${esc(title)}','${esc(j)}',true)">${esc(j)}</button>
@@ -1486,7 +1414,6 @@ function selectSheetClass(type, title, cls, inJamatMode) {
   if (!appData.sheets[type]) appData.sheets[type] = { activeClass: cls, rowsByClass: {}, subjectNames: ['বিষয়-১', 'বিষয়-২'] };
   appData.sheets[type].activeClass = cls;
 
-  /* শ্রেণিভিত্তিক ফলাফলে ঢুকলে সেই ক্লাসে সেভ থাকা ছাত্র-ছাত্রীদের অটো নিয়ে আসা হয় */
   if (type === 'result') {
     const savedStudents = (appData.studentsByClass[cls] || []).filter(st => (st.name || '').trim() !== '' || normalizeDakhilaKey(st.dakhila) !== '');
     if (savedStudents.length > 0) {
@@ -2110,7 +2037,7 @@ function openRoutine(key, title) {
   const examOptions = [...EXAM_TYPES_LIST];
   if (r.examType && !examOptions.includes(r.examType)) examOptions.unshift(r.examType);
 
-  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">${esc(title)}</h2>
@@ -2247,11 +2174,10 @@ function excludeLastRoutineClass(key, title) {
 /* ---------------- পরীক্ষার ফলাফল ---------------- */
 function openResultModeSelect() {
   showScreen('content');
-  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
   document.getElementById('viewContainer').innerHTML = `
     <div id="resultModeCard">
       <h2 class="screen-heading-print-hide">পরীক্ষার ফলাফল</h2>
-      <p class="sub no-print">যেকোনো একটি অপশন নির্বাচন করুন:</p>
       <div class="menu">
         <button type="button" onclick="openSheet('result','ক্লাস ভিত্তিক ফলাফল')">📊 ১. ক্লাস ভিত্তিক ফলাফল</button>
         <button type="button" onclick="openPersonalResult()">🎓 ২. ব্যক্তিগত ফলাফল</button>
@@ -2284,7 +2210,7 @@ function openPersonalResult() {
   const years = getDynamicYears();
   const allCls = getAllClasses();
 
-  setTopBar(`<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`);
+  setTopBar(`<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`, true);
 
   let totalObt = 0, totalFull = 0;
   pr.subjects.forEach(s => {
@@ -2579,12 +2505,11 @@ function removePersonalResultSubject() {
 /* ---------------- প্রবেশপত্র তৈরি ---------------- */
 function openAdmitModeSelect() {
   showScreen('content');
-  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
 
   document.getElementById('viewContainer').innerHTML = `
     <div id="admitModeCard">
       <h2 class="screen-heading-print-hide">প্রবেশপত্র তৈরির পদ্ধতি নির্বাচন করুন</h2>
-      <p class="sub no-print">একটি অপশনে চাপ দিলে সেই অনুযায়ী প্রবেশপত্র তৈরি হবে।</p>
       <div class="menu">
         <button type="button" onclick="openSingleAdmit()">🪪 একটা একটা করে বের করুন</button>
         <button type="button" onclick="openBulkFourAdmit()">🪪 একসঙ্গে চারটা করে বের করুন</button>
@@ -2645,7 +2570,7 @@ function openSingleAdmit() {
   const allCls = getAllClasses();
   if (!EXAM_TYPES_LIST.includes(a.examType)) a.examType = EXAM_TYPES_LIST[0];
 
-  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`);
+  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`, true);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">একক প্রবেশপত্র</h2>
@@ -2786,7 +2711,7 @@ function openBulkFourAdmit(selectedClass) {
     a.selectedIds = [];
   }
 
-  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`);
+  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`, true);
 
   const chosenStudents = students.filter(s => a.selectedIds.includes(s.id));
   const pages = [];
@@ -2818,8 +2743,7 @@ function openBulkFourAdmit(selectedClass) {
         </div>
       </div>
 
-      <h3 style="margin-top:10px">সেভ করা শিক্ষার্থী (${students.length} জন)</h3>
-      <p class="sub">যতজন খুশি টিক দিয়ে নির্বাচন করুন—প্রতি A4 কাগজে ৪টি করে একই মাপের প্রবেশপত্র বের হবে। দাখিলা লিখলে অটো নাম/তথ্য আসবে, আর দাখিলা কেটে দিলে সব অটো কেটে যাবে।</p>
+      <h3 style="margin-top:10px">শিক্ষার্থী তালিকা (${students.length} জন)</h3>
       ${students.map((st, idx) => `
         <div class="student-pick-item" id="bulk_card_${idx}">
           <label style="font-weight:700;display:flex;align-items:center;gap:8px">
@@ -3005,7 +2929,7 @@ function openQuestion() {
   const allCls = getAllClasses();
   selectedQuestionCells = [];
 
-  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`);
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">প্রশ্ন তৈরি করুন</h2>

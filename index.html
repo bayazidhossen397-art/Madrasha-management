@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v3.8</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v3.9</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{-webkit-user-select:text;user-select:text}
@@ -73,18 +73,17 @@ h3{font-size:18px;margin:10px 0 8px}
 .student-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px}
 .student-pick-grid .sp-row{display:flex;flex-direction:column;gap:3px;position:relative}
 .student-pick-grid label{font-size:12px;font-weight:700;color:#333}
-.student-pick-grid input{padding:6px 8px;border:1px solid #888;border-radius:3px;background:#fff;font-size:14px}
-.question-head{background:#fff;padding:12px;border:1px solid #ccc;border-radius:3px}
+.student-pick-grid input,.student-pick-grid select{padding:6px 8px;border:1px solid #888;border-radius:3px;background:#fff;font-size:14px}
+
+.question-head{background:#fff;padding:12px;border:1px solid #ccc;border-radius:3px;text-align:center}
 .question-school,.question-address{width:100%;border:0;outline:0;background:transparent;text-align:center;font:inherit}
-.question-school{font-size:21px;font-weight:800}
-.question-address{font-size:15px;color:#444;margin-top:2px}
-.question-meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;margin-top:10px}
-.question-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:relative}
-.question-meta-row label{font-weight:700;white-space:nowrap}
-.question-meta-row input,.question-meta-row select{flex:1;min-width:120px;padding:6px 8px;border:1px solid #777;background:#fff;border-radius:3px;font-size:15px}
-.q-time-marks-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:8px;border-top:1px dashed #999;font-weight:800}
+.question-school{font-size:21px;font-weight:800;color:#111}
+.question-address{font-size:15px;color:#333;margin-top:2px;font-weight:600}
+.q-center-line{text-align:center;margin-top:6px;font-size:15px;font-weight:700;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.q-center-line select,.q-center-line input{padding:4px 8px;border:1px solid #777;border-radius:3px;background:#fff;font-size:14.5px;font-weight:700;text-align:center}
+.q-time-marks-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:6px;font-weight:800;font-size:15px}
 .q-time-marks-item{display:flex;align-items:center;gap:6px}
-.q-time-marks-item input{width:95px;padding:4px 6px;border:1px solid #777;border-radius:3px;font-size:14px;font-weight:700;background:#fff}
+.q-time-marks-item input{width:95px;padding:4px 6px;border:1px solid #777;border-radius:3px;font-size:14.5px;font-weight:700;background:#fff}
 
 .q-toolbar{background:#fff;border:1.5px solid #2e7d32;padding:5px 6px;margin-top:8px;border-radius:3px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .q-toolbar button,.q-toolbar select{padding:3px 6px;border:1px solid #666;background:#fff;border-radius:2px;cursor:pointer;font-size:11.5px;line-height:1.2}
@@ -99,7 +98,7 @@ h3{font-size:18px;margin:10px 0 8px}
 .q-grid-btn-wrap button{padding:3px 6px;font-size:11px;border:1px solid #555;background:#fff;border-radius:2px;cursor:pointer;font-weight:600;line-height:1.2}
 .q-grid-btn-wrap button:hover{background:#f0f0f0}
 
-.question-editor{position:relative;background:#fff;border:1px solid #ccc;outline:0;min-height:340px;padding:14px;margin-top:10px;font-size:17px;line-height:1.65;border-radius:3px;z-index:1}
+.question-editor{position:relative;background:#fff;border:1px solid #ccc;outline:0;min-height:340px;padding:14px;margin-top:10px;font-size:17px;line-height:1.65;border-radius:3px;z-index:1;text-align:left}
 .question-editor table{border-collapse:collapse;margin:10px 0;background:#fff;width:100%}
 .question-editor td,.question-editor th{border:1px solid #222;padding:6px 8px;min-width:50px;vertical-align:top}
 .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#ffe0e0;outline:2px solid #c62828}
@@ -319,10 +318,11 @@ textarea{resize:none}
   .screen.active{display:block!important;width:100%!important}
   #viewContainer{width:100%!important;margin:0!important;padding:0!important}
   .print-only{display:block!important;text-align:center;margin-bottom:4px;width:100%!important}
-  .q-print-line{display:block!important;border-bottom:2px solid #111!important;margin:8px 0 12px!important}
-  .question-head{border:none!important;padding:4px 0!important}
-  .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important}
-  .question-editor{border:none!important;padding:6px 0!important;min-height:auto!important;margin-top:4px!important}
+  .q-print-line{display:block!important;border-bottom:2.5px solid #111!important;margin:8px 0 12px!important}
+  .question-head{border:none!important;padding:4px 0!important;text-align:center!important}
+  .question-head input,.question-head select{border:none!important;background:transparent!important;padding:1px 3px!important;text-align:center!important}
+  .q-time-marks-bar input{text-align:inherit!important}
+  .question-editor{border:none!important;padding:6px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important}
 
   .inst-header-row{
     display:flex!important;
@@ -411,7 +411,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v3.8)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v3.9)</p>
 </header>
 
 <main>
@@ -422,11 +422,11 @@ textarea{resize:none}
       <h2>মাদ্রাসার পরিচিতি ও জলছাপ</h2>
       <div class="field-block">
         <label>মাদ্রাসার পূর্ণ নাম</label>
-        <textarea id="instNameInput" rows="2" oninput="appData.institutionName=this.value;saveData()"></textarea>
+        <textarea id="instNameInput" rows="2" onblur="appData.institutionName=this.value;saveData()" oninput="appData.institutionName=this.value;saveData()"></textarea>
       </div>
       <div class="field-block">
         <label>মাদ্রাসার ঠিকানা</label>
-        <textarea id="instAddrInput" rows="2" oninput="appData.institutionAddress=this.value;saveData()"></textarea>
+        <textarea id="instAddrInput" rows="2" onblur="appData.institutionAddress=this.value;saveData()" oninput="appData.institutionAddress=this.value;saveData()"></textarea>
       </div>
       <div class="field-block">
         <label>মাদ্রাসার লোগো (প্রবেশপত্র ও রেজাল্ট শিটে প্রদর্শিত হবে)</label>
@@ -470,7 +470,7 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '3.8';
+const APP_VERSION = '3.9';
 const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v1';
 const LEGACY_STORE_KEY = 'madrasa_complete_system_v2';
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
@@ -682,7 +682,8 @@ function defaultProfileData(profileLabel, isBlankFresh) {
       rollNo: '',
       seatNo: '',
       note: 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।',
-      selectedIds: []
+      selectedIds: [],
+      bulkSlots: []
     },
     question: {
       examName: 'মাসিক পরীক্ষা',
@@ -766,6 +767,52 @@ function persistMultiStore() {
 initMultiStore();
 let appData = multiStore.profiles[multiStore.activeProfileId];
 let selectedQuestionCells = [];
+let savedEditorRange = null;
+
+function saveCursorRange() {
+  const ed = document.getElementById('questionEditor');
+  if (!ed) return;
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    const rng = sel.getRangeAt(0);
+    if (ed.contains(rng.startContainer)) {
+      savedEditorRange = rng.cloneRange();
+    }
+  }
+}
+
+function restoreCursorRange() {
+  const ed = document.getElementById('questionEditor');
+  if (!ed) return null;
+  ed.focus();
+  const sel = window.getSelection();
+  if (savedEditorRange && ed.contains(savedEditorRange.startContainer)) {
+    try {
+      sel.removeAllRanges();
+      sel.addRange(savedEditorRange);
+      return savedEditorRange;
+    } catch (e) {}
+  }
+  const range = document.createRange();
+  range.selectNodeContents(ed);
+  range.collapse(false);
+  sel.removeAllRanges();
+  sel.addRange(range);
+  savedEditorRange = range.cloneRange();
+  return range;
+}
+
+document.addEventListener('selectionchange', function() {
+  const ed = document.getElementById('questionEditor');
+  if (!ed) return;
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    const rng = sel.getRangeAt(0);
+    if (ed.contains(rng.startContainer)) {
+      savedEditorRange = rng.cloneRange();
+    }
+  }
+});
 
 function getActiveWarningBanner() {
   const contentBanner = document.getElementById('dakhilaLockBanner');
@@ -798,28 +845,6 @@ function clearDakhilaLockWarning() {
       banner.classList.remove('show');
     }
   });
-}
-
-function findLockedStudentByDakhila(dakhilaVal, excludeStudentId) {
-  const key = normalizeDakhilaKey(dakhilaVal);
-  if (!key) return null;
-
-  for (const cls of getAllClasses()) {
-    const list = appData.studentsByClass[cls] || [];
-    for (const st of list) {
-      if (excludeStudentId && st.id === excludeStudentId) continue;
-      const stKey = normalizeDakhilaKey(st.dakhila);
-      if (stKey === key && ((st.name || '').trim() || (st.father || '').trim() || (st.village || '').trim())) {
-        return Object.assign({ className: cls }, st);
-      }
-    }
-  }
-  return null;
-}
-
-function buildDakhilaConflictMessage(dakDisplay, owner) {
-  const dakText = dakDisplay || owner.dakhila || '';
-  return `এই "${dakText}" দাখিলা নাম্বারে ইতিমধ্যে "${owner.name || 'একজন'}" (${owner.className}) সেভ করা আছে! একটি দাখিলা নাম্বারে একজনের বেশি হতে পারবে না এবং এখানে অন্য কারও কিছু লেখা বা সেভ করা যাবে না।`;
 }
 
 function normalizeRoutineData(r, key) {
@@ -886,6 +911,7 @@ function getAllSavedStudentsWithClass() {
   return out;
 }
 
+/* প্রতি দাখিলা নাম্বারে একক/স্বতন্ত্র শিক্ষার্থী ম্যাচ ফিরিয়ে দেয় */
 function findMatchingStudentsByDakhila(queryVal) {
   const q = normalizeDakhilaKey(queryVal);
   if (!q) return [];
@@ -894,15 +920,30 @@ function findMatchingStudentsByDakhila(queryVal) {
   for (const st of getAllSavedStudentsWithClass()) {
     const dakKey = normalizeDakhilaKey(st.dakhila || '');
     if (!dakKey) continue;
-    if (dakKey === q || dakKey.startsWith(q) || dakKey.includes(q)) {
-      const uniqueSig = dakKey + '_' + (st.name || '').trim();
-      if (!seenKeys.has(uniqueSig)) {
-        seenKeys.add(uniqueSig);
+    if (dakKey === q || dakKey.startsWith(q)) {
+      if (!seenKeys.has(dakKey)) {
+        seenKeys.add(dakKey);
         matches.push(st);
       }
     }
   }
+  matches.sort((a, b) => {
+    const aExact = normalizeDakhilaKey(a.dakhila) === q ? 0 : 1;
+    const bExact = normalizeDakhilaKey(b.dakhila) === q ? 0 : 1;
+    return aExact - bExact;
+  });
   return matches;
+}
+
+function findExactStudentByDakhila(dakhilaVal) {
+  const q = normalizeDakhilaKey(dakhilaVal);
+  if (!q) return null;
+  for (const st of getAllSavedStudentsWithClass()) {
+    if (normalizeDakhilaKey(st.dakhila) === q) {
+      return st;
+    }
+  }
+  return null;
 }
 
 function findSavedResultMarksByDakhila(dakhilaVal) {
@@ -1090,7 +1131,7 @@ document.addEventListener('click', function(e) {
   }
 });
 
-/* ---------------- সকল ছাত্র-ছাত্রীর তথ্য ---------------- */
+/* ---------------- সকল ছাত্র-ছাত্রীর তথ্য (মাস্টার লিস্ট - শুধুমাত্র এখানেই সেভ ও একক এডিট) ---------------- */
 function openStudentsHub(selectedClass, showClassGridOnly) {
   showScreen('content');
   const isGridView = showClassGridOnly !== false && !selectedClass;
@@ -1193,7 +1234,7 @@ function renderStudentMasterTable(cls) {
   return `
     <h2 class="screen-heading-print-hide" style="text-align:center">শিক্ষার্থী তালিকা — ${esc(cls)}${countHeadingPart}</h2>
     <div class="actions no-print">
-      <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
+      <button type="button" class="action" onclick="commitAllMasterFields('${esc(cls)}')">💾 সেভ করুন</button>
       <button type="button" class="action" onclick="addStudentMasterRow('${esc(cls)}')">➕ ছাত্র যোগ করুন</button>
       <button type="button" class="action" onclick="removeStudentMasterRow('${esc(cls)}')">➖ ছাত্র কমান</button>
     </div>
@@ -1216,14 +1257,14 @@ function renderStudentMasterTable(cls) {
             <tr>
               <td class="center num-en">${i + 1}</td>
               <td style="position:relative">
-                <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterDakhilaInput(this, '${esc(cls)}', ${i})">
+                <input type="text" inputmode="numeric" class="num-en" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'dakhila', 'dash')" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'dakhila', 'dash')">
               </td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'roll', true)"></td>
-              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterStudentNameInput(this, '${esc(cls)}', ${i})"></td>
-              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'father', false)"></td>
-              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'village', false)"></td>
-              <td class="col-mobile"><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(formatMobile11WithSingleDash(st.mobile))}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'mobile', 'mobile11')"></td>
-              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterOtherFieldInput(this, '${esc(cls)}', ${i}, 'numOwner', false)"></td>
+              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'roll', true)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'roll', true)"></td>
+              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'name', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'name', false)"></td>
+              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'father', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'father', false)"></td>
+              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'village', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'village', false)"></td>
+              <td class="col-mobile"><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(formatMobile11WithSingleDash(st.mobile))}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'mobile', 'mobile11')" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'mobile', 'mobile11')"></td>
+              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'numOwner', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'numOwner', false)"></td>
             </tr>
           `).join('')}
         </tbody>
@@ -1239,105 +1280,56 @@ function refreshMasterCountLabel(cls) {
   el.textContent = cnt > 0 ? toBnDigits(cnt) : '';
 }
 
-function onMasterDakhilaInput(inputEl, cls, idx) {
-  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+function formatMasterFieldVal(rawVal, fmtMode) {
+  if (fmtMode === true) return formatEnglishDigits(rawVal);
+  if (fmtMode === 'mobile11') return formatMobile11WithSingleDash(rawVal);
+  if (fmtMode === 'dash') return formatEnglishWithDashEvery5(rawVal);
+  return rawVal;
+}
+
+/* শুধু এই একটি ঘরই আপডেট করে; দাখিলা কাটলে বা নাম কাটলে অন্য কোনো ঘর বা সারি মুছে না */
+function onMasterSingleFieldEdit(inputEl, cls, idx, field, fmtMode) {
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt) return;
+
+  const formatted = formatMasterFieldVal(inputEl.value, fmtMode);
   if (inputEl.value !== formatted) inputEl.value = formatted;
+  currentSt[field] = formatted;
+  refreshMasterCountLabel(cls);
+}
+
+function commitMasterSingleField(inputEl, cls, idx, field, fmtMode) {
   const list = getStudents(cls);
   const currentSt = list[idx];
   if (!currentSt) return;
+  const formatted = formatMasterFieldVal(inputEl.value, fmtMode);
+  inputEl.value = formatted;
+  currentSt[field] = formatted;
+  refreshMasterCountLabel(cls);
+  saveData();
+}
 
-  if (!formatted.trim()) {
-    currentSt.dakhila = '';
-    currentSt.roll = '';
-    currentSt.name = '';
-    currentSt.father = '';
-    currentSt.village = '';
-    currentSt.mobile = '';
-    currentSt.numOwner = '';
-    ['roll','name','fat','vil','mob','own'].forEach(f => {
-      const el = document.getElementById(`mst_${f}_${idx}`);
-      if (el) el.value = '';
+function commitAllMasterFields(cls) {
+  const list = getStudents(cls);
+  const mapIds = [
+    ['dak', 'dakhila', 'dash'],
+    ['roll', 'roll', true],
+    ['name', 'name', false],
+    ['fat', 'father', false],
+    ['vil', 'village', false],
+    ['mob', 'mobile', 'mobile11'],
+    ['own', 'numOwner', false]
+  ];
+  list.forEach((st, i) => {
+    mapIds.forEach(([domKey, propKey, fmtMode]) => {
+      const el = document.getElementById(`mst_${domKey}_${i}`);
+      if (el) {
+        st[propKey] = formatMasterFieldVal(el.value, fmtMode);
+      }
     });
-    clearDakhilaLockWarning();
-    saveData();
-    refreshMasterCountLabel(cls);
-    hideAllDakhilaPopups();
-    return;
-  }
-
-  const existingOwner = findLockedStudentByDakhila(formatted, currentSt.id);
-  if (existingOwner) {
-    currentSt.dakhila = '';
-    currentSt.name = '';
-    const nameEl = document.getElementById(`mst_name_${idx}`);
-    if (nameEl) nameEl.value = '';
-    showDakhilaLockWarning(buildDakhilaConflictMessage(formatted, existingOwner), inputEl);
-    saveData();
-    refreshMasterCountLabel(cls);
-    return;
-  }
-
-  clearDakhilaLockWarning();
-  currentSt.dakhila = formatted;
-  saveData();
+  });
   refreshMasterCountLabel(cls);
-  hideAllDakhilaPopups();
-}
-
-function onMasterStudentNameInput(inputEl, cls, idx) {
-  const list = getStudents(cls);
-  const currentSt = list[idx];
-  if (!currentSt) return;
-
-  const dakEl = document.getElementById(`mst_dak_${idx}`);
-  const dakVal = dakEl ? dakEl.value : currentSt.dakhila;
-  const existingOwner = findLockedStudentByDakhila(dakVal, currentSt.id);
-
-  if (existingOwner) {
-    inputEl.value = '';
-    currentSt.name = '';
-    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, existingOwner), inputEl);
-    saveData();
-    refreshMasterCountLabel(cls);
-    return;
-  }
-
-  clearDakhilaLockWarning();
-  currentSt.name = inputEl.value;
-  if (dakVal && !currentSt.dakhila) {
-    currentSt.dakhila = formatEnglishWithDashEvery5(dakVal);
-  }
-  saveData();
-  refreshMasterCountLabel(cls);
-}
-
-function onMasterOtherFieldInput(inputEl, cls, idx, field, fmtMode) {
-  const list = getStudents(cls);
-  const currentSt = list[idx];
-  if (!currentSt) return;
-
-  const dakEl = document.getElementById(`mst_dak_${idx}`);
-  const dakVal = dakEl ? dakEl.value : currentSt.dakhila;
-  const existingOwner = findLockedStudentByDakhila(dakVal, currentSt.id);
-
-  if (existingOwner && inputEl.value.trim()) {
-    inputEl.value = currentSt[field] || '';
-    showDakhilaLockWarning(buildDakhilaConflictMessage(dakVal, existingOwner), inputEl);
-    return;
-  }
-
-  let val = inputEl.value;
-  if (fmtMode === true) {
-    val = formatEnglishDigits(val);
-    if (inputEl.value !== val) inputEl.value = val;
-  } else if (fmtMode === 'mobile11') {
-    val = formatMobile11WithSingleDash(val);
-    if (inputEl.value !== val) inputEl.value = val;
-  } else if (fmtMode === 'dash') {
-    val = formatEnglishWithDashEvery5(val);
-    if (inputEl.value !== val) inputEl.value = val;
-  }
-  currentSt[field] = val;
   saveData();
 }
 
@@ -2482,6 +2474,14 @@ function onPersonalResultDakhilaInput(inputEl) {
     return;
   }
 
+  const exactSt = findExactStudentByDakhila(formatted);
+  const exactRes = findSavedResultMarksByDakhila(formatted);
+  if (exactSt || exactRes) {
+    applyStudentAndResultByDakhila(exactSt, exactRes);
+    hideAllDakhilaPopups();
+    return;
+  }
+
   const resMatch = findSavedResultMarksByDakhila(formatted);
   const stMatches = findMatchingStudentsByDakhila(formatted);
   saveData();
@@ -2744,6 +2744,13 @@ function onSingleAdmitDakhilaInput(inputEl) {
     return;
   }
 
+  const exactSt = findExactStudentByDakhila(formatted);
+  if (exactSt) {
+    applyStudentToSingleAdmit(exactSt);
+    hideAllDakhilaPopups();
+    return;
+  }
+
   saveData();
   hideAllDakhilaPopups();
   const matches = findMatchingStudentsByDakhila(formatted);
@@ -2764,91 +2771,115 @@ function onSingleAdmitDakhilaInput(inputEl) {
   inputEl.parentElement.appendChild(popup);
 }
 
-function openBulkFourAdmit(selectedClass) {
+/* একসঙ্গে চারটি করে প্রবেশপত্র (৪টি ঘর + প্রয়োজনে আরও যোগের সুবিধা + বিভিন্ন ক্লাস ও অটো শ্রেণী) */
+function ensureBulkFourSlots() {
+  const a = appData.admit;
+  const defaultCls = a.className || BASIC_CLASSES[0];
+  if (!Array.isArray(a.bulkSlots) || a.bulkSlots.length < 4) {
+    a.bulkSlots = Array.from({ length: 4 }, (_, idx) => ({
+      id: 'b_slot_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+      enabled: true,
+      className: defaultCls,
+      dakhila: '',
+      roll: '',
+      name: '',
+      father: '',
+      village: '',
+      seat: ''
+    }));
+    saveData();
+  }
+  return a.bulkSlots;
+}
+
+function openBulkFourAdmit() {
   showScreen('content');
   const a = appData.admit;
   const years = getDynamicYears();
   const allCls = getAllClasses();
-  const cls = selectedClass || a.className || allCls[0];
-  a.className = cls;
   if (!EXAM_TYPES_LIST.includes(a.examType)) a.examType = EXAM_TYPES_LIST[0];
-
-  const students = getStudents(cls);
-  if (!Array.isArray(a.selectedIds)) {
-    a.selectedIds = [];
-  }
+  const slots = ensureBulkFourSlots();
 
   setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`, true);
 
-  const chosenStudents = students.filter(s => a.selectedIds.includes(s.id));
+  const chosenSlots = slots.filter(s => s.enabled !== false && ((s.name || '').trim() !== '' || normalizeDakhilaKey(s.dakhila) !== ''));
   const pages = [];
-  for (let i = 0; i < chosenStudents.length; i += 4) {
-    pages.push(chosenStudents.slice(i, i + 4));
+  for (let i = 0; i < chosenSlots.length; i += 4) {
+    pages.push(chosenSlots.slice(i, i + 4));
   }
 
   document.getElementById('viewContainer').innerHTML = `
-    <h2 class="screen-heading-print-hide">একসঙ্গে চারটি করে প্রবেশপত্র — ${esc(cls)} (নির্বাচিত: ${chosenStudents.length} জন)</h2>
+    <h2 class="screen-heading-print-hide">একসঙ্গে চারটি করে প্রবেশপত্র</h2>
     <div class="card no-print">
       <div class="question-meta-grid">
         <div class="question-meta-row">
           <label>পরীক্ষা:</label>
-          <select onchange="appData.admit.examType=this.value;saveData();openBulkFourAdmit('${esc(cls)}')">
+          <select onchange="appData.admit.examType=this.value;saveData();openBulkFourAdmit()">
             ${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === a.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}
           </select>
         </div>
         <div class="question-meta-row">
           <label>আরবি সন:</label>
-          <select onchange="appData.admit.arabicYear=this.value;saveData();openBulkFourAdmit('${esc(cls)}')">
+          <select onchange="appData.admit.arabicYear=this.value;saveData();openBulkFourAdmit()">
             ${years.arabicList.map(y => `<option value="${esc(y)}" ${y === a.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}
           </select>
         </div>
         <div class="question-meta-row">
           <label>ইংরেজি সন:</label>
-          <select onchange="appData.admit.englishYear=this.value;saveData();openBulkFourAdmit('${esc(cls)}')">
+          <select onchange="appData.admit.englishYear=this.value;saveData();openBulkFourAdmit()">
             ${years.englishList.map(y => `<option value="${esc(y)}" ${y === a.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}
           </select>
         </div>
+        <div class="question-meta-row">
+          <label>প্রিন্ট কপি সংখ্যা:</label>
+          <input type="text" inputmode="numeric" class="num-en" id="bulkCopyCount" value="1" oninput="handleEnDigitsInput(this, v => {})">
+        </div>
       </div>
 
-      <h3 style="margin-top:10px">শিক্ষার্থী তালিকা (${students.length} জন)</h3>
-      ${students.map((st, idx) => `
+      <h3 style="margin-top:12px">প্রবেশপত্রের তালিকা (${slots.length}টি ঘর)</h3>
+      ${slots.map((st, idx) => `
         <div class="student-pick-item" id="bulk_card_${idx}">
           <label style="font-weight:700;display:flex;align-items:center;gap:8px">
-            <input type="checkbox" ${a.selectedIds.includes(st.id) ? 'checked' : ''} onchange="toggleAdmitStudent('${esc(cls)}','${esc(st.id)}',this.checked)">
-            <span id="bulk_header_lbl_${idx}">${esc(st.name || 'নামহীন শিক্ষার্থী')} (দাখিলা: ${esc(st.dakhila || '-')} | রোল: ${esc(st.roll || '-')})</span>
+            <input type="checkbox" ${st.enabled !== false ? 'checked' : ''} onchange="toggleBulkSlotEnabled(${idx}, this.checked)">
+            <span id="bulk_header_lbl_${idx}">${esc(st.name || 'শিক্ষার্থী ' + (idx + 1))} (${esc(st.className || '')} | দাখিলা: ${esc(st.dakhila || '-')} | রোল: ${esc(st.roll || '-')})</span>
           </label>
           <div class="student-pick-grid">
             <div class="sp-row">
               <label>দাখিলা নাম্বার</label>
-              <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="bulk_dak_${idx}" value="${esc(st.dakhila)}" oninput="onBulkStudentDakhilaInput(this, '${esc(cls)}', ${idx})">
+              <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="bulk_dak_${idx}" value="${esc(st.dakhila)}" oninput="onBulkSlotDakhilaInput(this, ${idx})">
             </div>
             <div class="sp-row">
-              <label>রোল নাম্বার</label>
-              <input type="text" inputmode="numeric" class="num-en" id="bulk_roll_${idx}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this, v => updateBulkStudentField('${esc(cls)}',${idx},'roll',v))">
+              <label>শ্রেণী (অটো বা নির্বাচন)</label>
+              <select id="bulk_cls_${idx}" onchange="updateBulkSlotField(${idx}, 'className', this.value)">
+                ${allCls.map(c => `<option value="${esc(c)}" ${c === st.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+              </select>
             </div>
             <div class="sp-row">
               <label>শিক্ষার্থীর নাম</label>
-              <input id="bulk_name_${idx}" value="${esc(st.name)}" oninput="updateBulkStudentField('${esc(cls)}',${idx},'name',this.value)">
+              <input id="bulk_name_${idx}" value="${esc(st.name)}" oninput="updateBulkSlotField(${idx}, 'name', this.value)">
             </div>
             <div class="sp-row">
               <label>পিতার নাম</label>
-              <input id="bulk_fat_${idx}" value="${esc(st.father)}" oninput="updateBulkStudentField('${esc(cls)}',${idx},'father',this.value)">
+              <input id="bulk_fat_${idx}" value="${esc(st.father)}" oninput="updateBulkSlotField(${idx}, 'father', this.value)">
             </div>
             <div class="sp-row">
-              <label>গ্রাম</label>
-              <input id="bulk_vil_${idx}" value="${esc(st.village)}" oninput="updateBulkStudentField('${esc(cls)}',${idx},'village',this.value)">
+              <label>রোল নাম্বার</label>
+              <input type="text" inputmode="numeric" class="num-en" id="bulk_roll_${idx}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this, v => updateBulkSlotField(${idx}, 'roll', v))">
             </div>
             <div class="sp-row">
-              <label>সিট নাম্বার</label>
-              <input type="text" inputmode="numeric" class="num-en" id="bulk_seat_${idx}" value="${esc(st.seat || '')}" oninput="handleEnDigitsInput(this, v => updateBulkStudentField('${esc(cls)}',${idx},'seat',v))">
+              <label>গ্রাম ও সিট</label>
+              <div style="display:flex;gap:6px">
+                <input id="bulk_vil_${idx}" placeholder="গ্রাম" value="${esc(st.village)}" oninput="updateBulkSlotField(${idx}, 'village', this.value)" style="flex:1.4">
+                <input type="text" inputmode="numeric" class="num-en" id="bulk_seat_${idx}" placeholder="সিট" value="${esc(st.seat || '')}" oninput="handleEnDigitsInput(this, v => updateBulkSlotField(${idx}, 'seat', v))" style="flex:0.8">
+              </div>
             </div>
           </div>
         </div>
       `).join('')}
 
       <div class="actions" style="margin-bottom:0">
-        <button type="button" class="action" onclick="addStudentAndSelect('${esc(cls)}')">➕ অন্য শিক্ষার্থীর নাম যোগ করুন</button>
-        <button type="button" class="action" onclick="saveData();openBulkFourAdmit('${esc(cls)}')">💾 সেভ করুন</button>
+        <button type="button" class="action" onclick="addBulkFourSlot()">➕ আরও শিক্ষার্থী যোগ করুন</button>
+        <button type="button" class="action" onclick="saveData();openBulkFourAdmit()">💾 সেভ ও প্রিভিউ আপডেট</button>
       </div>
     </div>
 
@@ -2868,7 +2899,7 @@ function openBulkFourAdmit(selectedClass) {
                 </div>
                 <div style="font-size:11px;font-weight:800;margin-top:3px">${esc(a.examType)}</div>
                 <div class="admit-ref-title" style="font-size:16px;padding:3px 18px;margin:4px auto">প্রবেশপত্র</div>
-                <div style="font-size:13px;font-weight:900;color:#0b397e">শ্রেণী: ${esc(st.className || cls)}</div>
+                <div style="font-size:13px;font-weight:900;color:#0b397e">শ্রেণী: ${esc(st.className || '—')}</div>
                 <div style="font-size:10.5px;font-weight:700">${esc(a.arabicYear)} • ${esc(a.englishYear)}</div>
               </div>
               <div class="admit-inner" style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:4px 8px;font-size:12px;line-height:1.5;text-align:left;margin-top:4px">
@@ -2891,36 +2922,39 @@ function openBulkFourAdmit(selectedClass) {
   `;
 }
 
-function applyStudentToBulkCard(cls, idx, st) {
-  const list = getStudents(cls);
-  const target = list[idx];
+function applyStudentToBulkSlot(idx, st) {
+  const slots = ensureBulkFourSlots();
+  const target = slots[idx];
   if (!target) return;
   target.dakhila = formatEnglishWithDashEvery5(st.dakhila || '');
   target.roll = formatEnglishDigits(st.roll || '');
   target.name = st.name || '';
   target.father = st.father || '';
   target.village = st.village || '';
+  if (st.className) target.className = st.className;
 
   const dEl = document.getElementById(`bulk_dak_${idx}`);
   const rEl = document.getElementById(`bulk_roll_${idx}`);
   const nEl = document.getElementById(`bulk_name_${idx}`);
   const fEl = document.getElementById(`bulk_fat_${idx}`);
   const vEl = document.getElementById(`bulk_vil_${idx}`);
+  const cEl = document.getElementById(`bulk_cls_${idx}`);
   const hEl = document.getElementById(`bulk_header_lbl_${idx}`);
   if (dEl) dEl.value = target.dakhila;
   if (rEl) rEl.value = target.roll;
   if (nEl) nEl.value = target.name;
   if (fEl) fEl.value = target.father;
   if (vEl) vEl.value = target.village;
-  if (hEl) hEl.textContent = `${target.name || 'নামহীন শিক্ষার্থী'} (দাখিলা: ${target.dakhila || '-'} | রোল: ${target.roll || '-'})`;
+  if (cEl && target.className) cEl.value = target.className;
+  if (hEl) hEl.textContent = `${target.name || 'শিক্ষার্থী ' + (idx + 1)} (${target.className || ''} | দাখিলা: ${target.dakhila || '-'} | রোল: ${target.roll || '-'})`;
   saveData();
 }
 
-function onBulkStudentDakhilaInput(inputEl, cls, idx) {
+function onBulkSlotDakhilaInput(inputEl, idx) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
-  const list = getStudents(cls);
-  const st = list[idx];
+  const slots = ensureBulkFourSlots();
+  const st = slots[idx];
   if (!st) return;
 
   if (!formatted.trim()) {
@@ -2935,15 +2969,21 @@ function onBulkStudentDakhilaInput(inputEl, cls, idx) {
       if (el) el.value = '';
     });
     const hEl = document.getElementById(`bulk_header_lbl_${idx}`);
-    if (hEl) hEl.textContent = `নামহীন শিক্ষার্থী (দাখিলা: - | রোল: -)`;
+    if (hEl) hEl.textContent = `শিক্ষার্থী ${idx + 1} (${st.className || ''} | দাখিলা: - | রোল: -)`;
     saveData();
     hideAllDakhilaPopups();
     return;
   }
 
   st.dakhila = formatted;
-  saveData();
+  const exactSt = findExactStudentByDakhila(formatted);
+  if (exactSt) {
+    applyStudentToBulkSlot(idx, exactSt);
+    hideAllDakhilaPopups();
+    return;
+  }
 
+  saveData();
   hideAllDakhilaPopups();
   const matches = findMatchingStudentsByDakhila(formatted);
   if (!matches.length) return;
@@ -2955,7 +2995,7 @@ function onBulkStudentDakhilaInput(inputEl, cls, idx) {
     item.className = 'dakhila-suggest-item';
     item.textContent = `${mSt.name || 'নামহীন'} (দাখিলা: ${mSt.dakhila || '-'} | ${mSt.className || ''})`;
     item.onclick = () => {
-      applyStudentToBulkCard(cls, idx, mSt);
+      applyStudentToBulkSlot(idx, mSt);
       hideAllDakhilaPopups();
     };
     popup.appendChild(item);
@@ -2963,29 +3003,37 @@ function onBulkStudentDakhilaInput(inputEl, cls, idx) {
   inputEl.parentElement.appendChild(popup);
 }
 
-function updateBulkStudentField(cls, idx, field, val) {
-  const list = getStudents(cls);
-  if (!list[idx]) return;
-  list[idx][field] = val;
+function updateBulkSlotField(idx, field, val) {
+  const slots = ensureBulkFourSlots();
+  if (!slots[idx]) return;
+  slots[idx][field] = val;
   saveData();
 }
 
-function toggleAdmitStudent(cls, id, checked) {
-  const arr = appData.admit.selectedIds || [];
-  if (checked && !arr.includes(id)) arr.push(id);
-  if (!checked) appData.admit.selectedIds = arr.filter(x => x !== id);
+function toggleBulkSlotEnabled(idx, checked) {
+  const slots = ensureBulkFourSlots();
+  if (!slots[idx]) return;
+  slots[idx].enabled = checked;
   saveData();
-  openBulkFourAdmit(cls);
+  openBulkFourAdmit();
 }
 
-function addStudentAndSelect(cls) {
-  const list = getStudents(cls);
-  const newSt = createEmptyStudent(list.length + 1);
-  list.push(newSt);
-  if (!Array.isArray(appData.admit.selectedIds)) appData.admit.selectedIds = [];
-  appData.admit.selectedIds.push(newSt.id);
+function addBulkFourSlot() {
+  const slots = ensureBulkFourSlots();
+  const defaultCls = appData.admit.className || BASIC_CLASSES[0];
+  slots.push({
+    id: 'b_slot_' + (slots.length + 1) + '_' + Math.random().toString(36).slice(2, 6),
+    enabled: true,
+    className: defaultCls,
+    dakhila: '',
+    roll: '',
+    name: '',
+    father: '',
+    village: '',
+    seat: ''
+  });
   saveData();
-  openBulkFourAdmit(cls);
+  openBulkFourAdmit();
 }
 
 /* ---------------- প্রশ্নপত্র তৈরি ---------------- */
@@ -2995,6 +3043,7 @@ function openQuestion() {
   const years = getDynamicYears();
   const allCls = getAllClasses();
   selectedQuestionCells = [];
+  savedEditorRange = null;
 
   setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
 
@@ -3008,29 +3057,22 @@ function openQuestion() {
             <input class="question-address" value="${esc(appData.institutionAddress)}" oninput="appData.institutionAddress=this.value;saveData()">
           </div>
 
-          <div class="question-meta-grid">
-            <div class="question-meta-row">
-              <label>পরীক্ষা:</label>
-              <select onchange="appData.question.examName=this.value;saveData()">
-                ${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === q.examName ? 'selected' : ''}>${esc(ex)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="question-meta-row">
-              <label>সাল:</label>
-              <select onchange="appData.question.yearLabel=this.value;saveData()">
-                ${years.englishList.map(y => `<option value="${esc(y)}" ${y === q.yearLabel ? 'selected' : ''}>${esc(y)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="question-meta-row">
-              <label>শ্রেণী:</label>
-              <select onchange="appData.question.className=this.value;saveData()">
-                ${allCls.map(c => `<option value="${esc(c)}" ${c === q.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="question-meta-row">
-              <label>বিষয়:</label>
-              <input placeholder="যে বিষয়ে পরীক্ষা" value="${esc(q.subject)}" oninput="appData.question.subject=this.value;saveData()">
-            </div>
+          <div class="q-center-line">
+            <select onchange="appData.question.examName=this.value;saveData()">
+              ${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === q.examName ? 'selected' : ''}>${esc(ex)}</option>`).join('')}
+            </select>
+            <select onchange="appData.question.yearLabel=this.value;saveData()">
+              ${years.englishList.map(y => `<option value="${esc(y)}" ${y === q.yearLabel ? 'selected' : ''}>${esc(y)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="q-center-line">
+            <span>শ্রেণী :</span>
+            <select onchange="appData.question.className=this.value;saveData()">
+              ${allCls.map(c => `<option value="${esc(c)}" ${c === q.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+            <span>• বিষয় :</span>
+            <input placeholder="বিষয়ের নাম" value="${esc(q.subject)}" oninput="appData.question.subject=this.value;saveData()">
           </div>
 
           <div class="q-time-marks-bar">
@@ -3066,7 +3108,7 @@ function openQuestion() {
           <button type="button" onclick="execQCmd('insertUnorderedList')">• তালিকা</button>
           <button type="button" onclick="execQCmd('insertOrderedList')">১. তালিকা</button>
           <button type="button" onclick="execQCmd('removeFormat')">ফরমেট মুছুন</button>
-          <button type="button" onclick="toggleQuestionGridPanel()">⊞ ঘর/মার্জিন আঁকুন</button>
+          <button type="button" onmousedown="saveCursorRange()" onclick="toggleQuestionGridPanel()">⊞ ঘর/মার্জিন আঁকুন</button>
           <button type="button" onclick="saveQuestionBody()">💾 সেভ করুন</button>
         </div>
 
@@ -3090,7 +3132,7 @@ function openQuestion() {
             </div>
           </div>
           <div class="q-grid-btn-wrap">
-            <button type="button" onclick="insertQuestionGridBox()">⊞ প্রশ্নে ঘর বসান</button>
+            <button type="button" onmousedown="saveCursorRange()" onclick="insertQuestionGridBox()">⊞ প্রশ্নে ঘর বসান</button>
             <button type="button" onclick="addQuestionTableRow()">➕ সারি যোগ করুন</button>
             <button type="button" onclick="removeQuestionTableRow()">➖ সারি কমান</button>
             <button type="button" onclick="addQuestionTableCol()">➕ কলাম যোগ করুন</button>
@@ -3101,7 +3143,7 @@ function openQuestion() {
           </div>
         </div>
 
-        <div id="questionEditor" class="question-editor" contenteditable="true" oninput="saveQuestionBody()" onclick="handleEditorCellClick(event)">${q.bodyHtml}</div>
+        <div id="questionEditor" class="question-editor" contenteditable="true" onkeyup="saveCursorRange()" onmouseup="saveCursorRange()" oninput="saveCursorRange();saveQuestionBody()" onclick="saveCursorRange();handleEditorCellClick(event)">${q.bodyHtml}</div>
       </div>
     </div>
   `;
@@ -3113,9 +3155,9 @@ function toggleQuestionGridPanel() {
 }
 
 function execQCmd(cmd, val) {
-  const ed = document.getElementById('questionEditor');
-  if (ed) ed.focus();
+  restoreCursorRange();
   document.execCommand(cmd, false, val || null);
+  saveCursorRange();
   saveQuestionBody();
 }
 
@@ -3137,6 +3179,7 @@ function getActiveQuestionTable() {
   return tables.length ? tables[tables.length - 1] : null;
 }
 
+/* ঠিক যেখানে কার্সার/লেখার ডাক আছে, সেখানেই নিচে ঘর/টেবিল বসাবে */
 function insertQuestionGridBox() {
   const rowsCount = Math.max(1, parseInt(toEnDigits(document.getElementById('qGridRows')?.value || '6'), 10) || 6);
   const colsCount = Math.max(1, parseInt(toEnDigits(document.getElementById('qGridCols')?.value || '3'), 10) || 3);
@@ -3145,18 +3188,50 @@ function insertQuestionGridBox() {
 
   const ed = document.getElementById('questionEditor');
   if (!ed) return;
-  ed.focus();
+  const range = restoreCursorRange();
+  if (!range) return;
 
-  let html = `<p><br></p><table style="width:${widthPct}%"><tbody>`;
-  for (let r = 0; r < rowsCount; r++) {
-    html += '<tr>';
-    for (let c = 0; c < colsCount; c++) {
-      html += `<td style="height:${cellH}px"><br></td>`;
-    }
-    html += '</tr>';
+  let blockNode = range.startContainer;
+  if (blockNode.nodeType === Node.TEXT_NODE) blockNode = blockNode.parentElement;
+  while (blockNode && blockNode.parentElement && blockNode.parentElement !== ed) {
+    blockNode = blockNode.parentElement;
   }
-  html += '</tbody></table><p><br></p>';
-  document.execCommand('insertHTML', false, html);
+
+  const tbl = document.createElement('table');
+  tbl.style.width = widthPct + '%';
+  const tbody = document.createElement('tbody');
+  for (let r = 0; r < rowsCount; r++) {
+    const tr = document.createElement('tr');
+    for (let c = 0; c < colsCount; c++) {
+      const td = document.createElement('td');
+      td.style.height = cellH + 'px';
+      td.innerHTML = '<br>';
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  tbl.appendChild(tbody);
+
+  const afterP = document.createElement('p');
+  afterP.innerHTML = '<br>';
+
+  if (blockNode && blockNode.parentElement === ed) {
+    blockNode.insertAdjacentElement('afterend', tbl);
+    tbl.insertAdjacentElement('afterend', afterP);
+  } else {
+    range.deleteContents();
+    range.insertNode(afterP);
+    range.insertNode(tbl);
+  }
+
+  const nextRng = document.createRange();
+  nextRng.setStart(afterP, 0);
+  nextRng.collapse(true);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(nextRng);
+  savedEditorRange = nextRng.cloneRange();
+
   saveQuestionBody();
 }
 

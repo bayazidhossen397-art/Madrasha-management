@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v4.9</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v5.0</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -54,40 +54,41 @@ h2{font-size:19px;margin:6px 0 8px}
 .watermark-layer img{max-width:48%;max-height:48%;object-fit:contain}
 .admit-inner{position:relative;z-index:1}
 
-/* প্রবেশপত্র: ডাবল ফ্রেম, স্পষ্ট "প্রবেশপত্র" ব্যানার, কোনো কালো বার নেই */
+/* প্রবেশপত্র: রেফারেন্স ফ্রেম, অনুপাত ও স্পেসিং অনুযায়ী */
 .admit-controls{background:#fff;border:1px solid #333;padding:10px;border-radius:3px;max-width:440px;width:100%;margin:0 auto 12px;overflow:hidden}
 .single-admit-stage{display:flex;justify-content:center;margin:10px auto;max-width:100%}
 .multi-admit-pages{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .admit-a4-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3.5mm;width:100%;background:#fff}
 
-.admit-mini-card{position:relative;overflow:hidden;padding:6px 8px;background:#fffdf8;border:2px solid #8b6508;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;break-inside:avoid;page-break-inside:avoid;min-width:0;width:100%;max-width:380px}
-.admit-mini-card::before{content:"";position:absolute;inset:3px;border:1px solid #c59b27;pointer-events:none;z-index:2}
+.admit-mini-card{position:relative;overflow:hidden;padding:12px 14px 10px;background:#fffdf8;border:2px solid #8b6508;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;break-inside:avoid;page-break-inside:avoid;min-width:0;width:100%;max-width:420px}
+.admit-mini-card::before{content:"";position:absolute;inset:4px;border:1px solid #c59b27;pointer-events:none;z-index:2}
 
-.mini-head-row{display:flex;align-items:flex-start;gap:6px}
-.mini-logo{width:28px;height:28px;object-fit:contain;flex-shrink:0;margin-top:1px}
-.mini-title-box{flex:1;min-width:0;text-align:center}
-.mini-inst{font-size:11px;font-weight:900;color:#0b2c59;line-height:1.15}
-.mini-addr{font-size:8.5px;font-weight:700;color:#222;line-height:1.1}
-.mini-cls{font-size:10px;font-weight:800;color:#7a1c1c;line-height:1.15;margin-top:1px}
+.mini-head-row{position:relative;min-height:42px;margin-bottom:2px}
+.mini-logo{position:absolute;left:2px;top:0;width:36px;height:36px;object-fit:contain;flex-shrink:0}
+.mini-title-box{width:100%;padding:0 42px;text-align:center}
+.mini-inst{font-size:12.5px;font-weight:900;color:#0b2c59;line-height:1.2}
+.mini-addr{font-size:9.5px;font-weight:700;color:#222;line-height:1.15;margin-top:2px}
+.mini-cls{font-size:11px;font-weight:800;color:#111;line-height:1.2;margin-top:4px}
 
-.mini-badge-row{text-align:center;margin:2px 0}
-.mini-badge{display:inline-block;background:linear-gradient(135deg,#0f5c43,#198754)!important;color:#fff!important;border:1.5px solid #c59b27;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12.5px;font-weight:900;padding:2px 18px;border-radius:12px;line-height:1.18;letter-spacing:0.3px}
+.mini-exam-meta{text-align:center;line-height:1.2;margin:2px 0}
+.mini-exam{font-size:10.5px;font-weight:800;color:#111;background:transparent;padding:2px 0}
 
-.mini-exam-meta{text-align:center;line-height:1.15}
-.mini-exam{font-size:9.5px;font-weight:800;color:#111;background:transparent}
-.mini-years{display:flex;justify-content:space-between;font-size:8.5px;font-weight:800;padding:0 2px;margin-top:1px}
+.mini-badge-row{text-align:center;margin:4px 0}
+.mini-badge{display:inline-block;background:linear-gradient(135deg,#0f5c43,#198754)!important;color:#fff!important;border:1.5px solid #c59b27;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13.5px;font-weight:900;padding:3px 22px;border-radius:14px;line-height:1.2;letter-spacing:0.3px}
 
-.mini-fields{display:grid;grid-template-columns:1.08fr 0.92fr;gap:3px 6px;font-size:9.5px;line-height:1.2;padding:2px 2px}
-.mini-field-item{display:flex;align-items:baseline;gap:3px;border-bottom:1px solid #888;min-width:0;padding-bottom:1px}
-.mini-field-item strong{flex-shrink:0;font-size:9px}
-.mini-field-item input,.mini-field-item span{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:9.5px;font-weight:700;color:#111;padding:0;line-height:1.18}
+.mini-years{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;padding:2px 4px;margin:4px 0 6px}
 
-.mini-foot-note{font-size:7.2px;font-weight:700;color:#333;text-align:left;padding:0 2px;line-height:1.1}
-.mini-sigs{display:flex;justify-content:space-between;gap:8px;font-size:8.5px;font-weight:800;padding:0 3px;margin-top:2px}
-.mini-sigs>div{width:46%;text-align:center;border-top:1px solid #444;padding-top:1px;line-height:1.12}
+.mini-fields{display:grid;grid-template-columns:1.08fr 0.92fr;gap:8px 10px;font-size:10px;line-height:1.25;padding:4px 4px 8px}
+.mini-field-item{display:flex;align-items:baseline;gap:4px;border-bottom:1px solid #888;min-width:0;padding-bottom:2px}
+.mini-field-item strong{flex-shrink:0;font-size:9.5px}
+.mini-field-item input,.mini-field-item span{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:10px;font-weight:700;color:#111;padding:0;line-height:1.2}
 
-/* ব্যক্তিগত ফলাফল শীট (সম্পূর্ণ লকড / রিড-অনলি) */
-.personal-result-sheet{position:relative;overflow:hidden;width:100%;max-width:860px;margin:10px auto;padding:12px 16px;background:#fff;border:3px solid #153e75;border-radius:2px}
+.mini-foot-note{font-size:8px;font-weight:700;color:#333;text-align:left;padding:4px 4px 2px;line-height:1.2;margin-top:4px}
+.mini-sigs{display:flex;justify-content:space-between;gap:12px;font-size:9px;font-weight:800;padding:18px 6px 2px;margin-top:4px}
+.mini-sigs>div{width:45%;text-align:center;border-top:1px solid #444;padding-top:3px;line-height:1.15}
+
+/* ব্যক্তিগত ফলাফল শীট (সম্পূর্ণ লকড, তথ্য ফিল্ডে দাগ নেই, নিচে স্বাক্ষরের জায়গা বাড়ানো) */
+.personal-result-sheet{position:relative;overflow:hidden;width:100%;max-width:860px;margin:10px auto;padding:12px 16px 14px;background:#fff;border:3px solid #153e75;border-radius:2px}
 .personal-result-sheet::before{content:"";position:absolute;inset:4px;border:1.5px solid #c59b27;pointer-events:none;z-index:2}
 .pr-top-banner{position:relative;z-index:1;display:flex;align-items:flex-start;gap:10px}
 .pr-left-logo-col{width:48px;flex-shrink:0;padding-top:18px;display:flex;justify-content:center}
@@ -99,16 +100,16 @@ h2{font-size:19px;margin:6px 0 8px}
 .pr-sheet-badge{display:inline-block;background:#092752!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:15.5px;font-weight:900;padding:3px 20px;border-radius:16px;margin:5px 0 2px}
 .pr-top-split{display:grid;grid-template-columns:1.15fr 0.85fr;gap:14px;margin-top:8px;align-items:start;position:relative;z-index:1}
 .pr-info-table{width:100%;border-collapse:collapse;font-size:13px}
-.pr-info-table td{padding:2.5px 3px;vertical-align:baseline}
+.pr-info-table td{padding:3px 3px;vertical-align:baseline}
 .pr-info-label{font-weight:800;width:112px;white-space:nowrap;color:#111}
 .pr-info-colon{width:10px;font-weight:800;text-align:center}
-.pr-info-val{min-height:20px;border-bottom:1px solid #999;font-size:13px;font-weight:700;padding:1px 4px;color:#111}
+.pr-info-val{min-height:20px;border:none!important;font-size:13px;font-weight:700;padding:1px 4px;color:#111}
 .grade-scale-table{width:100%;border-collapse:collapse;font-size:11.5px;background:rgba(255,255,255,0.92)}
 .grade-scale-table th,.grade-scale-table td{border:1px solid #333;padding:2.5px 6px;text-align:center;line-height:1.2}
 .grade-scale-table th{background:#e9eef5;font-weight:800;color:#0b2c59}
 .pr-subj-table th,.pr-subj-table td{padding:3.5px 6px;font-size:13px;line-height:1.25}
-.admit-ref-signatures{display:flex;justify-content:space-between;gap:16px;margin-top:12px;padding:0 6px;text-align:center;font-weight:800;font-size:12px;color:#111}
-.admit-ref-signatures>div{width:160px;border-top:1px solid #333;padding-top:3px}
+.admit-ref-signatures{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding:0 10px 4px;text-align:center;font-weight:800;font-size:12px;color:#111}
+.admit-ref-signatures>div{width:170px;border-top:1px solid #333;padding-top:4px}
 
 /* কার্ড ও ইনপুট */
 .student-pick-item{border:1px solid #ccc;padding:9px 8px;border-radius:2px;margin-bottom:8px;background:#fff;max-width:100%;overflow:hidden}
@@ -222,8 +223,8 @@ textarea{resize:none}
   .sheet input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
   .sheet textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
 
-  /* ব্যক্তিগত ফলাফল */
-  .personal-result-sheet{max-width:100%!important;width:100%!important;margin:0 auto!important;padding:10px 14px!important;border:2.5px solid #153e75!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  /* ব্যক্তিগত ফলাফল প্রিন্ট */
+  .personal-result-sheet{max-width:100%!important;width:100%!important;margin:0 auto!important;padding:10px 14px 12px!important;border:2.5px solid #153e75!important;break-inside:avoid!important;page-break-inside:avoid!important}
   .personal-result-sheet::before{inset:3.5px!important}
   .pr-inst-name{font-size:17px!important;line-height:1.18!important}
   .pr-inst-addr{font-size:11.5px!important;line-height:1.15!important}
@@ -233,13 +234,13 @@ textarea{resize:none}
   .pr-sheet-badge{font-size:14px!important;padding:2.5px 16px!important;margin:4px 0!important}
   .pr-top-split{gap:10px!important;margin-top:6px!important}
   .pr-info-table{font-size:11.5px!important}
-  .pr-info-table td{padding:2px 3px!important}
+  .pr-info-table td{padding:2.5px 3px!important}
   .pr-info-label{width:96px!important}
-  .pr-info-val{font-size:11.5px!important;padding:1px 2px!important}
+  .pr-info-val{font-size:11.5px!important;padding:1px 2px!important;border:none!important}
   .grade-scale-table{font-size:10px!important}
   .grade-scale-table th,.grade-scale-table td{padding:2px 5px!important;line-height:1.15!important}
   .pr-subj-table th,.pr-subj-table td{padding:3px 5px!important;font-size:11px!important;line-height:1.18!important}
-  .admit-ref-signatures{margin-top:10px!important;font-size:10.5px!important}
+  .admit-ref-signatures{margin-top:30px!important;padding:0 8px 2px!important;font-size:11px!important}
 
   /* একক ও ৪-কার্ড প্রবেশপত্র: A4 পেজে ৪টা করে কেটে না গিয়ে পূর্ণ সাইজ */
   .single-admit-stage{display:block!important;margin:0!important;width:100%!important}
@@ -247,14 +248,15 @@ textarea{resize:none}
   .multi-admit-pages{gap:0!important;margin:0!important;width:100%!important}
   .admit-a4-page{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,137mm)!important;gap:3.5mm!important;width:100%!important;height:279mm!important;page-break-after:always!important;break-after:page!important;overflow:hidden!important}
   .admit-a4-page:last-child{page-break-after:auto!important;break-after:auto!important}
-  .admit-mini-card{height:137mm!important;padding:6px 8px!important;border:2px solid #8b6508!important;overflow:hidden!important}
+  .admit-mini-card{height:137mm!important;padding:10px 12px 8px!important;border:2px solid #8b6508!important;overflow:hidden!important}
+  .mini-sigs{padding-top:16px!important}
 }
 </style>
 </head>
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v4.9)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v5.0)</p>
 </header>
 
 <main>
@@ -310,9 +312,9 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '4.9';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v49';
-const LEGACY_STORE_KEYS = ['madrasa_multi_user_profiles_v48', 'madrasa_multi_user_profiles_v47', 'madrasa_multi_user_profiles_v46', 'madrasa_multi_user_profiles_v45'];
+const APP_VERSION = '5.0';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v50';
+const LEGACY_STORE_KEYS = ['madrasa_multi_user_profiles_v49', 'madrasa_multi_user_profiles_v48', 'madrasa_multi_user_profiles_v47', 'madrasa_multi_user_profiles_v46', 'madrasa_multi_user_profiles_v45'];
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const DAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -444,10 +446,6 @@ function getMeritByAverageMark(avgVal) {
   return 'রাসেব (ফেল)';
 }
 
-function getMeritLevelByMark(markVal, hasFailSubject) {
-  return getMeritByAverageMark(markVal);
-}
-
 function numberToBanglaWords(num) {
   num = Math.round(Number(num) || 0);
   if (num === 0) return 'শূন্য টাকা মাত্র';
@@ -572,7 +570,7 @@ function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
     customClasses: cleanedCustomClasses,
     studentsByClass: parsed?.studentsByClass || {},
     sheets: parsed?.sheets || {},
-    savedFiles: Array.isArray(parsed?.savedFiles) ? parsed.savedFiles : [],
+    savedFiles: Array.isArray(parsed?.savedFiles) ? parsed.savedFiles : {},
     routines: {
       exam: Object.assign(base.routines.exam, parsed?.routines?.exam || {}),
       class: Object.assign(base.routines.class, parsed?.routines?.class || {})
@@ -2103,7 +2101,7 @@ function updatePersonalResultSummaryStats() {
   [topMeritEl, botMeritEl].forEach(el => { if (!el) return; el.textContent = meritLabel; if (isAvgFail) el.classList.add('fail-cell'); else el.classList.remove('fail-cell'); });
 }
 
-/* ---------------- প্রবেশপত্র তৈরি (হোমপেজ লোগো/জলছাপ/নাম-ঠিকানা অটো) ---------------- */
+/* ---------------- প্রবেশপত্র তৈরি ---------------- */
 function openAdmitModeSelect() {
   showScreen('content');
   setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);

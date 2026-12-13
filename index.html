@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v5.3</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v5.4</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -54,39 +54,39 @@ h2{font-size:19px;margin:6px 0 8px}
 .watermark-layer img{max-width:44%;max-height:44%;object-fit:contain}
 .admit-inner{position:relative;z-index:1}
 
-/* প্রবেশপত্র: প্রথম ছবির হুবহু সাইজ, ফন্ট, রঙ ও স্পেস */
-.admit-controls{background:#fff;border:1px solid #333;padding:10px;border-radius:3px;max-width:680px;width:100%;margin:0 auto 12px;overflow:hidden}
+/* প্রবেশপত্র: রেফারেন্স ছবির মতো সুষম স্পেস ও সাইজ */
+.admit-controls{background:#fff;border:1px solid #333;padding:10px;border-radius:3px;max-width:720px;width:100%;margin:0 auto 12px;overflow:hidden}
 .single-admit-stage{display:flex;justify-content:center;margin:10px auto;max-width:100%}
 .multi-admit-pages{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-.admit-a4-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;background:#fff}
+.admit-a4-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;background:#fff}
 
-.admit-mini-card{position:relative;overflow:hidden;padding:12px 16px 12px;background:#fffdf8;border:2px solid #9c7415;border-radius:2px;display:flex;flex-direction:column;justify-content:flex-start;gap:0;break-inside:avoid;page-break-inside:avoid;min-width:0;width:100%;max-width:680px;font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif}
+.admit-mini-card{position:relative;overflow:hidden;padding:12px 16px 12px;background:#fffdf8;border:2px solid #9c7415;border-radius:2px;display:flex;flex-direction:column;justify-content:flex-start;gap:0;break-inside:avoid;page-break-inside:avoid;min-width:0;width:100%;max-width:720px;font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif}
 .admit-mini-card::before{content:"";position:absolute;inset:4px;border:1px solid #d4af37;pointer-events:none;z-index:2}
 
-.mini-head-row{position:relative;min-height:44px;margin-bottom:2px}
+.mini-head-row{position:relative;min-height:42px;margin-bottom:2px}
 .mini-logo{position:absolute;left:2px;top:1px;width:36px;height:36px;object-fit:contain;flex-shrink:0}
 .mini-title-box{width:100%;padding:0 42px;text-align:center}
-.mini-inst{font-size:13.5px;font-weight:900;color:#0b2c59;line-height:1.2}
+.mini-inst{font-size:13.5px;font-weight:900;color:#0b2c59;line-height:1.18}
 .mini-addr{font-size:9.5px;font-weight:700;color:#222;line-height:1.15;margin-top:2px}
-.mini-cls{font-size:10.5px;font-weight:800;color:#111;line-height:1.18;margin-top:3px}
+.mini-cls{font-size:10.5px;font-weight:800;color:#111;line-height:1.15;margin-top:2px}
 
-.mini-exam-meta{text-align:center;line-height:1.15;margin-top:4px}
-.mini-exam{display:inline-block;background:#222222!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.5px;font-weight:800;padding:2.5px 24px;border-radius:12px;line-height:1.2}
+.mini-exam-meta{text-align:center;line-height:1.15;margin-top:3px}
+.mini-exam{display:inline-block;background:#222222!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.5px;font-weight:800;padding:2px 24px;border-radius:12px;line-height:1.18}
 
-.mini-badge-row{text-align:center;margin-top:6px}
-.mini-badge{display:inline-block;background:transparent!important;color:#111!important;font-size:14.5px;font-weight:900;padding:0;border:none;border-radius:0;line-height:1.2}
+.mini-badge-row{text-align:center;margin-top:5px}
+.mini-badge{display:inline-block;background:transparent!important;color:#111!important;font-size:14.5px;font-weight:900;padding:0;border:none;border-radius:0;line-height:1.18}
 
-.mini-years{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#111;padding:0 6px;margin-top:3px}
+.mini-years{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#111;padding:0 6px;margin-top:2px}
 
-.mini-fields{display:grid;grid-template-columns:1.15fr 0.85fr;gap:8px 22px;font-size:10px;line-height:1.2;padding:0 6px;margin-top:10px}
+.mini-fields{display:grid;grid-template-columns:1.15fr 0.85fr;gap:7px 22px;font-size:10px;line-height:1.18;padding:0 6px;margin-top:8px}
 .mini-field-item{display:flex;align-items:baseline;gap:5px;border-bottom:1px solid #777;min-width:0;padding-bottom:2px}
 .mini-field-item strong{flex-shrink:0;font-size:9.5px;font-weight:800;color:#111}
 .mini-field-item input,.mini-field-item span{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:10px;font-weight:700;color:#111;padding:0;line-height:1.15}
 
-.mini-sigs{display:flex;justify-content:space-between;gap:24px;font-size:9px;font-weight:800;color:#111;padding:0 14px;margin-top:24px}
+.mini-sigs{display:flex;justify-content:space-between;gap:24px;font-size:9px;font-weight:800;color:#111;padding:0 14px;margin-top:20px}
 .mini-sigs>div{width:42%;text-align:center;border-top:1px solid #444;padding-top:3px;line-height:1.15}
 
-.mini-foot-note{font-size:8px;font-weight:700;color:#222;text-align:left;padding:0 6px;margin-top:14px;line-height:1.2}
+.mini-foot-note{font-size:8px;font-weight:700;color:#222;text-align:left;padding:0 6px;margin-top:12px;line-height:1.18}
 
 /* ব্যক্তিগত ফলাফল শীট */
 .personal-result-sheet{position:relative;overflow:hidden;width:100%;max-width:860px;margin:10px auto;padding:12px 16px 14px;background:#fff;border:3px solid #153e75;border-radius:2px}
@@ -240,38 +240,40 @@ textarea{resize:none}
   .pr-subj-table th,.pr-subj-table td{padding:2.5px 5px!important;font-size:10.5px!important;line-height:1.15!important}
   .admit-ref-signatures{margin-top:30px!important;padding:0 8px 2px!important;font-size:11px!important}
 
-  /* প্রিন্ট ও পিডিএফে প্রথম ছবির হুবহু সাইজ ও স্পেস */
+  /* একক প্রবেশপত্র: প্রিন্ট/পিডিএফে সুষম অনুপাত */
   .single-admit-stage{display:block!important;margin:0!important;width:100%!important}
-  .single-admit-stage .admit-mini-card{width:196mm!important;max-width:196mm!important;height:137mm!important;margin:0!important}
-  .multi-admit-pages{gap:0!important;margin:0!important;width:100%!important}
-  .admit-a4-page{display:grid!important;grid-template-columns:196mm!important;grid-template-rows:137mm 137mm!important;justify-content:center!important;align-content:space-between!important;gap:4mm!important;width:100%!important;height:279mm!important;page-break-after:always!important;break-after:page!important;overflow:hidden!important}
+  .single-admit-stage .admit-mini-card{width:196mm!important;max-width:196mm!important;height:auto!important;min-height:112mm!important;margin:0!important;padding:12px 18px 12px!important}
+
+  /* একসঙ্গে ৪টি প্রবেশপত্র: A4 পৃষ্ঠায় 2x2 গ্রিড, প্রতিটি কার্ডে পরিষ্কার দৃশ্যমান কন্টেন্ট */
+  .multi-admit-pages{display:block!important;gap:0!important;margin:0!important;width:100%!important}
+  .admit-a4-page{display:grid!important;grid-template-columns:repeat(2,96mm)!important;grid-template-rows:repeat(2,135mm)!important;justify-content:space-between!important;align-content:space-between!important;gap:6mm!important;width:198mm!important;height:278mm!important;page-break-after:always!important;break-after:page!important;overflow:visible!important}
   .admit-a4-page:last-child{page-break-after:auto!important;break-after:auto!important}
 
-  .admit-mini-card{width:196mm!important;max-width:196mm!important;height:137mm!important;padding:14px 20px 12px!important;border:2px solid #9c7415!important;gap:0!important;overflow:hidden!important;font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif!important}
-  .mini-head-row{min-height:46px!important;margin-bottom:2px!important}
-  .mini-logo{width:38px!important;height:38px!important;left:2px!important;top:1px!important}
-  .mini-title-box{padding:0 44px!important}
-  .mini-inst{font-size:14.5px!important;font-weight:900!important;line-height:1.2!important}
-  .mini-addr{font-size:9.5px!important;font-weight:700!important;line-height:1.15!important;margin-top:2px!important}
-  .mini-cls{font-size:11px!important;font-weight:800!important;line-height:1.18!important;margin-top:3px!important}
-  .mini-exam-meta{margin-top:4px!important;line-height:1.15!important}
-  .mini-exam{font-size:9.5px!important;font-weight:800!important;padding:2.5px 24px!important;border-radius:12px!important}
-  .mini-badge-row{margin-top:6px!important}
-  .mini-badge{font-size:15px!important;font-weight:900!important;padding:0!important;background:transparent!important;color:#111!important}
-  .mini-years{font-size:9.5px!important;font-weight:800!important;padding:0 8px!important;margin-top:3px!important}
-  .mini-fields{gap:9px 28px!important;font-size:10.5px!important;line-height:1.2!important;padding:0 8px!important;margin-top:11px!important}
-  .mini-field-item{gap:5px!important;padding-bottom:2px!important}
-  .mini-field-item strong{font-size:10px!important;font-weight:800!important}
-  .mini-field-item input,.mini-field-item span{font-size:10.5px!important;font-weight:700!important;line-height:1.15!important}
-  .mini-sigs{gap:28px!important;font-size:9.5px!important;font-weight:800!important;padding:0 18px!important;margin-top:26px!important}
-  .mini-foot-note{font-size:8px!important;font-weight:700!important;padding:0 8px!important;margin-top:16px!important;line-height:1.2!important}
+  .admit-a4-page .admit-mini-card{width:96mm!important;max-width:96mm!important;height:135mm!important;min-height:0!important;padding:9px 11px 8px!important;border:1.8px solid #9c7415!important;gap:0!important;overflow:hidden!important}
+  .admit-a4-page .mini-head-row{min-height:32px!important;margin-bottom:1px!important}
+  .admit-a4-page .mini-logo{width:26px!important;height:26px!important;left:1px!important;top:1px!important}
+  .admit-a4-page .mini-title-box{padding:0 28px!important}
+  .admit-a4-page .mini-inst{font-size:9.5px!important;font-weight:900!important;line-height:1.15!important}
+  .admit-a4-page .mini-addr{font-size:7.5px!important;font-weight:700!important;line-height:1.12!important;margin-top:1px!important}
+  .admit-a4-page .mini-cls{font-size:8px!important;font-weight:800!important;line-height:1.12!important;margin-top:2px!important}
+  .admit-a4-page .mini-exam-meta{margin-top:2px!important;line-height:1.12!important}
+  .admit-a4-page .mini-exam{font-size:7.5px!important;font-weight:800!important;padding:1.5px 14px!important;border-radius:9px!important}
+  .admit-a4-page .mini-badge-row{margin-top:3px!important}
+  .admit-a4-page .mini-badge{font-size:10.5px!important;font-weight:900!important;padding:0!important}
+  .admit-a4-page .mini-years{font-size:7.5px!important;font-weight:800!important;padding:0 3px!important;margin-top:2px!important}
+  .admit-a4-page .mini-fields{gap:5px 10px!important;font-size:8px!important;line-height:1.15!important;padding:0 3px!important;margin-top:6px!important}
+  .admit-a4-page .mini-field-item{gap:3px!important;padding-bottom:1px!important}
+  .admit-a4-page .mini-field-item strong{font-size:7.5px!important;font-weight:800!important}
+  .admit-a4-page .mini-field-item input,.admit-a4-page .mini-field-item span{font-size:8px!important;font-weight:700!important;line-height:1.12!important}
+  .admit-a4-page .mini-sigs{gap:10px!important;font-size:7.5px!important;font-weight:800!important;padding:0 6px!important;margin-top:14px!important}
+  .admit-a4-page .mini-foot-note{font-size:6.8px!important;font-weight:700!important;padding:0 3px!important;margin-top:8px!important;line-height:1.12!important}
 }
 </style>
 </head>
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v5.3)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v5.4)</p>
 </header>
 
 <main>
@@ -291,7 +293,6 @@ textarea{resize:none}
         <input type="file" accept="image/*" onchange="handleLogoUpload(this)">
         <div class="logo-box" id="logoPreviewBox"></div>
         <div class="actions">
-          <button type="button" class="action" onclick="saveData()">💾 সেভ করে রাখুন</button>
           <button type="button" class="action" onclick="removeLogo()">🗑️ লোগো সরান</button>
         </div>
       </div>
@@ -304,6 +305,9 @@ textarea{resize:none}
           <input id="wmOpacityRange" type="range" min="0.03" max="0.22" step="0.01" value="0.08" oninput="appData.watermarkOpacity=parseFloat(this.value);saveData()">
           <button type="button" class="action" style="margin:0" onclick="removeWatermark()">জলছাপ সরান</button>
         </div>
+      </div>
+      <div class="actions" style="margin-top:12px;margin-bottom:0">
+        <button type="button" class="action" onclick="saveHomeSettingsNow()">💾 সেভ করে রাখুন</button>
       </div>
     </div>
 
@@ -327,9 +331,9 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '5.3';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v53';
-const LEGACY_STORE_KEYS = ['madrasa_multi_user_profiles_v52', 'madrasa_multi_user_profiles_v51', 'madrasa_multi_user_profiles_v50', 'madrasa_multi_user_profiles_v49', 'madrasa_multi_user_profiles_v48', 'madrasa_multi_user_profiles_v47', 'madrasa_multi_user_profiles_v46', 'madrasa_multi_user_profiles_v45'];
+const APP_VERSION = '5.4';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v54';
+const LEGACY_STORE_KEYS = ['madrasa_multi_user_profiles_v53', 'madrasa_multi_user_profiles_v52', 'madrasa_multi_user_profiles_v51', 'madrasa_multi_user_profiles_v50', 'madrasa_multi_user_profiles_v49', 'madrasa_multi_user_profiles_v48', 'madrasa_multi_user_profiles_v47', 'madrasa_multi_user_profiles_v46', 'madrasa_multi_user_profiles_v45'];
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const DAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -583,7 +587,7 @@ function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
     customClasses: cleanedCustomClasses,
     studentsByClass: parsed?.studentsByClass || {},
     sheets: parsed?.sheets || {},
-    savedFiles: Array.isArray(parsed?.savedFiles) ? parsed.savedFiles : {},
+    savedFiles: Array.isArray(parsed?.savedFiles) ? parsed.savedFiles : [],
     routines: {
       exam: Object.assign(base.routines.exam, parsed?.routines?.exam || {}),
       class: Object.assign(base.routines.class, parsed?.routines?.class || {})
@@ -713,6 +717,16 @@ function saveData() {
     const st = document.getElementById('statusText');
     if (st) st.textContent = `সংরক্ষিত হয়েছে • ` + new Date().toLocaleTimeString('bn-BD') + ` (v${APP_VERSION})`;
   } catch (e) {}
+}
+
+function saveHomeSettingsNow() {
+  const n = document.getElementById('instNameInput');
+  const a = document.getElementById('instAddrInput');
+  const r = document.getElementById('wmOpacityRange');
+  if (n) appData.institutionName = n.value;
+  if (a) appData.institutionAddress = a.value;
+  if (r) appData.watermarkOpacity = parseFloat(r.value);
+  saveData();
 }
 
 function getAllClasses() {
@@ -2292,6 +2306,62 @@ function ensureBulkFourSlots() {
   return a.bulkSlots;
 }
 
+function renderBulkAdmitPagesHtml(slots, copiesCount) {
+  const a = appData.admit;
+  const chosenSlots = slots.filter(s => s.enabled !== false && ((s.name || '').trim() !== '' || normalizeDakhilaKey(s.dakhila) !== ''));
+  const expanded = [];
+  const repeatTimes = Math.max(1, parseInt(toEnDigits(copiesCount || '1'), 10) || 1);
+  for (let c = 0; c < repeatTimes; c++) {
+    chosenSlots.forEach(s => expanded.push(s));
+  }
+  if (expanded.length === 0) return '';
+  const pages = [];
+  for (let i = 0; i < expanded.length; i += 4) pages.push(expanded.slice(i, i + 4));
+
+  return pages.map(pageCards => `
+    <div class="admit-a4-page">
+      ${pageCards.map(st => `
+        <div class="admit-mini-card">
+          ${renderWatermarkHtml()}
+          <div class="admit-inner mini-head-row">
+            ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" class="mini-logo">` : ''}
+            <div class="mini-title-box">
+              <div class="mini-inst">${esc(appData.institutionName)}</div>
+              <div class="mini-addr">${esc(appData.institutionAddress)}</div>
+              <div class="mini-cls">${esc(st.className || '')}</div>
+            </div>
+          </div>
+          <div class="admit-inner mini-exam-meta">
+            <div class="mini-exam">${esc(a.examType)}</div>
+          </div>
+          <div class="admit-inner mini-badge-row"><span class="mini-badge">প্রবেশপত্র</span></div>
+          <div class="admit-inner mini-exam-meta">
+            <div class="mini-years"><span>${esc(a.arabicYear)}</span><span>${esc(a.englishYear)}</span></div>
+          </div>
+          <div class="admit-inner mini-fields">
+            <div class="mini-field-item"><strong>নাম:</strong> <span>${esc(st.name || '')}</span></div>
+            <div class="mini-field-item"><strong>দাখিলা:</strong> <span class="num-en">${esc(st.dakhila || '')}</span></div>
+            <div class="mini-field-item"><strong>পিতা:</strong> <span>${esc(st.father || '')}</span></div>
+            <div class="mini-field-item"><strong>রোল:</strong> <span class="num-en">${esc(st.roll || '')}</span></div>
+            <div class="mini-field-item"><strong>গ্রাম:</strong> <span>${esc(st.village || '')}</span></div>
+            <div class="mini-field-item"><strong>সিট:</strong> <span class="num-en">${esc(st.seat || '')}</span></div>
+          </div>
+          <div class="admit-inner mini-sigs"><div>নাজেমে তালিমাত</div><div>মুহতামিম</div></div>
+          <div class="admit-inner mini-foot-note">${esc(a.note || 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।')}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function refreshBulkAdmitPreviewDom() {
+  const holder = document.getElementById('bulkFourAdmitSheet');
+  if (!holder) return;
+  const slots = ensureBulkFourSlots();
+  const copiesVal = document.getElementById('bulkCopyCount')?.value || '1';
+  holder.innerHTML = renderBulkAdmitPagesHtml(slots, copiesVal);
+}
+
 function openBulkFourAdmit() {
   showScreen('content');
   const a = appData.admit;
@@ -2301,10 +2371,6 @@ function openBulkFourAdmit() {
   const slots = ensureBulkFourSlots();
   setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`, true);
 
-  const chosenSlots = slots.filter(s => s.enabled !== false && ((s.name || '').trim() !== '' || normalizeDakhilaKey(s.dakhila) !== ''));
-  const pages = [];
-  for (let i = 0; i < chosenSlots.length; i += 4) pages.push(chosenSlots.slice(i, i + 4));
-
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">একসঙ্গে চারটি করে প্রবেশপত্র</h2>
     <div class="card no-print">
@@ -2312,7 +2378,7 @@ function openBulkFourAdmit() {
         <div class="q-meta-row-center">
           <div class="q-meta-pair">
             <label>পরীক্ষা:</label>
-            <select onchange="appData.admit.examType=this.value;saveData();openBulkFourAdmit()">${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === a.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>
+            <select onchange="appData.admit.examType=this.value;saveData();refreshBulkAdmitPreviewDom()">${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === a.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>
           </div>
           <div class="q-meta-pair">
             <label>আরবি সন:</label>
@@ -2326,7 +2392,7 @@ function openBulkFourAdmit() {
           </div>
           <div class="q-meta-pair">
             <label>কপি সংখ্যা:</label>
-            <input type="text" inputmode="numeric" class="num-en" id="bulkCopyCount" value="1" oninput="handleEnDigitsInput(this, v => {})">
+            <input type="text" inputmode="numeric" class="num-en" id="bulkCopyCount" value="1" oninput="handleEnDigitsInput(this, v => refreshBulkAdmitPreviewDom())">
           </div>
         </div>
       </div>
@@ -2354,45 +2420,12 @@ function openBulkFourAdmit() {
 
       <div class="actions" style="margin-bottom:0">
         <button type="button" class="action" onclick="addBulkFourSlot()">➕ আরও শিক্ষার্থী যোগ করুন</button>
-        <button type="button" class="action" onclick="saveData();openBulkFourAdmit()">💾 সেভ ও আপডেট</button>
+        <button type="button" class="action" onclick="saveData();refreshBulkAdmitPreviewDom()">💾 সেভ ও আপডেট</button>
       </div>
     </div>
 
     <div id="bulkFourAdmitSheet" class="multi-admit-pages">
-      ${pages.map(pageCards => `
-        <div class="admit-a4-page">
-          ${pageCards.map(st => `
-            <div class="admit-mini-card">
-              ${renderWatermarkHtml()}
-              <div class="admit-inner mini-head-row">
-                ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" class="mini-logo">` : ''}
-                <div class="mini-title-box">
-                  <div class="mini-inst">${esc(appData.institutionName)}</div>
-                  <div class="mini-addr">${esc(appData.institutionAddress)}</div>
-                  <div class="mini-cls">${esc(st.className || '')}</div>
-                </div>
-              </div>
-              <div class="admit-inner mini-exam-meta">
-                <div class="mini-exam">${esc(a.examType)}</div>
-              </div>
-              <div class="admit-inner mini-badge-row"><span class="mini-badge">প্রবেশপত্র</span></div>
-              <div class="admit-inner mini-exam-meta">
-                <div class="mini-years"><span>${esc(a.arabicYear)}</span><span>${esc(a.englishYear)}</span></div>
-              </div>
-              <div class="admit-inner mini-fields">
-                <div class="mini-field-item"><strong>নাম:</strong> <span>${esc(st.name || '')}</span></div>
-                <div class="mini-field-item"><strong>দাখিলা:</strong> <span class="num-en">${esc(st.dakhila || '')}</span></div>
-                <div class="mini-field-item"><strong>পিতা:</strong> <span>${esc(st.father || '')}</span></div>
-                <div class="mini-field-item"><strong>রোল:</strong> <span class="num-en">${esc(st.roll || '')}</span></div>
-                <div class="mini-field-item"><strong>গ্রাম:</strong> <span>${esc(st.village || '')}</span></div>
-                <div class="mini-field-item"><strong>সিট:</strong> <span class="num-en">${esc(st.seat || '')}</span></div>
-              </div>
-              <div class="admit-inner mini-sigs"><div>নাজেমে তালিমাত</div><div>মুহতামিম</div></div>
-              <div class="admit-inner mini-foot-note">${esc(a.note || 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।')}</div>
-            </div>
-          `).join('')}
-        </div>
-      `).join('')}
+      ${renderBulkAdmitPagesHtml(slots, '1')}
     </div>
   `;
 }
@@ -2408,7 +2441,7 @@ function onBulkYearChange(kind, val) {
     a.englishYear = getEnglishYearForArabic(val);
   }
   saveData();
-  openBulkFourAdmit();
+  refreshBulkAdmitPreviewDom();
 }
 
 function applyStudentToBulkSlot(idx, st) {
@@ -2429,6 +2462,7 @@ function applyStudentToBulkSlot(idx, st) {
   if (vEl) vEl.value = target.village;
   if (cEl && target.className) cEl.value = target.className;
   saveData();
+  refreshBulkAdmitPreviewDom();
 }
 
 function onBulkSlotDakhilaInput(inputEl, idx) {
@@ -2440,12 +2474,12 @@ function onBulkSlotDakhilaInput(inputEl, idx) {
   if (!formatted.trim()) {
     st.dakhila = ''; st.roll = ''; st.name = ''; st.father = ''; st.village = ''; st.seat = '';
     ['roll','name','fat','vil','seat'].forEach(f => { const el = document.getElementById(`bulk_${f}_${idx}`); if (el) el.value = ''; });
-    saveData(); hideAllDakhilaPopups(); return;
+    saveData(); refreshBulkAdmitPreviewDom(); hideAllDakhilaPopups(); return;
   }
   st.dakhila = formatted;
   const exactSt = findExactStudentByDakhila(formatted);
   if (exactSt) { applyStudentToBulkSlot(idx, exactSt); hideAllDakhilaPopups(); return; }
-  saveData(); hideAllDakhilaPopups();
+  saveData(); refreshBulkAdmitPreviewDom(); hideAllDakhilaPopups();
   const matches = findMatchingStudentsByDakhila(formatted);
   if (!matches.length) return;
   const popup = document.createElement('div');
@@ -2465,6 +2499,7 @@ function updateBulkSlotField(idx, field, val) {
   if (!slots[idx]) return;
   slots[idx][field] = val;
   saveData();
+  refreshBulkAdmitPreviewDom();
 }
 
 function toggleBulkSlotEnabled(idx, checked) {
@@ -2472,7 +2507,7 @@ function toggleBulkSlotEnabled(idx, checked) {
   if (!slots[idx]) return;
   slots[idx].enabled = checked;
   saveData();
-  openBulkFourAdmit();
+  refreshBulkAdmitPreviewDom();
 }
 
 function addBulkFourSlot() {

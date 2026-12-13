@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v5.5</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v5.6</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -55,7 +55,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .watermark-layer img{max-width:46%;max-height:58%;object-fit:contain}
 .admit-inner{position:relative;z-index:2}
 
-/* প্রবেশপত্র: রেফারেন্স ছবির (1000096762_2.jpg) হুবহু নকশা */
+/* প্রবেশপত্র: রেফারেন্স ছবির নকশা */
 .admit-controls{background:#fff;border:1px solid #333;padding:10px;border-radius:3px;max-width:740px;width:100%;margin:0 auto 12px;overflow:hidden}
 .single-admit-stage{display:flex;justify-content:center;margin:10px auto;max-width:100%}
 .multi-admit-pages{display:flex;flex-direction:column;gap:14px;margin-top:10px}
@@ -246,11 +246,9 @@ textarea{resize:none}
   .pr-subj-table th,.pr-subj-table td{padding:2.5px 5px!important;font-size:10.5px!important;line-height:1.15!important}
   .admit-ref-signatures{margin-top:30px!important;padding:0 8px 2px!important;font-size:11px!important}
 
-  /* একক প্রবেশপত্র প্রিন্ট */
   .single-admit-stage{display:block!important;margin:0!important;width:100%!important}
   .single-admit-stage .admit-mini-card{width:100%!important;max-width:100%!important;min-height:0!important;margin:0!important;padding:12px 16px 10px!important}
 
-  /* একসঙ্গে ৪টি প্রবেশপত্র প্রিন্ট: A4 বা Letter উভয় কাগজে নির্ভুল 2x2 লেআউট */
   .multi-admit-pages{display:block!important;margin:0!important;width:100%!important}
   .admit-a4-page{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin-bottom:8px!important;page-break-after:always!important;break-after:page!important;overflow:visible!important}
   .admit-a4-page:last-child{page-break-after:auto!important;break-after:auto!important;margin-bottom:0!important}
@@ -274,7 +272,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v5.5)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v5.6)</p>
 </header>
 
 <main>
@@ -283,11 +281,11 @@ textarea{resize:none}
       <h2>মাদ্রাসার পরিচিতি ও জলছাপ</h2>
       <div class="field-block">
         <label>মাদ্রাসার পূর্ণ নাম</label>
-        <textarea id="instNameInput" rows="2" oninput="appData.institutionName=this.value;saveData()"></textarea>
+        <textarea id="instNameInput" rows="2" oninput="onHomeTextChange('institutionName', this.value)"></textarea>
       </div>
       <div class="field-block">
         <label>মাদ্রাসার ঠিকানা</label>
-        <textarea id="instAddrInput" rows="2" oninput="appData.institutionAddress=this.value;saveData()"></textarea>
+        <textarea id="instAddrInput" rows="2" oninput="onHomeTextChange('institutionAddress', this.value)"></textarea>
       </div>
       <div class="field-block">
         <label>মাদ্রাসার লোগো (যত বড় ছবিই দিন, সেভ হয়ে থাকবে)</label>
@@ -303,7 +301,7 @@ textarea{resize:none}
         <div class="logo-box" id="wmPreviewBox"></div>
         <div class="q-meta-pair" style="margin-top:8px">
           <label>জলছাপ হালকা/গাঢ়:</label>
-          <input id="wmOpacityRange" type="range" min="0.03" max="0.25" step="0.01" value="0.12" oninput="appData.watermarkOpacity=parseFloat(this.value);saveData()">
+          <input id="wmOpacityRange" type="range" min="0.03" max="0.25" step="0.01" value="0.12" oninput="onWatermarkOpacityChange(this.value)">
           <button type="button" class="action" style="margin:0" onclick="removeWatermark()">জলছাপ সরান</button>
         </div>
       </div>
@@ -313,14 +311,14 @@ textarea{resize:none}
     </div>
 
     <div class="menu">
-      <button type="button" onclick="openSheet('salary','বেতন আদায়')">💰 বেতন আদায়</button>
-      <button type="button" onclick="openSheet('examfee','পরীক্ষার ফি আদায়')">🧾 পরীক্ষার ফি আদায়</button>
+      <button type="button" onclick="openSheet('salary','বেতন আদায়',null,false)">💰 বেতন আদায়</button>
+      <button type="button" onclick="openSheet('examfee','পরীক্ষার ফি আদায়',null,false)">🧾 পরীক্ষার ফি আদায়</button>
       <button type="button" onclick="openRoutine('exam','পরীক্ষার রুটিন')">🗓️ পরীক্ষার রুটিন</button>
       <button type="button" onclick="openRoutine('class','ক্লাস রুটিন')">📅 ক্লাস রুটিন</button>
       <button type="button" onclick="openAdmitModeSelect()">🪪 প্রবেশপত্র তৈরি করুন</button>
       <button type="button" onclick="openResultModeSelect()">📊 পরীক্ষার ফলাফল</button>
       <button type="button" onclick="openQuestion()">📝 প্রশ্ন তৈরি করুন</button>
-      <button type="button" onclick="openStudentsHub(null, true)">👥 সকল ছাত্র-ছাত্রীর তথ্য</button>
+      <button type="button" onclick="openStudentsHub(null,true)">👥 সকল ছাত্র-ছাত্রীর তথ্য</button>
       <button type="button" onclick="openSavedFilesHub()">📁 সেভ করা ফাইল</button>
     </div>
   </section>
@@ -332,9 +330,15 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '5.5';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v55';
-const LEGACY_STORE_KEYS = ['madrasa_multi_user_profiles_v54', 'madrasa_multi_user_profiles_v53', 'madrasa_multi_user_profiles_v52', 'madrasa_multi_user_profiles_v51'];
+const APP_VERSION = '5.6';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v56';
+const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v55',
+  'madrasa_multi_user_profiles_v54',
+  'madrasa_multi_user_profiles_v53',
+  'madrasa_multi_user_profiles_v52',
+  'madrasa_multi_user_profiles_v51'
+];
 const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const DAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 const BASIC_CLASSES = ['প্লে','নার্সারী','প্রথম শ্রেণী','দ্বিতীয় শ্রেণী','তৃতীয় শ্রেণী','হিফজুল কোরআন','নাজেরা বিভাগ'];
@@ -355,7 +359,7 @@ const JAMAT_CLASSES = [
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
 /* IndexedDB: বড় লোগো ও জলছাপ ছবি স্থায়ীভাবে সংরক্ষণের জন্য */
-const IDB_NAME = 'MadrasaMediaDB_v55';
+const IDB_NAME = 'MadrasaMediaDB_v56';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -408,7 +412,6 @@ async function loadMediaFromIDB(profileId, kind) {
   });
 }
 
-/* বড় ছবিকে অপটিমাইজড সাইজে রূপান্তর (যত বড় ছবিই হোক, মান ঠিক রেখে সংরক্ষণযোগ্য রাখা) */
 function optimizeUploadedImage(file, maxDim, quality) {
   return new Promise((resolve) => {
     const reader = new FileReader();
@@ -434,7 +437,7 @@ function optimizeUploadedImage(file, maxDim, quality) {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         try {
           const compressed = canvas.toDataURL('image/png');
-          if (compressed.length > 650000) {
+          if (compressed.length > 600000) {
             resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
           } else {
             resolve(compressed);
@@ -682,6 +685,8 @@ function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
     ? parsed.customClasses.filter(c => String(c || '').trim() !== 'খত')
     : [];
   const merged = Object.assign(base, parsed || {}, {
+    institutionName: typeof parsed?.institutionName === 'string' ? parsed.institutionName : base.institutionName,
+    institutionAddress: typeof parsed?.institutionAddress === 'string' ? parsed.institutionAddress : base.institutionAddress,
     customClasses: cleanedCustomClasses,
     studentsByClass: parsed?.studentsByClass || {},
     sheets: parsed?.sheets || {},
@@ -699,6 +704,7 @@ function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
 }
 
 let multiStore = { activeProfileId: 'prof_1', profiles: {} };
+let appData = null;
 
 function initMultiStore() {
   try {
@@ -714,17 +720,19 @@ function initMultiStore() {
       if (parsedMulti && typeof parsedMulti.profiles === 'object' && Object.keys(parsedMulti.profiles).length > 0) {
         multiStore.activeProfileId = parsedMulti.activeProfileId || Object.keys(parsedMulti.profiles)[0];
         if (!multiStore.profiles[multiStore.activeProfileId]) {
-          multiStore.activeProfileId = Object.keys(parsedMulti.profiles)[0];
+          multiStore.profiles[multiStore.activeProfileId] = Object.keys(parsedMulti.profiles)[0];
         }
         for (const [pid, pObj] of Object.entries(parsedMulti.profiles)) {
           multiStore.profiles[pid] = hydrateProfileObject(pObj, pObj?.profileLabel || pid, false);
         }
+        appData = multiStore.profiles[multiStore.activeProfileId];
         return;
       }
     }
   } catch (e) {}
   multiStore.activeProfileId = 'prof_1';
   multiStore.profiles['prof_1'] = defaultProfileData('মাদ্রাসা প্রোফাইল ১', false);
+  appData = multiStore.profiles['prof_1'];
   persistMultiStore();
 }
 
@@ -737,7 +745,6 @@ function persistMultiStore() {
   try {
     localStorage.setItem(MULTI_STORE_KEY, JSON.stringify(multiStore));
   } catch (e) {
-    /* localStorage কোটা পূর্ণ হলে ছবি বাদ দিয়ে বাকি সব ডেটা সেভ রাখা হয়, ছবি IDB-তে থাকে */
     const liteProfiles = {};
     for (const [pid, pObj] of Object.entries(multiStore.profiles)) {
       liteProfiles[pid] = Object.assign({}, pObj, { logoData: '', watermarkData: '' });
@@ -772,13 +779,14 @@ async function restoreMediaFromIDBOnStart() {
     saveMediaToIDB(pid, 'watermark', appData.watermarkData);
   }
   if (changed) {
+    persistMultiStore();
     renderHomeFields();
     refreshBulkAdmitPreviewDom();
   }
 }
 
 initMultiStore();
-let appData = multiStore.profiles[multiStore.activeProfileId];
+
 let selectedQuestionCells = [];
 let savedEditorRange = null;
 
@@ -857,6 +865,16 @@ function saveData() {
   } catch (e) {}
 }
 
+function onHomeTextChange(field, val) {
+  appData[field] = val;
+  saveData();
+}
+
+function onWatermarkOpacityChange(val) {
+  appData.watermarkOpacity = parseFloat(val);
+  saveData();
+}
+
 function saveHomeSettingsNow() {
   const n = document.getElementById('instNameInput');
   const a = document.getElementById('instAddrInput');
@@ -865,10 +883,11 @@ function saveHomeSettingsNow() {
   if (a) appData.institutionAddress = a.value;
   if (r) appData.watermarkOpacity = parseFloat(r.value);
   saveData();
+  alert('মাদ্রাসার তথ্য সেভ হয়েছে।');
 }
 
 function getAllClasses() {
-  return [...BASIC_CLASSES, ...JAMAT_CLASSES, ...appData.customClasses.filter(c => String(c || '').trim() !== 'খত')];
+  return [...BASIC_CLASSES, ...JAMAT_CLASSES, ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত')];
 }
 
 function getSavedStudentCountForClass(cls) {
@@ -950,8 +969,8 @@ function renderHomeFields() {
   const n = document.getElementById('instNameInput');
   const a = document.getElementById('instAddrInput');
   const r = document.getElementById('wmOpacityRange');
-  if (n) n.value = appData.institutionName;
-  if (a) a.value = appData.institutionAddress;
+  if (n && document.activeElement !== n) n.value = appData.institutionName || '';
+  if (a && document.activeElement !== a) a.value = appData.institutionAddress || '';
   if (r) r.value = appData.watermarkOpacity ?? 0.12;
   const logoBox = document.getElementById('logoPreviewBox');
   if (logoBox) logoBox.innerHTML = appData.logoData ? `<img src="${appData.logoData}" alt="লোগো">` : '';
@@ -1068,6 +1087,7 @@ function triggerPdfAction() {
 
 function setTopBar(backHtml, showPrintPdf) {
   const bar = document.getElementById('topBarControls');
+  if (!bar) return;
   const printPdfHtml = showPrintPdf
     ? `<button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
        <button type="button" class="action" onclick="triggerPdfAction()">📄 পিডিএফ</button>`
@@ -1117,6 +1137,12 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+function jsStr(str) {
+  return String(str ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'");
+}
+
 function hideAllDakhilaPopups() {
   document.querySelectorAll('.dakhila-suggest-box').forEach(b => b.remove());
 }
@@ -1138,7 +1164,7 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
   setTopBar(
     isGridView
       ? `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`
-      : `<button type="button" class="back" onclick="openStudentsHub(null, true)">← শ্রেণী নির্বাচন</button>`,
+      : `<button type="button" class="back" onclick="openStudentsHub(null,true)">← শ্রেণী নির্বাচন</button>`,
     !isGridView
   );
 
@@ -1147,7 +1173,7 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
     const gridItems = [
       ...BASIC_CLASSES,
       ...JAMAT_CLASSES,
-      ...appData.customClasses.filter(c => String(c || '').trim() !== 'খত')
+      ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত')
     ];
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">সকল ছাত্র-ছাত্রীর তথ্য — শ্রেণী নির্বাচন</h2>
@@ -1163,7 +1189,7 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
           const cnt = getSavedStudentCountForClass(cls);
           const badgeHtml = cnt > 0 ? `<span class="cls-count-badge num-en">মোট: ${toBnDigits(cnt)} জন</span>` : '';
           return `
-            <button type="button" onclick="openStudentsHub('${esc(cls)}', false)">
+            <button type="button" onclick="openStudentsHub('${jsStr(cls)}',false)">
               <span>${esc(cls)}</span>
               ${badgeHtml}
             </button>
@@ -1219,13 +1245,14 @@ function renderStudentMasterTable(cls) {
   const countHeadingPart = savedCount > 0
     ? ` (মোট: <span id="clsTotalSavedCount" class="num-en">${toBnDigits(savedCount)}</span> জন)`
     : `<span id="clsTotalSavedCount" class="num-en"></span>`;
+  const qCls = jsStr(cls);
 
   return `
     <h2 class="screen-heading-print-hide" style="text-align:center">শিক্ষার্থী তালিকা — ${esc(cls)}${countHeadingPart}</h2>
     <div class="actions no-print">
-      <button type="button" class="action" onclick="commitAllMasterFields('${esc(cls)}')">💾 সেভ করুন</button>
-      <button type="button" class="action" onclick="addStudentMasterRow('${esc(cls)}')">➕ ছাত্র যোগ করুন</button>
-      <button type="button" class="action" onclick="removeStudentMasterRow('${esc(cls)}')">➖ ছাত্র কমান</button>
+      <button type="button" class="action" onclick="commitAllMasterFields('${qCls}')">💾 সেভ করুন</button>
+      <button type="button" class="action" onclick="addStudentMasterRow('${qCls}')">➕ ছাত্র যোগ করুন</button>
+      <button type="button" class="action" onclick="removeStudentMasterRow('${qCls}')">➖ ছাত্র কমান</button>
     </div>
     <div class="sheet-wrap">
       <table class="sheet wide-sheet student-master-table">
@@ -1245,13 +1272,13 @@ function renderStudentMasterTable(cls) {
           ${list.map((st, i) => `
             <tr>
               <td class="center num-en">${i + 1}</td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'dakhila', 'dash')" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'dakhila', 'dash')"></td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'roll', true)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'roll', true)"></td>
-              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'name', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'name', false)"></td>
-              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'father', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'father', false)"></td>
-              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'village', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'village', false)"></td>
-              <td class="col-mobile"><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(formatMobile11WithSingleDash(st.mobile))}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'mobile', 'mobile11')" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'mobile', 'mobile11')"></td>
-              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterSingleFieldEdit(this, '${esc(cls)}', ${i}, 'numOwner', false)" onblur="commitMasterSingleField(this, '${esc(cls)}', ${i}, 'numOwner', false)"></td>
+              <td><input type="text" inputmode="numeric" class="num-en" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'dakhila','dash')" onblur="commitMasterSingleField(this,'${qCls}',${i},'dakhila','dash')"></td>
+              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'roll',true)" onblur="commitMasterSingleField(this,'${qCls}',${i},'roll',true)"></td>
+              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'name',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'name',false)"></td>
+              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'father',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'father',false)"></td>
+              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'village',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'village',false)"></td>
+              <td class="col-mobile"><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(formatMobile11WithSingleDash(st.mobile))}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'mobile','mobile11')" onblur="commitMasterSingleField(this,'${qCls}',${i},'mobile','mobile11')"></td>
+              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'numOwner',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'numOwner',false)"></td>
             </tr>
           `).join('')}
         </tbody>
@@ -1340,21 +1367,24 @@ function openSheet(type, title, selectedClass, inJamatMode) {
   const showClassPicker = !activeCls && !inJamatMode;
   const showJamatPicker = Boolean(inJamatMode && !activeCls);
   const isInsideClassSheet = Boolean(activeCls);
+  const qType = jsStr(type);
+  const qTitle = jsStr(title);
+
   const backTarget = type === 'result'
     ? `<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`
     : `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`;
 
   setTopBar(
-    showClassPicker ? backTarget : `<button type="button" class="back" onclick="openSheet('${esc(type)}','${esc(title)}',null,false)">← শ্রেণী নির্বাচন</button>`,
+    showClassPicker ? backTarget : `<button type="button" class="back" onclick="openSheet('${qType}','${qTitle}',null,false)">← শ্রেণী নির্বাচন</button>`,
     isInsideClassSheet
   );
 
   if (showClassPicker) {
-    const mainGrid = [...BASIC_CLASSES, ...appData.customClasses.filter(c => String(c || '').trim() !== 'খত'), 'জামাত বিভাগ'];
+    const mainGrid = [...BASIC_CLASSES, ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত'), 'জামাত বিভাগ'];
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">${esc(title)} — শ্রেণী নির্বাচন</h2>
       <div class="classes">
-        ${mainGrid.map(b => `<button type="button" onclick="handleSheetClassButton('${esc(type)}','${esc(title)}','${esc(b)}')">${esc(b)}</button>`).join('')}
+        ${mainGrid.map(b => `<button type="button" onclick="handleSheetClassButton('${qType}','${qTitle}','${jsStr(b)}')">${esc(b)}</button>`).join('')}
       </div>
     `;
     return;
@@ -1364,8 +1394,8 @@ function openSheet(type, title, selectedClass, inJamatMode) {
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">${esc(title)} — জামাত বিভাগ</h2>
       <div class="classes">
-        ${JAMAT_CLASSES.map(j => `<button type="button" onclick="selectSheetClass('${esc(type)}','${esc(title)}','${esc(j)}',true)">${esc(j)}</button>`).join('')}
-        <button type="button" onclick="openSheet('${esc(type)}','${esc(title)}',null,false)">← আগের তালিকায় ফিরে যান</button>
+        ${JAMAT_CLASSES.map(j => `<button type="button" onclick="selectSheetClass('${qType}','${qTitle}','${jsStr(j)}',true)">${esc(j)}</button>`).join('')}
+        <button type="button" onclick="openSheet('${qType}','${qTitle}',null,false)">← আগের তালিকায় ফিরে যান</button>
       </div>
     `;
     return;
@@ -1458,6 +1488,8 @@ function renderSheetContent(type, title, cls) {
   const rows = getSheetRows(type, cls);
   const bodyEl = document.getElementById('sheetBody');
   if (!bodyEl) return;
+  const qCls = jsStr(cls);
+  const qTitle = jsStr(title);
 
   if (type === 'salary') {
     let grandTotal = 0;
@@ -1468,12 +1500,12 @@ function renderSheetContent(type, title, cls) {
       return `
         <tr>
           <td class="center num-en" style="width:36px">${i + 1}</td>
-          <td style="position:relative;width:58px"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sal_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this, 'salary', '${esc(cls)}', ${i})"></td>
-          <td class="center" style="width:44px"><input type="text" inputmode="numeric" class="num-en" id="sal_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this, v => updateSheetField('salary','${esc(cls)}',${i},'roll',v))"></td>
-          <td style="width:115px"><input id="sal_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this, 'salary', '${esc(cls)}', ${i})"></td>
-          <td style="width:98px"><input id="sal_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('salary','${esc(cls)}',${i},'father',this.value)"></td>
-          <td style="width:82px"><input id="sal_vil_${i}" value="${esc(r.village)}" oninput="updateSheetField('salary','${esc(cls)}',${i},'village',this.value)"></td>
-          ${MONTHS_BN.map((_, mIdx) => `<td style="width:48px"><input type="text" inputmode="numeric" class="num-en" value="${esc(mArr[mIdx] || '')}" oninput="handleEnDigitsInput(this, v => updateSalaryMonth('${esc(cls)}',${i},${mIdx},v))"></td>`).join('')}
+          <td style="position:relative;width:58px"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sal_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this,'salary','${qCls}',${i})"></td>
+          <td class="center" style="width:44px"><input type="text" inputmode="numeric" class="num-en" id="sal_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this,v=>updateSheetField('salary','${qCls}',${i},'roll',v))"></td>
+          <td style="width:115px"><input id="sal_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this,'salary','${qCls}',${i})"></td>
+          <td style="width:98px"><input id="sal_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('salary','${qCls}',${i},'father',this.value)"></td>
+          <td style="width:82px"><input id="sal_vil_${i}" value="${esc(r.village)}" oninput="updateSheetField('salary','${qCls}',${i},'village',this.value)"></td>
+          ${MONTHS_BN.map((_, mIdx) => `<td style="width:48px"><input type="text" inputmode="numeric" class="num-en" value="${esc(mArr[mIdx] || '')}" oninput="handleEnDigitsInput(this,v=>updateSalaryMonth('${qCls}',${i},${mIdx},v))"></td>`).join('')}
           <td class="center num-en" style="width:58px;font-weight:700" id="sal_row_sum_${i}">${rowSum}</td>
         </tr>
       `;
@@ -1484,8 +1516,8 @@ function renderSheetContent(type, title, cls) {
       <h2 class="screen-heading-print-hide">${esc(title)} — ${esc(cls)}</h2>
       <div class="actions no-print">
         <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
-        <button type="button" class="action" onclick="addSheetRow('salary','${esc(title)}','${esc(cls)}')">➕ ছাত্র যোগ করুন</button>
-        <button type="button" class="action" onclick="removeSheetRow('salary','${esc(title)}','${esc(cls)}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
+        <button type="button" class="action" onclick="addSheetRow('salary','${qTitle}','${qCls}')">➕ ছাত্র যোগ করুন</button>
+        <button type="button" class="action" onclick="removeSheetRow('salary','${qTitle}','${qCls}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
       </div>
       <div class="sheet-wrap">
         <table class="sheet wide-sheet">
@@ -1516,12 +1548,12 @@ function renderSheetContent(type, title, cls) {
       return `
         <tr>
           <td class="center num-en" style="width:8%">${i + 1}</td>
-          <td style="width:14%;position:relative"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sh_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this, 'examfee', '${esc(cls)}', ${i})"></td>
-          <td class="center" style="width:11%"><input type="text" inputmode="numeric" class="num-en" id="sh_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this, v => updateSheetField('examfee','${esc(cls)}',${i},'roll',v))"></td>
-          <td style="width:22%"><input id="sh_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this, 'examfee', '${esc(cls)}', ${i})"></td>
-          <td style="width:15%"><input id="sh_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('examfee','${esc(cls)}',${i},'father',this.value)"></td>
-          <td style="width:11%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colA)}" oninput="handleEnDigitsInput(this, v => updateColAB('examfee','${esc(cls)}',${i},'colA',v))"></td>
-          <td style="width:9%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colB)}" oninput="handleEnDigitsInput(this, v => updateColAB('examfee','${esc(cls)}',${i},'colB',v))"></td>
+          <td style="width:14%;position:relative"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sh_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this,'examfee','${qCls}',${i})"></td>
+          <td class="center" style="width:11%"><input type="text" inputmode="numeric" class="num-en" id="sh_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this,v=>updateSheetField('examfee','${qCls}',${i},'roll',v))"></td>
+          <td style="width:22%"><input id="sh_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this,'examfee','${qCls}',${i})"></td>
+          <td style="width:15%"><input id="sh_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('examfee','${qCls}',${i},'father',this.value)"></td>
+          <td style="width:11%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colA)}" oninput="handleEnDigitsInput(this,v=>updateColAB('examfee','${qCls}',${i},'colA',v))"></td>
+          <td style="width:9%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colB)}" oninput="handleEnDigitsInput(this,v=>updateColAB('examfee','${qCls}',${i},'colB',v))"></td>
           <td class="center num-en" style="width:9%;font-weight:700" id="sh_row_tot_${i}">${aVal - bVal}</td>
         </tr>
       `;
@@ -1532,8 +1564,8 @@ function renderSheetContent(type, title, cls) {
       <h2 class="screen-heading-print-hide">${esc(title)} — ${esc(cls)}</h2>
       <div class="actions no-print">
         <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
-        <button type="button" class="action" onclick="addSheetRow('examfee','${esc(title)}','${esc(cls)}')">➕ ছাত্র যোগ করুন</button>
-        <button type="button" class="action" onclick="removeSheetRow('examfee','${esc(title)}','${esc(cls)}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
+        <button type="button" class="action" onclick="addSheetRow('examfee','${qTitle}','${qCls}')">➕ ছাত্র যোগ করুন</button>
+        <button type="button" class="action" onclick="removeSheetRow('examfee','${qTitle}','${qCls}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
       </div>
       <div class="sheet-wrap">
         <table class="sheet wide-sheet">
@@ -1574,12 +1606,12 @@ function renderSheetContent(type, title, cls) {
       return `
         <tr>
           <td class="center num-en">${i + 1}</td>
-          <td style="position:relative"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="res_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this, 'result', '${esc(cls)}', ${i})"></td>
-          <td><input id="res_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this, 'result', '${esc(cls)}', ${i})"></td>
+          <td style="position:relative"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="res_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this,'result','${qCls}',${i})"></td>
+          <td><input id="res_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this,'result','${qCls}',${i})"></td>
           ${subNames.map((_, sIdx) => {
             const cellVal = sVals[sIdx] || '';
             const failCls = isSubjectFailedMark(cellVal) ? 'fail-cell' : '';
-            return `<td id="res_cell_${i}_${sIdx}" class="${failCls}"><input type="text" inputmode="numeric" class="num-en center" value="${esc(cellVal)}" oninput="handleEnDigitsInput(this, v => updateResultSubjectMark('${esc(cls)}',${i},${sIdx},v))"></td>`;
+            return `<td id="res_cell_${i}_${sIdx}" class="${failCls}"><input type="text" inputmode="numeric" class="num-en center" value="${esc(cellVal)}" oninput="handleEnDigitsInput(this,v=>updateResultSubjectMark('${qCls}',${i},${sIdx},v))"></td>`;
           }).join('')}
           <td class="center num-en" style="font-weight:700" id="res_row_tot_${i}">${rSumText}</td>
           <td class="center num-en" style="font-weight:700" id="res_row_avg_${i}">${rAvgText}</td>
@@ -1594,17 +1626,17 @@ function renderSheetContent(type, title, cls) {
         <h2 class="screen-heading-print-hide">${esc(title)} — ${esc(cls)}</h2>
         <div class="actions no-print">
           <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
-          <button type="button" class="action" onclick="addSheetRow('result','${esc(title)}','${esc(cls)}')">➕ ছাত্র যোগ করুন</button>
-          <button type="button" class="action" onclick="removeSheetRow('result','${esc(title)}','${esc(cls)}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
-          <button type="button" class="action" onclick="addResultSubjectColumn('${esc(title)}','${esc(cls)}')">➕ বিষয় যোগ করুন</button>
-          <button type="button" class="action" onclick="removeResultSubjectColumn('${esc(title)}','${esc(cls)}')">➖ বিষয় কমান</button>
+          <button type="button" class="action" onclick="addSheetRow('result','${qTitle}','${qCls}')">➕ ছাত্র যোগ করুন</button>
+          <button type="button" class="action" onclick="removeSheetRow('result','${qTitle}','${qCls}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
+          <button type="button" class="action" onclick="addResultSubjectColumn('${qTitle}','${qCls}')">➕ বিষয় যোগ করুন</button>
+          <button type="button" class="action" onclick="removeResultSubjectColumn('${qTitle}','${qCls}')">➖ বিষয় কমান</button>
         </div>
         <div class="sheet-wrap">
           <table class="sheet wide-sheet">
             <thead>
               <tr>
                 <th style="width:36px">ক্রমিক</th><th style="width:60px">দাখিলা</th><th style="width:110px">নাম</th>
-                ${subNames.map((sName, sIdx) => `<th style="width:52px"><input value="${esc(sName)}" style="font-weight:700;text-align:center" oninput="updateResultSubjectHeader(${sIdx}, this.value)"></th>`).join('')}
+                ${subNames.map((sName, sIdx) => `<th style="width:52px"><input value="${esc(sName)}" style="font-weight:700;text-align:center" oninput="updateResultSubjectHeader(${sIdx},this.value)"></th>`).join('')}
                 <th style="width:52px">মোট</th><th style="width:52px">গড়</th><th style="width:78px">মেধার স্তর</th>
               </tr>
             </thead>
@@ -1831,6 +1863,8 @@ function renderRoutineGridOnly(key, title) {
   const r = appData.routines[key];
   normalizeRoutineData(r, key);
   const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c) && String(c || '').trim() !== 'খত');
+  const qKey = jsStr(key);
+  const qTitle = jsStr(title);
 
   tableHolder.innerHTML = `
     <div class="sheet-wrap">
@@ -1839,12 +1873,15 @@ function renderRoutineGridOnly(key, title) {
           <tr>
             <th style="width:40px">ক্রমিক</th>
             <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও সময়'}</th>
-            ${visibleClasses.map(c => `
-              <th class="routine-cls-col">
-                <input class="routine-cls-edit" value="${esc(c)}" oninput="renameRoutineClass('${esc(key)}','${esc(c)}',this.value)">
-                <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${esc(key)}','${esc(title)}','${esc(c)}')">✕ বাদ দিন</button>
-              </th>
-            `).join('')}
+            ${visibleClasses.map(c => {
+              const qC = jsStr(c);
+              return `
+                <th class="routine-cls-col">
+                  <input class="routine-cls-edit" value="${esc(c)}" oninput="renameRoutineClass('${qKey}','${qC}',this.value)">
+                  <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${qKey}','${qTitle}','${qC}')">✕ বাদ দিন</button>
+                </th>
+              `;
+            }).join('')}
           </tr>
         </thead>
         <tbody>
@@ -1855,12 +1892,12 @@ function renderRoutineGridOnly(key, title) {
                 <tr>
                   <td class="center num-en">${pi + 1}</td>
                   <td class="routine-period-col" style="padding:2px;height:auto">
-                    <input type="date" class="exam-date-picker-input num-en" value="${esc(p.date || '')}" onchange="onExamDatePicked(${pi}, this.value)" oninput="onExamDatePicked(${pi}, this.value)">
+                    <input type="date" class="exam-date-picker-input num-en" value="${esc(p.date || '')}" onchange="onExamDatePicked(${pi},this.value)" oninput="onExamDatePicked(${pi},this.value)">
                     <div class="exam-day-auto" id="exam_auto_day_${pi}">${esc(autoDay)}</div>
                   </td>
                   ${visibleClasses.map(c => {
                     const cellKey = pi + '_' + c;
-                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(r.grid[cellKey] || '')}</textarea></td>`;
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${qKey}'].grid['${jsStr(cellKey)}']=this.value;saveData()">${esc(r.grid[cellKey] || '')}</textarea></td>`;
                   }).join('')}
                 </tr>
               `;
@@ -1874,7 +1911,7 @@ function renderRoutineGridOnly(key, title) {
                   </td>
                   ${visibleClasses.map(c => {
                     const cellKey = pi + '_' + c;
-                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${key}'].grid['${cellKey}']=this.value;saveData()">${esc(r.grid[cellKey] || '')}</textarea></td>`;
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${qKey}'].grid['${jsStr(cellKey)}']=this.value;saveData()">${esc(r.grid[cellKey] || '')}</textarea></td>`;
                   }).join('')}
                 </tr>
               `;
@@ -1902,16 +1939,18 @@ function openRoutine(key, title) {
   const years = getDynamicYears();
   const examOptions = [...EXAM_TYPES_LIST];
   if (r.examType && !examOptions.includes(r.examType)) examOptions.unshift(r.examType);
+  const qKey = jsStr(key);
+  const qTitle = jsStr(title);
   setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">${esc(title)}</h2>
     <div class="actions no-print">
       <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
-      <button type="button" class="action" onclick="addRoutinePeriod('${esc(key)}','${esc(title)}')">+ ${key === 'exam' ? 'তারিখ যোগ করুন' : 'ঘণ্টা যোগ করুন'}</button>
-      <button type="button" class="action" onclick="removeRoutinePeriod('${esc(key)}','${esc(title)}')">- ${key === 'exam' ? 'তারিখ কমান' : 'ঘণ্টা কমান'}</button>
-      <button type="button" class="action" onclick="restoreExcludedRoutineClasses('${esc(key)}','${esc(title)}')">+ শ্রেণী যোগ করুন</button>
-      <button type="button" class="action" onclick="excludeLastRoutineClass('${esc(key)}','${esc(title)}')">- শেষ শ্রেণী বাদ দিন</button>
+      <button type="button" class="action" onclick="addRoutinePeriod('${qKey}','${qTitle}')">+ ${key === 'exam' ? 'তারিখ যোগ করুন' : 'ঘণ্টা যোগ করুন'}</button>
+      <button type="button" class="action" onclick="removeRoutinePeriod('${qKey}','${qTitle}')">- ${key === 'exam' ? 'তারিখ কমান' : 'ঘণ্টা কমান'}</button>
+      <button type="button" class="action" onclick="restoreExcludedRoutineClasses('${qKey}','${qTitle}')">+ শ্রেণী যোগ করুন</button>
+      <button type="button" class="action" onclick="excludeLastRoutineClass('${qKey}','${qTitle}')">- শেষ শ্রেণী বাদ দিন</button>
     </div>
     ${renderInstHeaderHtml(false)}
     <div class="card no-print" style="margin-bottom:8px">
@@ -1920,17 +1959,17 @@ function openRoutine(key, title) {
           <div class="q-meta-pair">
             <label>${key === 'exam' ? 'পরীক্ষা:' : 'ধরন:'}</label>
             ${key === 'exam'
-              ? `<select onchange="appData.routines['${key}'].examType=this.value;document.getElementById('rtExamLabel').textContent=this.value;saveData()">${examOptions.map(ex => `<option value="${esc(ex)}" ${ex === r.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>`
-              : `<input value="${esc(r.examType)}" oninput="appData.routines['${key}'].examType=this.value;saveData()">`
+              ? `<select onchange="appData.routines['${qKey}'].examType=this.value;document.getElementById('rtExamLabel').textContent=this.value;saveData()">${examOptions.map(ex => `<option value="${esc(ex)}" ${ex === r.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>`
+              : `<input value="${esc(r.examType)}" oninput="appData.routines['${qKey}'].examType=this.value;saveData()">`
             }
           </div>
           <div class="q-meta-pair">
             <label>হিজরী সন:</label>
-            <select id="rtArSelect" onchange="onRoutineYearChange('${esc(key)}','ar',this.value)">${years.arabicList.map(y => `<option value="${esc(y)}" ${y === r.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+            <select id="rtArSelect" onchange="onRoutineYearChange('${qKey}','ar',this.value)">${years.arabicList.map(y => `<option value="${esc(y)}" ${y === r.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
           </div>
           <div class="q-meta-pair">
             <label>ইংরেজি সন:</label>
-            <select id="rtEnSelect" onchange="onRoutineYearChange('${esc(key)}','en',this.value)">${years.englishList.map(y => `<option value="${esc(y)}" ${y === r.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+            <select id="rtEnSelect" onchange="onRoutineYearChange('${qKey}','en',this.value)">${years.englishList.map(y => `<option value="${esc(y)}" ${y === r.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
           </div>
         </div>
       </div>
@@ -1944,7 +1983,7 @@ function openRoutine(key, title) {
         <div id="routineTableHolder"></div>
         <div style="margin-top:8px">
           <label style="font-weight:700;display:block;margin-bottom:4px;font-size:13px">নির্দেশনা / নিয়মাবলি:</label>
-          <textarea style="width:100%;min-height:60px;padding:6px;border:1px solid #333;background:transparent;font-size:12.5px" oninput="appData.routines['${key}'].rules=this.value;saveData()">${esc(r.rules)}</textarea>
+          <textarea style="width:100%;min-height:60px;padding:6px;border:1px solid #333;background:transparent;font-size:12.5px" oninput="appData.routines['${qKey}'].rules=this.value;saveData()">${esc(r.rules)}</textarea>
         </div>
       </div>
     </div>
@@ -2035,7 +2074,7 @@ function openResultModeSelect() {
     <div id="resultModeCard">
       <h2 class="screen-heading-print-hide">পরীক্ষার ফলাফল</h2>
       <div class="menu">
-        <button type="button" onclick="openSheet('result','ক্লাস ভিত্তিক ফলাফল')">📊 ১. ক্লাস ভিত্তিক ফলাফল</button>
+        <button type="button" onclick="openSheet('result','ক্লাস ভিত্তিক ফলাফল',null,false)">📊 ১. ক্লাস ভিত্তিক ফলাফল</button>
         <button type="button" onclick="openPersonalResult()">🎓 ২. ব্যক্তিগত ফলাফল</button>
       </div>
     </div>
@@ -2393,9 +2432,9 @@ function openSingleAdmit() {
           <div class="mini-field-item"><strong>পরীক্ষার্থীর নাম:</strong><input id="single_name" value="${esc(a.studentName)}" oninput="appData.admit.studentName=this.value;saveData()"></div>
           <div class="mini-field-item" style="position:relative"><strong>দাখিলা নং:</strong><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="single_dak" value="${esc(a.dakhilaNo)}" oninput="onSingleAdmitDakhilaInput(this)"></div>
           <div class="mini-field-item"><strong>পিতার নাম:</strong><input id="single_father" value="${esc(a.fatherName)}" oninput="appData.admit.fatherName=this.value;saveData()"></div>
-          <div class="mini-field-item"><strong>রোল নং:</strong><input type="text" inputmode="numeric" class="num-en" id="single_roll" value="${esc(a.rollNo)}" oninput="handleEnDigitsInput(this, v => { appData.admit.rollNo=v; saveData(); })"></div>
+          <div class="mini-field-item"><strong>রোল নং:</strong><input type="text" inputmode="numeric" class="num-en" id="single_roll" value="${esc(a.rollNo)}" oninput="handleEnDigitsInput(this,v=>{ appData.admit.rollNo=v; saveData(); })"></div>
           <div class="mini-field-item"><strong>গ্রাম:</strong><input id="single_village" value="${esc(a.village)}" oninput="appData.admit.village=this.value;saveData()"></div>
-          <div class="mini-field-item"><strong>সিট নং:</strong><input type="text" inputmode="numeric" class="num-en" id="single_seat" value="${esc(a.seatNo)}" oninput="handleEnDigitsInput(this, v => { appData.admit.seatNo=v; saveData(); })"></div>
+          <div class="mini-field-item"><strong>সিট নং:</strong><input type="text" inputmode="numeric" class="num-en" id="single_seat" value="${esc(a.seatNo)}" oninput="handleEnDigitsInput(this,v=>{ appData.admit.seatNo=v; saveData(); })"></div>
         </div>
         <div class="admit-inner mini-sigs"><div>মুহতামিম সাহেবের স্বাক্ষর</div><div>নাজেমে তালিমাত সাহেবের স্বাক্ষর</div></div>
         <div class="admit-inner mini-foot-note">${esc(a.note || 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।')}</div>
@@ -2549,7 +2588,7 @@ function openBulkFourAdmit() {
           </div>
           <div class="q-meta-pair">
             <label>কপি সংখ্যা:</label>
-            <input type="text" inputmode="numeric" class="num-en" id="bulkCopyCount" value="1" oninput="handleEnDigitsInput(this, v => refreshBulkAdmitPreviewDom())">
+            <input type="text" inputmode="numeric" class="num-en" id="bulkCopyCount" value="1" oninput="handleEnDigitsInput(this,v=>refreshBulkAdmitPreviewDom())">
           </div>
         </div>
       </div>
@@ -2560,16 +2599,16 @@ function openBulkFourAdmit() {
             <div class="student-pick-outer">
               <div class="student-pick-body">
                 <div class="student-pick-grid">
-                  <div class="sp-row"><label>দাখিলা নং</label><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="bulk_dak_${idx}" value="${esc(st.dakhila)}" oninput="onBulkSlotDakhilaInput(this, ${idx})"></div>
-                  <div class="sp-row"><label>পরীক্ষার্থীর নাম</label><input id="bulk_name_${idx}" value="${esc(st.name)}" oninput="updateBulkSlotField(${idx}, 'name', this.value)"></div>
-                  <div class="sp-row"><label>পিতার নাম</label><input id="bulk_fat_${idx}" value="${esc(st.father)}" oninput="updateBulkSlotField(${idx}, 'father', this.value)"></div>
-                  <div class="sp-row"><label>রোল নং</label><input type="text" inputmode="numeric" class="num-en" id="bulk_roll_${idx}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this, v => updateBulkSlotField(${idx}, 'roll', v))"></div>
-                  <div class="sp-row"><label>গ্রাম</label><input id="bulk_vil_${idx}" value="${esc(st.village)}" oninput="updateBulkSlotField(${idx}, 'village', this.value)"></div>
-                  <div class="sp-row"><label>সিট নং</label><input type="text" inputmode="numeric" class="num-en" id="bulk_seat_${idx}" value="${esc(st.seat || '')}" oninput="handleEnDigitsInput(this, v => updateBulkSlotField(${idx}, 'seat', v))"></div>
-                  <div class="sp-row" style="grid-column:1 / -1"><label>শ্রেণী</label><select id="bulk_cls_${idx}" onchange="updateBulkSlotField(${idx}, 'className', this.value)">${allCls.map(c => `<option value="${esc(c)}" ${c === st.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+                  <div class="sp-row"><label>দাখিলা নং</label><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="bulk_dak_${idx}" value="${esc(st.dakhila)}" oninput="onBulkSlotDakhilaInput(this,${idx})"></div>
+                  <div class="sp-row"><label>পরীক্ষার্থীর নাম</label><input id="bulk_name_${idx}" value="${esc(st.name)}" oninput="updateBulkSlotField(${idx},'name',this.value)"></div>
+                  <div class="sp-row"><label>পিতার নাম</label><input id="bulk_fat_${idx}" value="${esc(st.father)}" oninput="updateBulkSlotField(${idx},'father',this.value)"></div>
+                  <div class="sp-row"><label>রোল নং</label><input type="text" inputmode="numeric" class="num-en" id="bulk_roll_${idx}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this,v=>updateBulkSlotField(${idx},'roll',v))"></div>
+                  <div class="sp-row"><label>গ্রাম</label><input id="bulk_vil_${idx}" value="${esc(st.village)}" oninput="updateBulkSlotField(${idx},'village',this.value)"></div>
+                  <div class="sp-row"><label>সিট নং</label><input type="text" inputmode="numeric" class="num-en" id="bulk_seat_${idx}" value="${esc(st.seat || '')}" oninput="handleEnDigitsInput(this,v=>updateBulkSlotField(${idx},'seat',v))"></div>
+                  <div class="sp-row" style="grid-column:1 / -1"><label>শ্রেণী</label><select id="bulk_cls_${idx}" onchange="updateBulkSlotField(${idx},'className',this.value)">${allCls.map(c => `<option value="${esc(c)}" ${c === st.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
                 </div>
               </div>
-              <input type="checkbox" class="bulk-check-box" ${st.enabled !== false ? 'checked' : ''} onchange="toggleBulkSlotEnabled(${idx}, this.checked)">
+              <input type="checkbox" class="bulk-check-box" ${st.enabled !== false ? 'checked' : ''} onchange="toggleBulkSlotEnabled(${idx},this.checked)">
             </div>
           </div>
         `).join('')}
@@ -2725,7 +2764,7 @@ function openQuestion() {
             <div class="q-meta-row-center">
               <div class="q-meta-pair">
                 <label>পূর্ণমান:</label>
-                <input type="text" inputmode="numeric" class="num-en" placeholder="পূর্ণমান" value="${esc(q.marks)}" oninput="handleEnDigitsInput(this, v => { appData.question.marks=v; saveData(); })">
+                <input type="text" inputmode="numeric" class="num-en" placeholder="পূর্ণমান" value="${esc(q.marks)}" oninput="handleEnDigitsInput(this,v=>{ appData.question.marks=v; saveData(); })">
               </div>
               <div class="q-meta-pair">
                 <label>সময়:</label>
@@ -2760,10 +2799,10 @@ function openQuestion() {
 
         <div id="qGridPanel" class="q-grid-panel no-print">
           <div class="q-grid-compact-grid">
-            <div class="q-grid-compact-row"><label>সারি:</label><input type="text" inputmode="numeric" class="num-en" id="qGridRows" value="${q.gridRows || 3}" oninput="handleEnDigitsInput(this, v => { appData.question.gridRows=parseInt(v||'3',10); saveData(); })"></div>
-            <div class="q-grid-compact-row"><label>কলাম:</label><input type="text" inputmode="numeric" class="num-en" id="qGridCols" value="${q.gridCols || 3}" oninput="handleEnDigitsInput(this, v => { appData.question.gridCols=parseInt(v||'3',10); saveData(); })"></div>
-            <div class="q-grid-compact-row"><label>ঘরের উচ্চতা:</label><input type="text" inputmode="numeric" class="num-en" id="qGridHeight" value="${q.gridHeight || 50}" oninput="handleEnDigitsInput(this, v => { appData.question.gridHeight=parseInt(v||'50',10); saveData(); })"></div>
-            <div class="q-grid-compact-row"><label>ঘরের প্রস্থ %:</label><input type="text" inputmode="numeric" class="num-en" id="qGridWidth" value="${q.gridWidthPct || 100}" oninput="handleEnDigitsInput(this, v => { appData.question.gridWidthPct=parseInt(v||'100',10); saveData(); })"></div>
+            <div class="q-grid-compact-row"><label>সারি:</label><input type="text" inputmode="numeric" class="num-en" id="qGridRows" value="${q.gridRows || 3}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridRows=parseInt(v||'3',10); saveData(); })"></div>
+            <div class="q-grid-compact-row"><label>কলাম:</label><input type="text" inputmode="numeric" class="num-en" id="qGridCols" value="${q.gridCols || 3}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridCols=parseInt(v||'3',10); saveData(); })"></div>
+            <div class="q-grid-compact-row"><label>ঘরের উচ্চতা:</label><input type="text" inputmode="numeric" class="num-en" id="qGridHeight" value="${q.gridHeight || 50}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridHeight=parseInt(v||'50',10); saveData(); })"></div>
+            <div class="q-grid-compact-row"><label>ঘরের প্রস্থ %:</label><input type="text" inputmode="numeric" class="num-en" id="qGridWidth" value="${q.gridWidthPct || 100}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridWidthPct=parseInt(v||'100',10); saveData(); })"></div>
           </div>
           <div class="q-grid-btn-wrap">
             <button type="button" onmousedown="saveCursorRange()" onclick="insertQuestionGridBox()">প্রশ্নে ঘর বসান</button>
@@ -3089,7 +3128,6 @@ function saveQuestionBody() {
 }
 
 renderHomeFields();
-saveData();
 restoreMediaFromIDBOnStart();
 </script>
 </body>

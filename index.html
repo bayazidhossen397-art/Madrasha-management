@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.7</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.8</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -48,7 +48,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .field-block label{display:block;font-weight:700;margin-bottom:4px;font-size:14px}
 .field-block textarea,.field-block input,.field-block select{width:100%;padding:7px 9px;border:1px solid #666;border-radius:3px;font-size:14px;background:#fff}
 .logo-box{margin:8px 0}
-.logo-box img{max-width:110px;max-height:110px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
+.logo-box img{max-width:120px;max-height:120px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
 
 /* ক্লাস ভিত্তিক ফলাফল: ঘোরানো সাবজেক্ট হেডার ও ডানদিকে মার্ক বণ্টন */
 .result-sub-header-th{width:54px;min-width:54px;max-width:54px;height:138px;vertical-align:bottom!important;padding:6px 2px!important;background:#eceff4!important}
@@ -194,7 +194,8 @@ textarea{resize:none}
   html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   *{box-sizing:border-box!important;box-shadow:none!important}
   header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
-  select,input{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:none!important;border:none!important;outline:none!important}
+  select,input{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:none!important;outline:none!important}
+  input:not(.q-meta-pair input),.question-school,.question-address{border:none!important}
   input[type="date"]::-webkit-calendar-picker-indicator,input[type="date"]::-webkit-inner-spin-button,input[type="date"]::-webkit-clear-button{display:none!important;-webkit-appearance:none!important;opacity:0!important;width:0!important;height:0!important}
   main{padding:0!important;max-width:100%!important;width:100%!important;margin:0!important;overflow:visible!important}
   .screen.active{display:block!important;width:100%!important;max-width:100%!important}
@@ -209,14 +210,14 @@ textarea{resize:none}
   .q-meta-row-center{gap:4px 12px!important;justify-content:center!important}
   .q-meta-pair{justify-content:center!important}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
-  .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important}
+  .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important;border:none!important}
 
-  /* প্রশ্নপত্র প্রিন্টে প্রতিটি ঘর, সারি, কলাম ও জোড়া/কাটা ঘর পরিপূর্ণভাবে দেখানোর নিয়ম */
+  /* প্রশ্নপত্র প্রিন্টে প্রতিটি ঘর, সারি, কলাম ও জোড়া/কাটা ঘর এবং চারপাশের বর্ডার ঠিক রাখার নিয়ম */
   #questionPrintableArea,.question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important}
-  #questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;table-layout:auto!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important}
+  #questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important}
   #questionPrintableArea table.q-custom-grid tbody,.question-editor table.q-custom-grid tbody{display:table-row-group!important;visibility:visible!important}
   #questionPrintableArea table.q-custom-grid tr,.question-editor table.q-custom-grid tr{display:table-row!important;visibility:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  #questionPrintableArea table.q-custom-grid td,#questionPrintableArea table.q-custom-grid th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important;opacity:1!important}
+  #questionPrintableArea table.q-custom-grid td,#questionPrintableArea table.q-custom-grid th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border:1.5px solid #000!important;border-top:1.5px solid #000!important;border-right:1.5px solid #000!important;border-bottom:1.5px solid #000!important;border-left:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important;opacity:1!important}
   .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#fff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
@@ -236,14 +237,14 @@ textarea{resize:none}
   .class-result-sheet .result-rotated-text{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font-size:8.5px!important;line-height:1.12!important;max-height:98px!important;max-width:38px!important}
   .class-result-sheet .sheet input{min-height:14px!important;height:14px!important;padding:0 1px!important;font-size:8.5px!important;border:none!important;background:transparent!important}
 
-  .sheet,.sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
-  .sheet th,.sheet td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+  .sheet:not(.q-custom-grid),.sheet.wide-sheet:not(.q-custom-grid){width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
+  .sheet:not(.q-custom-grid) th,.sheet:not(.q-custom-grid) td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
   .routine-table th.routine-period-col,.routine-table td.routine-period-col{width:15%!important;min-width:0!important;font-size:7px!important}
   .routine-table th.routine-cls-col,.routine-table td.routine-cls-col{width:auto!important;min-width:0!important}
   .exam-date-picker-input,.exam-day-auto{font-size:7px!important;line-height:1.12!important;height:auto!important;padding:0!important}
   .fail-cell{background:#ffcdd2!important;color:#b71c1c!important;font-weight:800!important}
-  .sheet input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
-  .sheet textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
+  .sheet:not(.q-custom-grid) input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
+  .sheet:not(.q-custom-grid) textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
 
   .personal-result-sheet{max-width:100%!important;width:100%!important;margin:0 auto!important;padding:10px 14px 12px!important;border:2.5px solid #153e75!important;break-inside:avoid!important;page-break-inside:avoid!important}
   .personal-result-sheet::before{inset:3.5px!important}
@@ -301,7 +302,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.7)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.8)</p>
 </header>
 
 <main>
@@ -317,7 +318,7 @@ textarea{resize:none}
         <textarea id="instAddrInput" rows="2" oninput="onHomeTextChange('institutionAddress',this.value)"></textarea>
       </div>
       <div class="field-block">
-        <label>মাদ্রাসার লোগো (রিফ্রেশ দিলেও সেভ থাকবে)</label>
+        <label>মাদ্রাসার লোগো (যেকোনো সাইজ, রিফ্রেশ দিলেও সেভ থাকবে)</label>
         <input type="file" accept="image/*" onchange="handleLogoUpload(this)">
         <div class="logo-box" id="logoPreviewBox"></div>
         <div class="actions">
@@ -325,7 +326,7 @@ textarea{resize:none}
         </div>
       </div>
       <div class="field-block">
-        <label>জলছাপ ছবি (রিফ্রেশ দিলেও সেভ থাকবে)</label>
+        <label>জলছাপ ছবি (যেকোনো সাইজ, রিফ্রেশ দিলেও সেভ থাকবে)</label>
         <input type="file" accept="image/*" onchange="handleWatermarkUpload(this)">
         <div class="logo-box" id="wmPreviewBox"></div>
         <div class="q-meta-pair" style="margin-top:8px">
@@ -359,9 +360,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.7';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v67';
+const APP_VERSION = '6.8';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v68';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v67',
   'madrasa_multi_user_profiles_v66',
   'madrasa_multi_user_profiles_v65',
   'madrasa_multi_user_profiles_v64',
@@ -398,7 +400,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v67';
+const IDB_NAME = 'MadrasaMediaDB_v68';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -426,74 +428,53 @@ function openMediaDB() {
 }
 
 function saveMediaToIDB(profileId, kind, dataUrl) {
-  try {
-    localStorage.setItem(`md_img_${profileId}_${kind}`, dataUrl || '');
-  } catch (e) {}
+  const val = dataUrl || '';
+  if (val.length < 1800000) {
+    try {
+      localStorage.setItem(`md_img_${profileId}_${kind}`, val);
+    } catch (e) {}
+  } else {
+    try { localStorage.removeItem(`md_img_${profileId}_${kind}`); } catch (e) {}
+  }
   openMediaDB().then((db) => {
     if (!db) return;
     try {
       const tx = db.transaction(IDB_STORE, 'readwrite');
       const store = tx.objectStore(IDB_STORE);
-      store.put(dataUrl || '', `${profileId}__${kind}`);
+      store.put(val, `${profileId}__${kind}`);
     } catch (e) {}
   });
 }
 
 async function loadMediaFromIDB(profileId, kind) {
-  let lsVal = '';
-  try {
-    lsVal = localStorage.getItem(`md_img_${profileId}_${kind}`) || '';
-  } catch (e) {}
-  if (lsVal) return lsVal;
-
   const db = await openMediaDB();
-  if (!db) return '';
-  return new Promise((resolve) => {
-    try {
-      const tx = db.transaction(IDB_STORE, 'readonly');
-      const store = tx.objectStore(IDB_STORE);
-      const req = store.get(`${profileId}__${kind}`);
-      req.onsuccess = () => resolve(req.result || '');
-      req.onerror = () => resolve('');
-    } catch (e) {
-      resolve('');
-    }
-  });
+  if (db) {
+    const idbVal = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.get(`${profileId}__${kind}`);
+        req.onsuccess = () => resolve(req.result || '');
+        req.onerror = () => resolve('');
+      } catch (e) {
+        resolve('');
+      }
+    });
+    if (idbVal) return idbVal;
+  }
+
+  try {
+    return localStorage.getItem(`md_img_${profileId}_${kind}`) || '';
+  } catch (e) {
+    return '';
+  }
 }
 
-function optimizeUploadedImage(file, maxDim, quality) {
+function readUploadedImageExact(file) {
   return new Promise((resolve) => {
+    if (!file) { resolve(''); return; }
     const reader = new FileReader();
-    reader.onload = (ev) => {
-      const rawDataUrl = ev.target.result;
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width || maxDim;
-        let h = img.height || maxDim;
-        if (w > maxDim || h > maxDim) {
-          if (w >= h) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, w);
-        canvas.height = Math.max(1, h);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        try {
-          const outUrl = canvas.toDataURL('image/jpeg', quality || 0.78);
-          resolve(outUrl || rawDataUrl);
-        } catch (err) {
-          resolve(rawDataUrl);
-        }
-      };
-      img.onerror = () => resolve(rawDataUrl);
-      img.src = rawDataUrl;
-    };
+    reader.onload = (ev) => resolve(ev.target.result || '');
     reader.onerror = () => resolve('');
     reader.readAsDataURL(file);
   });
@@ -1017,8 +998,8 @@ function renderHomeFields() {
 async function handleLogoUpload(input) {
   const file = input.files && input.files[0];
   if (!file) return;
-  const optImg = await optimizeUploadedImage(file, 320, 0.8);
-  appData.logoData = optImg;
+  const rawImg = await readUploadedImageExact(file);
+  appData.logoData = rawImg;
   saveData();
   renderHomeFields();
 }
@@ -1032,8 +1013,8 @@ function removeLogo() {
 async function handleWatermarkUpload(input) {
   const file = input.files && input.files[0];
   if (!file) return;
-  const optImg = await optimizeUploadedImage(file, 520, 0.75);
-  appData.watermarkData = optImg;
+  const rawImg = await readUploadedImageExact(file);
+  appData.watermarkData = rawImg;
   saveData();
   renderHomeFields();
 }

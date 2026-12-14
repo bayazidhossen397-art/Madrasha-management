@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.8</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.9</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -189,8 +189,21 @@ h2{font-size:19px;margin:6px 0 8px}
 .student-master-table th.col-num-owner,.student-master-table td.col-num-owner{width:0.78in;min-width:0.78in;max-width:0.78in}
 textarea{resize:none}
 
+/* প্রিন্টের জন্য আলাদা পাতা */
+#printSheetOverlay{display:none;position:fixed;inset:0;background:#fff;z-index:99999;overflow:auto;padding:14px}
+#printSheetOverlay.active{display:block}
+.print-overlay-bar{position:sticky;top:0;background:#14543f;color:#fff;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;z-index:100000;margin:-14px -14px 14px}
+.print-overlay-bar button{padding:7px 12px;border:1px solid #fff;border-radius:3px;background:#fff;color:#111;font-weight:700;cursor:pointer;font-size:13px}
+.print-overlay-bar button.close-btn{background:#b71c1c;color:#fff;border-color:#fff}
+#printSheetBody{background:#fff;color:#000;max-width:960px;margin:0 auto;padding:10px;font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif}
+#printSheetBody table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;background:#fff!important;margin:10px 0!important}
+#printSheetBody table.q-custom-grid td,#printSheetBody table.q-custom-grid th{display:table-cell!important;border:1.5px solid #000!important;padding:6px 8px!important;background:#fff!important;color:#000!important;vertical-align:middle!important}
+
 @page{margin:6mm}
 @media print{
+  #printSheetOverlay{position:static!important;inset:auto!important;padding:0!important;overflow:visible!important;background:#fff!important}
+  #printSheetOverlay .print-overlay-bar{display:none!important}
+  #printSheetBody{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important}
   html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   *{box-sizing:border-box!important;box-shadow:none!important}
   header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
@@ -212,7 +225,6 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important;border:none!important}
 
-  /* প্রশ্নপত্র প্রিন্টে প্রতিটি ঘর, সারি, কলাম ও জোড়া/কাটা ঘর এবং চারপাশের বর্ডার ঠিক রাখার নিয়ম */
   #questionPrintableArea,.question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important}
   #questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important}
   #questionPrintableArea table.q-custom-grid tbody,.question-editor table.q-custom-grid tbody{display:table-row-group!important;visibility:visible!important}
@@ -225,7 +237,6 @@ textarea{resize:none}
   .card{border:none!important;padding:0!important;margin:0 0 4px 0!important;width:100%!important;background:transparent!important}
   .sheet-wrap{overflow:visible!important;border:none!important;width:100%!important;margin:0!important}
 
-  /* ক্লাস ভিত্তিক ফলাফল প্রিন্টে মার্ক বণ্টন ডান দিকে এবং ঘোরানো হেডার */
   .class-result-top-bar{display:flex!important;justify-content:flex-end!important;align-items:flex-start!important;margin-bottom:6px!important}
   .class-result-mark-dist{max-width:230px!important;margin-top:0!important}
   .class-result-mark-dist .grade-scale-table{font-size:8.5px!important}
@@ -302,7 +313,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.8)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.9)</p>
 </header>
 
 <main>
@@ -337,6 +348,9 @@ textarea{resize:none}
       </div>
       <div class="actions" style="margin-top:12px;margin-bottom:0">
         <button type="button" class="action" onclick="saveHomeSettingsNow()">💾 সেভ করে রাখুন</button>
+        <button type="button" class="action" onclick="exportAllDataFile()">💻 কম্পিউটারে সেভ ফাইল নিন</button>
+        <button type="button" class="action" onclick="document.getElementById('importDataFileInput').click()">📂 কম্পিউটার থেকে ফাইল আনুন</button>
+        <input type="file" id="importDataFileInput" accept=".json" style="display:none" onchange="importAllDataFile(this)">
       </div>
     </div>
 
@@ -359,10 +373,23 @@ textarea{resize:none}
   </section>
 </main>
 
+<div id="printSheetOverlay" class="no-print">
+  <div class="print-overlay-bar">
+    <span style="font-weight:800;font-size:14px">🖨️ প্রিন্ট ও ডকুমেন্ট ভিউ</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" onclick="window.print()">🖨️ এখনই প্রিন্ট দিন</button>
+      <button type="button" onclick="downloadPrintableHtmlFile()">💻 কম্পিউটারে প্রিন্ট ফাইল সেভ করুন</button>
+      <button type="button" class="close-btn" onclick="closePrintOverlay()">✕ বন্ধ করুন</button>
+    </div>
+  </div>
+  <div id="printSheetBody"></div>
+</div>
+
 <script>
-const APP_VERSION = '6.8';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v68';
+const APP_VERSION = '6.9';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v69';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v68',
   'madrasa_multi_user_profiles_v67',
   'madrasa_multi_user_profiles_v66',
   'madrasa_multi_user_profiles_v65',
@@ -400,7 +427,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v68';
+const IDB_NAME = 'MadrasaMediaDB_v69';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -899,6 +926,56 @@ function saveHomeSettingsNow() {
   alert('মাদ্রাসার তথ্য, লোগো ও জলছাপ সেভ হয়েছে।');
 }
 
+function exportAllDataFile() {
+  saveData();
+  const payload = JSON.stringify({
+    version: APP_VERSION,
+    exportedAt: new Date().toISOString(),
+    multiStore: multiStore
+  }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `madrasa-data-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function importAllDataFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const parsed = JSON.parse(ev.target.result || '{}');
+      const incoming = parsed.multiStore || parsed;
+      if (incoming && incoming.profiles && typeof incoming.profiles === 'object') {
+        multiStore.activeProfileId = incoming.activeProfileId || Object.keys(incoming.profiles)[0];
+        multiStore.profiles = {};
+        for (const [pid, pObj] of Object.entries(incoming.profiles)) {
+          multiStore.profiles[pid] = hydrateProfileObject(pObj, pObj?.profileLabel || pid, false);
+        }
+        if (!multiStore.profiles[multiStore.activeProfileId]) {
+          multiStore.activeProfileId = Object.keys(multiStore.profiles)[0];
+        }
+        appData = multiStore.profiles[multiStore.activeProfileId];
+        saveData();
+        renderHomeFields();
+        alert('ফাইল থেকে সব তথ্য লোড হয়েছে।');
+      } else {
+        alert('সঠিক ডেটা ফাইল নয়।');
+      }
+    } catch (err) {
+      alert('ফাইল পড়া যায়নি।');
+    }
+    input.value = '';
+  };
+  reader.readAsText(file);
+}
+
 function getAllClasses() {
   return [...BASIC_CLASSES, ...JAMAT_CLASSES, ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত')];
 }
@@ -1080,6 +1157,125 @@ function goHome() {
   showScreen('home');
 }
 
+function buildPrintableQuestionSnapshotHtml() {
+  const q = appData.question || {};
+  const ed = document.getElementById('questionEditor');
+  const bodyClone = ed ? ed.cloneNode(true) : document.createElement('div');
+  bodyClone.querySelectorAll('.q-selected-cell').forEach(el => {
+    el.classList.remove('q-selected-cell');
+  });
+  bodyClone.querySelectorAll('table').forEach(tbl => {
+    tbl.classList.add('q-custom-grid');
+    tbl.setAttribute('border', '1');
+    tbl.setAttribute('cellspacing', '0');
+    tbl.setAttribute('cellpadding', '6');
+    tbl.style.borderCollapse = 'collapse';
+    tbl.style.border = '1.5px solid #000';
+    tbl.style.background = '#fff';
+    tbl.style.display = 'table';
+  });
+  bodyClone.querySelectorAll('tr').forEach(tr => {
+    tr.style.display = 'table-row';
+  });
+  bodyClone.querySelectorAll('td, th').forEach(cell => {
+    cell.style.display = 'table-cell';
+    cell.style.border = '1.5px solid #000';
+    cell.style.borderTop = '1.5px solid #000';
+    cell.style.borderRight = '1.5px solid #000';
+    cell.style.borderBottom = '1.5px solid #000';
+    cell.style.borderLeft = '1.5px solid #000';
+    cell.style.background = '#fff';
+    cell.style.color = '#000';
+    cell.style.padding = '6px 8px';
+  });
+
+  return `
+    <div style="text-align:center;margin-bottom:8px">
+      <div style="font-size:18px;font-weight:900;color:#111">${esc(appData.institutionName)}</div>
+      <div style="font-size:13px;font-weight:700;color:#222">${esc(appData.institutionAddress)}</div>
+      <div style="margin-top:8px;font-size:12.5px;font-weight:700;line-height:1.5">
+        <div><strong>পরীক্ষা:</strong> ${esc(q.examName || '')} &nbsp;&nbsp; <strong>সাল:</strong> ${esc(q.yearLabel || '')}</div>
+        <div><strong>শ্রেণী:</strong> ${esc(q.className || '')} &nbsp;&nbsp; <strong>বিষয়:</strong> ${esc(q.subject || '')}</div>
+        <div><strong>পূর্ণমান:</strong> ${esc(q.marks || '')} &nbsp;&nbsp; <strong>সময়:</strong> ${esc(q.time || '')}</div>
+      </div>
+      <div style="border-bottom:2px solid #111;margin:8px 0"></div>
+    </div>
+    <div style="font-size:15px;line-height:1.6;color:#000">${bodyClone.innerHTML}</div>
+  `;
+}
+
+function buildPrintableViewSnapshotHtml() {
+  if (document.getElementById('questionEditor')) {
+    saveQuestionBody();
+    syncMergedCellVisuals();
+    return buildPrintableQuestionSnapshotHtml();
+  }
+  const area = document.getElementById('viewContainer');
+  if (!area) return '';
+  const clone = area.cloneNode(true);
+  clone.querySelectorAll('.no-print,button,input[type="file"],.q-toolbar,.q-grid-panel,.dakhila-suggest-box').forEach(el => el.remove());
+
+  clone.querySelectorAll('input, textarea, select').forEach(ctrl => {
+    const span = document.createElement('span');
+    if (ctrl.tagName === 'SELECT') {
+      const opt = ctrl.options[ctrl.selectedIndex];
+      span.textContent = opt ? opt.textContent : ctrl.value;
+    } else {
+      span.textContent = ctrl.value || '';
+    }
+    span.style.whiteSpace = 'pre-wrap';
+    span.style.font = 'inherit';
+    span.style.color = 'inherit';
+    ctrl.parentNode.replaceChild(span, ctrl);
+  });
+
+  clone.querySelectorAll('.print-only').forEach(p => {
+    p.style.display = 'block';
+  });
+
+  return clone.innerHTML;
+}
+
+function openPrintPreviewOverlay() {
+  const html = buildPrintableViewSnapshotHtml();
+  const body = document.getElementById('printSheetBody');
+  const overlay = document.getElementById('printSheetOverlay');
+  if (body) body.innerHTML = html;
+  if (overlay) overlay.classList.add('active');
+}
+
+function closePrintOverlay() {
+  const overlay = document.getElementById('printSheetOverlay');
+  if (overlay) overlay.classList.remove('active');
+}
+
+function downloadPrintableHtmlFile() {
+  const bodyHtml = buildPrintableViewSnapshotHtml();
+  const fullDoc = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>প্রিন্ট ডকুমেন্ট</title>
+<style>
+body{font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif;margin:12mm;color:#000;background:#fff}
+table{border-collapse:collapse;max-width:100%}
+td,th{border:1.5px solid #000;padding:6px 8px;vertical-align:middle}
+@media print{body{margin:6mm}}
+</style>
+</head>
+<body>${bodyHtml}</body>
+</html>`;
+  const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'madrasa-print-sheet.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function triggerPrintAction() {
   autoResizeAllRoutineTextareas();
   hideAllDakhilaPopups();
@@ -1097,13 +1293,13 @@ function triggerPrintAction() {
     try {
       window.print();
     } catch (e) {
-      alert('ব্রাউজারের মেনু থেকে Print / Save as PDF নির্বাচন করুন।');
+      openPrintPreviewOverlay();
     }
   }, 60);
 }
 
 function triggerPdfAction() {
-  triggerPrintAction();
+  openPrintPreviewOverlay();
 }
 
 function setTopBar(backHtml, showPrintPdf) {
@@ -1111,7 +1307,8 @@ function setTopBar(backHtml, showPrintPdf) {
   if (!bar) return;
   const printPdfHtml = showPrintPdf
     ? `<button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
-       <button type="button" class="action" onclick="triggerPdfAction()">📄 পিডিএফ</button>`
+       <button type="button" class="action" onclick="triggerPdfAction()">📄 পিডিএফ / প্রিন্ট ভিউ</button>
+       <button type="button" class="action" onclick="downloadPrintableHtmlFile()">💻 কম্পিউটার ফাইল</button>`
     : '';
   bar.innerHTML = `${backHtml}${printPdfHtml}`;
 }
@@ -2865,6 +3062,8 @@ function openQuestion() {
         <div class="actions no-print" style="margin-bottom:0">
           <button type="button" class="action" onclick="saveQuestionBody()">সেভ করুন</button>
           <button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
+          <button type="button" class="action" onclick="openPrintPreviewOverlay()">📄 প্রিন্ট ভিউ</button>
+          <button type="button" class="action" onclick="downloadPrintableHtmlFile()">💻 কম্পিউটার ফাইল</button>
         </div>
 
         <div id="questionEditor" class="question-editor" contenteditable="true" onkeyup="saveCursorRange()" onmouseup="saveCursorRange()" oninput="saveCursorRange();saveQuestionBody()" onclick="saveCursorRange();handleEditorCellClick(event)">${q.bodyHtml}</div>

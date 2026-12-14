@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.6</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.7</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -48,7 +48,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .field-block label{display:block;font-weight:700;margin-bottom:4px;font-size:14px}
 .field-block textarea,.field-block input,.field-block select{width:100%;padding:7px 9px;border:1px solid #666;border-radius:3px;font-size:14px;background:#fff}
 .logo-box{margin:8px 0}
-.logo-box img{max-width:100px;max-height:100px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
+.logo-box img{max-width:110px;max-height:110px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
 
 /* ক্লাস ভিত্তিক ফলাফল: ঘোরানো সাবজেক্ট হেডার ও ডানদিকে মার্ক বণ্টন */
 .result-sub-header-th{width:54px;min-width:54px;max-width:54px;height:138px;vertical-align:bottom!important;padding:6px 2px!important;background:#eceff4!important}
@@ -211,12 +211,12 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important}
 
-  /* প্রশ্ন এডিটরের টেবিল, কাটা ও জোড়া ঘর প্রিন্টে পরিপূর্ণ ৪-পাশের বর্ডারসহ দেখানোর নিয়ম */
-  #questionPrintableArea,.question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important;height:auto!important}
-  #questionPrintableArea table,#questionPrintableArea table.q-custom-grid,.question-editor table,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;width:100%!important;table-layout:fixed!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important}
-  #questionPrintableArea thead,#questionPrintableArea tbody,.question-editor thead,.question-editor tbody{display:table-row-group!important;visibility:visible!important}
-  #questionPrintableArea tr,.question-editor tr{display:table-row!important;visibility:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  #questionPrintableArea td,#questionPrintableArea th,#questionPrintableArea table.q-custom-grid td,#questionPrintableArea table.q-custom-grid th,.question-editor td,.question-editor th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border-top:1.5px solid #000!important;border-right:1.5px solid #000!important;border-bottom:1.5px solid #000!important;border-left:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important;opacity:1!important}
+  /* প্রশ্নপত্র প্রিন্টে প্রতিটি ঘর, সারি, কলাম ও জোড়া/কাটা ঘর পরিপূর্ণভাবে দেখানোর নিয়ম */
+  #questionPrintableArea,.question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important}
+  #questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;table-layout:auto!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important}
+  #questionPrintableArea table.q-custom-grid tbody,.question-editor table.q-custom-grid tbody{display:table-row-group!important;visibility:visible!important}
+  #questionPrintableArea table.q-custom-grid tr,.question-editor table.q-custom-grid tr{display:table-row!important;visibility:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #questionPrintableArea table.q-custom-grid td,#questionPrintableArea table.q-custom-grid th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important;opacity:1!important}
   .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#fff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
@@ -301,7 +301,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.6)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.7)</p>
 </header>
 
 <main>
@@ -317,7 +317,7 @@ textarea{resize:none}
         <textarea id="instAddrInput" rows="2" oninput="onHomeTextChange('institutionAddress',this.value)"></textarea>
       </div>
       <div class="field-block">
-        <label>মাদ্রাসার লোগো (যত বড় ছবিই দিন, সেভ হয়ে থাকবে)</label>
+        <label>মাদ্রাসার লোগো (রিফ্রেশ দিলেও সেভ থাকবে)</label>
         <input type="file" accept="image/*" onchange="handleLogoUpload(this)">
         <div class="logo-box" id="logoPreviewBox"></div>
         <div class="actions">
@@ -325,7 +325,7 @@ textarea{resize:none}
         </div>
       </div>
       <div class="field-block">
-        <label>জলছাপ ছবি (যত বড় ছবিই দিন, সেভ হয়ে থাকবে)</label>
+        <label>জলছাপ ছবি (রিফ্রেশ দিলেও সেভ থাকবে)</label>
         <input type="file" accept="image/*" onchange="handleWatermarkUpload(this)">
         <div class="logo-box" id="wmPreviewBox"></div>
         <div class="q-meta-pair" style="margin-top:8px">
@@ -359,9 +359,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.6';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v66';
+const APP_VERSION = '6.7';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v67';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v66',
   'madrasa_multi_user_profiles_v65',
   'madrasa_multi_user_profiles_v64',
   'madrasa_multi_user_profiles_v63',
@@ -397,7 +398,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v66';
+const IDB_NAME = 'MadrasaMediaDB_v67';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -424,17 +425,27 @@ function openMediaDB() {
   });
 }
 
-async function saveMediaToIDB(profileId, kind, dataUrl) {
-  const db = await openMediaDB();
-  if (!db) return;
+function saveMediaToIDB(profileId, kind, dataUrl) {
   try {
-    const tx = db.transaction(IDB_STORE, 'readwrite');
-    const store = tx.objectStore(IDB_STORE);
-    store.put(dataUrl || '', `${profileId}__${kind}`);
+    localStorage.setItem(`md_img_${profileId}_${kind}`, dataUrl || '');
   } catch (e) {}
+  openMediaDB().then((db) => {
+    if (!db) return;
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      const store = tx.objectStore(IDB_STORE);
+      store.put(dataUrl || '', `${profileId}__${kind}`);
+    } catch (e) {}
+  });
 }
 
 async function loadMediaFromIDB(profileId, kind) {
+  let lsVal = '';
+  try {
+    lsVal = localStorage.getItem(`md_img_${profileId}_${kind}`) || '';
+  } catch (e) {}
+  if (lsVal) return lsVal;
+
   const db = await openMediaDB();
   if (!db) return '';
   return new Promise((resolve) => {
@@ -474,12 +485,8 @@ function optimizeUploadedImage(file, maxDim, quality) {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         try {
-          const pngUrl = canvas.toDataURL('image/png');
-          if (pngUrl.length <= 900000) {
-            resolve(pngUrl);
-          } else {
-            resolve(canvas.toDataURL('image/jpeg', quality || 0.82));
-          }
+          const outUrl = canvas.toDataURL('image/jpeg', quality || 0.78);
+          resolve(outUrl || rawDataUrl);
         } catch (err) {
           resolve(rawDataUrl);
         }
@@ -783,20 +790,16 @@ function persistMultiStore() {
   saveMediaToIDB(multiStore.activeProfileId, 'logo', appData.logoData || '');
   saveMediaToIDB(multiStore.activeProfileId, 'watermark', appData.watermarkData || '');
 
-  try {
-    localStorage.setItem(MULTI_STORE_KEY, JSON.stringify(multiStore));
-  } catch (e) {
-    const liteProfiles = {};
-    for (const [pid, pObj] of Object.entries(multiStore.profiles)) {
-      liteProfiles[pid] = Object.assign({}, pObj, { logoData: '', watermarkData: '' });
-    }
-    try {
-      localStorage.setItem(MULTI_STORE_KEY, JSON.stringify({
-        activeProfileId: multiStore.activeProfileId,
-        profiles: liteProfiles
-      }));
-    } catch (e2) {}
+  const liteProfiles = {};
+  for (const [pid, pObj] of Object.entries(multiStore.profiles)) {
+    liteProfiles[pid] = Object.assign({}, pObj, { logoData: '', watermarkData: '' });
   }
+  try {
+    localStorage.setItem(MULTI_STORE_KEY, JSON.stringify({
+      activeProfileId: multiStore.activeProfileId,
+      profiles: liteProfiles
+    }));
+  } catch (e2) {}
 }
 
 async function restoreMediaFromIDBOnStart() {
@@ -806,27 +809,11 @@ async function restoreMediaFromIDBOnStart() {
     loadMediaFromIDB(pid, 'logo'),
     loadMediaFromIDB(pid, 'watermark')
   ]);
-  let changed = false;
-  if (idbLogo && !appData.logoData) {
-    appData.logoData = idbLogo;
-    changed = true;
-  } else if (appData.logoData && !idbLogo) {
-    saveMediaToIDB(pid, 'logo', appData.logoData);
-  }
-  if (idbWm && !appData.watermarkData) {
-    appData.watermarkData = idbWm;
-    changed = true;
-  } else if (appData.watermarkData && !idbWm) {
-    saveMediaToIDB(pid, 'watermark', appData.watermarkData);
-  }
-  if (changed) {
-    multiStore.profiles[pid] = appData;
-    try {
-      localStorage.setItem(MULTI_STORE_KEY, JSON.stringify(multiStore));
-    } catch (e) {}
-    renderHomeFields();
-    refreshBulkAdmitPreviewDom();
-  }
+  if (idbLogo) appData.logoData = idbLogo;
+  if (idbWm) appData.watermarkData = idbWm;
+  multiStore.profiles[pid] = appData;
+  renderHomeFields();
+  refreshBulkAdmitPreviewDom();
 }
 
 initMultiStore();
@@ -1030,7 +1017,7 @@ function renderHomeFields() {
 async function handleLogoUpload(input) {
   const file = input.files && input.files[0];
   if (!file) return;
-  const optImg = await optimizeUploadedImage(file, 360, 0.85);
+  const optImg = await optimizeUploadedImage(file, 320, 0.8);
   appData.logoData = optImg;
   saveData();
   renderHomeFields();
@@ -1045,7 +1032,7 @@ function removeLogo() {
 async function handleWatermarkUpload(input) {
   const file = input.files && input.files[0];
   if (!file) return;
-  const optImg = await optimizeUploadedImage(file, 640, 0.8);
+  const optImg = await optimizeUploadedImage(file, 520, 0.75);
   appData.watermarkData = optImg;
   saveData();
   renderHomeFields();

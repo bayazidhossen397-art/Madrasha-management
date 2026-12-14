@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v5.9</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.0</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -55,7 +55,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .watermark-layer img{max-width:34%;max-height:54%;object-fit:contain}
 .admit-inner{position:relative;z-index:2}
 
-/* প্রবেশপত্র: 1000095486_7.png ছবির হুবহু মাপ ও লেখার সাইজ */
+/* প্রবেশপত্র: 1000097164.jpg ডিজাইন ও বিন্যাস */
 .admit-controls{background:#fff;border:1px solid #333;padding:10px;border-radius:3px;max-width:460px;width:100%;margin:0 auto 12px;overflow:hidden}
 .single-admit-stage{display:flex;justify-content:center;margin:10px auto;max-width:100%}
 .multi-admit-pages{display:flex;flex-direction:column;gap:14px;margin-top:10px}
@@ -70,19 +70,19 @@ h2{font-size:19px;margin:6px 0 8px}
 .admit-corner-br{bottom:6px;right:6px;border-bottom:2px solid #8c6210;border-right:2px solid #8c6210}
 
 .mini-head-row{position:relative;display:flex;align-items:flex-start;gap:6px}
-.mini-logo{width:38px;height:38px;object-fit:contain;flex-shrink:0;margin-top:2px}
-.mini-title-box{flex:1;min-width:0;text-align:center;padding-right:10px}
-.mini-inst{font-size:12.5px;font-weight:900;color:#0b2c59;line-height:1.25}
-.mini-addr{font-size:8.5px;font-weight:700;color:#222;line-height:1.25;margin-top:4px}
-.mini-cls{font-size:9px;font-weight:800;color:#111;line-height:1.25;margin-top:4px}
+.mini-logo{width:36px;height:36px;object-fit:contain;flex-shrink:0;margin-top:2px}
+.mini-title-box{flex:1;min-width:0;text-align:center}
+.mini-inst{font-size:11px;font-weight:900;color:#0b2c59;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-addr{font-size:8.5px;font-weight:700;color:#222;line-height:1.25;margin-top:3px}
+.mini-cls{font-size:10.5px;font-weight:400;color:#1b263b;line-height:1.25;margin-top:3px}
 
-.mini-exam-meta{text-align:center;line-height:1.2;margin-top:6px}
-.mini-exam{display:inline-block;background:#222!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9px;font-weight:800;padding:2.5px 46px;border-radius:12px;line-height:1.2}
+.mini-exam-meta{text-align:center;line-height:1.25;margin-top:5px}
+.mini-exam{display:inline-block;background:transparent!important;color:#111!important;font-size:9.5px;font-weight:800;padding:1px 6px;border:none!important;border-radius:0;line-height:1.25}
 
-.mini-badge-row{text-align:center;margin-top:8px}
-.mini-badge{display:inline-block;background:transparent!important;color:#111!important;font-size:13px;font-weight:900;padding:0;line-height:1.25}
+.mini-badge-row{text-align:center;margin-top:6px}
+.mini-badge{display:inline-block;background:linear-gradient(135deg,#0f5132 0%,#198754 55%,#0b3d26 100%)!important;color:#fff8e1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12.5px;font-weight:800;padding:3px 22px;border-radius:4px;border:1.5px solid #d4af37;box-shadow:0 2px 0 #8c6210;line-height:1.25;letter-spacing:0.3px}
 
-.mini-years-line{display:flex;justify-content:center;gap:28px;font-size:8.5px;font-weight:800;color:#111;margin-top:2px;padding-bottom:6px;border-bottom:1.2px solid #333}
+.mini-years-line{display:flex;justify-content:center;gap:28px;font-size:8.5px;font-weight:800;color:#111;margin-top:6px;padding-bottom:5px;border-bottom:1.2px solid #333}
 
 .mini-fields{display:grid;grid-template-columns:1.12fr 0.88fr;gap:8px 18px;font-size:8.5px;line-height:1.25;margin-top:10px;padding:0 2px}
 .mini-field-item{display:flex;align-items:baseline;gap:4px;border-bottom:1px solid #777;min-width:0;padding-bottom:2px}
@@ -202,9 +202,12 @@ textarea{resize:none}
   .q-meta-pair{justify-content:center!important}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important}
+
+  /* প্রশ্ন এডিটরের টেবিল ও মার্জ ঘর হুবহু প্রিন্টে ধরে রাখার নিয়ম */
   .question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important}
-  .question-editor table.q-custom-grid,.question-editor table{width:100%!important;max-width:100%!important;border-collapse:collapse!important;border:1.5px solid #000!important}
-  .question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th,.question-editor table td,.question-editor table th{border:1.5px solid #000!important;background:#fff!important;color:#000!important}
+  .question-editor table.q-custom-grid,.question-editor table{border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .question-editor table.q-custom-grid tr,.question-editor table tr{break-inside:avoid!important;page-break-inside:avoid!important}
+  .question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th,.question-editor table td,.question-editor table th{border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important}
   .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#fff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
@@ -246,15 +249,15 @@ textarea{resize:none}
   .pr-subj-table th,.pr-subj-table td{padding:2.5px 5px!important;font-size:10.5px!important;line-height:1.15!important}
   .admit-ref-signatures{margin-top:30px!important;padding:0 8px 2px!important;font-size:11px!important}
 
-  /* একক প্রবেশপত্র: প্রিন্টেও 1000095486_7.png এর হুবহু মাপ */
+  /* একক প্রবেশপত্র: প্রিন্টেও এক লাইনে মাদ্রাসার নাম, নিচে ঠিকানা ও বড়-হালকা শ্রেণী, রঙিন ব্যাকগ্রাউন্ডে প্রবেশপত্র */
   .single-admit-stage{display:flex!important;justify-content:center!important;margin:0 auto!important;width:100%!important}
   .single-admit-stage .admit-mini-card{width:112mm!important;max-width:112mm!important;min-height:0!important;margin:0 auto!important;padding:12px 14px 12px!important;border:2px solid #b58d28!important}
-  .single-admit-stage .mini-logo{width:36px!important;height:36px!important}
-  .single-admit-stage .mini-inst{font-size:12px!important;line-height:1.22!important}
-  .single-admit-stage .mini-addr{font-size:8px!important;line-height:1.2!important;margin-top:3px!important}
-  .single-admit-stage .mini-cls{font-size:8.5px!important;line-height:1.2!important;margin-top:3px!important}
-  .single-admit-stage .mini-exam{font-size:8.5px!important;padding:2px 42px!important}
-  .single-admit-stage .mini-badge{font-size:12.5px!important;line-height:1.2!important}
+  .single-admit-stage .mini-logo{width:34px!important;height:34px!important}
+  .single-admit-stage .mini-inst{font-size:10.5px!important;line-height:1.2!important;white-space:nowrap!important}
+  .single-admit-stage .mini-addr{font-size:8px!important;line-height:1.2!important;margin-top:2px!important}
+  .single-admit-stage .mini-cls{font-size:10px!important;font-weight:400!important;line-height:1.2!important;margin-top:2px!important}
+  .single-admit-stage .mini-exam{font-size:9px!important;font-weight:800!important;background:none!important;color:#111!important;border:none!important;padding:1px 4px!important}
+  .single-admit-stage .mini-badge{font-size:12px!important;padding:2.5px 20px!important;background:linear-gradient(135deg,#0f5132 0%,#198754 55%,#0b3d26 100%)!important;color:#fff8e1!important;border:1.5px solid #d4af37!important;border-radius:4px!important;box-shadow:0 2px 0 #8c6210!important}
   .single-admit-stage .mini-years-line{font-size:8px!important;gap:24px!important;padding-bottom:5px!important}
   .single-admit-stage .mini-fields{gap:6px 16px!important;font-size:8px!important;margin-top:8px!important}
   .single-admit-stage .mini-field-item strong{font-size:8px!important}
@@ -268,12 +271,12 @@ textarea{resize:none}
   .admit-a4-page:last-child{page-break-after:auto!important;break-after:auto!important;margin-bottom:0!important}
 
   .admit-a4-page .admit-mini-card{width:100%!important;max-width:100%!important;min-height:0!important;padding:8px 11px 8px!important;border:1.8px solid #b58d28!important}
-  .admit-a4-page .mini-logo{width:30px!important;height:30px!important}
-  .admit-a4-page .mini-inst{font-size:10.5px!important;line-height:1.18!important}
+  .admit-a4-page .mini-logo{width:28px!important;height:28px!important}
+  .admit-a4-page .mini-inst{font-size:9.5px!important;line-height:1.18!important;white-space:nowrap!important}
   .admit-a4-page .mini-addr{font-size:7.5px!important;line-height:1.15!important;margin-top:2px!important}
-  .admit-a4-page .mini-cls{font-size:8px!important;line-height:1.15!important;margin-top:2px!important}
-  .admit-a4-page .mini-exam{font-size:7.5px!important;padding:2px 24px!important}
-  .admit-a4-page .mini-badge{font-size:11px!important;line-height:1.18!important}
+  .admit-a4-page .mini-cls{font-size:9px!important;font-weight:400!important;line-height:1.15!important;margin-top:2px!important}
+  .admit-a4-page .mini-exam{font-size:8px!important;font-weight:800!important;background:none!important;color:#111!important;border:none!important;padding:1px 4px!important}
+  .admit-a4-page .mini-badge{font-size:10.5px!important;padding:2px 14px!important;background:linear-gradient(135deg,#0f5132 0%,#198754 55%,#0b3d26 100%)!important;color:#fff8e1!important;border:1.5px solid #d4af37!important;border-radius:4px!important;box-shadow:0 1.5px 0 #8c6210!important}
   .admit-a4-page .mini-years-line{font-size:7.5px!important;gap:14px!important;padding-bottom:3px!important}
   .admit-a4-page .mini-fields{gap:4px 10px!important;font-size:8px!important;margin-top:5px!important}
   .admit-a4-page .mini-field-item strong{font-size:7.5px!important}
@@ -286,7 +289,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v5.9)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.0)</p>
 </header>
 
 <main>
@@ -344,9 +347,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '5.9';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v59';
+const APP_VERSION = '6.0';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v60';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v59',
   'madrasa_multi_user_profiles_v58',
   'madrasa_multi_user_profiles_v57',
   'madrasa_multi_user_profiles_v56',
@@ -375,7 +379,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v59';
+const IDB_NAME = 'MadrasaMediaDB_v60';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -1082,6 +1086,9 @@ function goHome() {
 function triggerPrintAction() {
   autoResizeAllRoutineTextareas();
   hideAllDakhilaPopups();
+  if (document.getElementById('questionEditor')) {
+    saveQuestionBody();
+  }
   if (document.getElementById('bulkFourAdmitSheet')) {
     refreshBulkAdmitPreviewDom();
   }

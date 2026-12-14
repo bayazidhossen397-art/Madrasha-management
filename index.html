@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.0</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.2</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -50,12 +50,18 @@ h2{font-size:19px;margin:6px 0 8px}
 .logo-box{margin:8px 0}
 .logo-box img{max-width:100px;max-height:100px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
 
+/* ক্লাস ভিত্তিক ফলাফল: ঘোরানো সাবজেক্ট হেডার (২-৩ লাইন সাপোর্ট) ও অপরিবর্তিত নম্বর ঘর */
+.result-sub-header-th{width:54px;min-width:54px;max-width:54px;height:138px;vertical-align:bottom!important;padding:6px 2px!important;background:#eceff4!important}
+.result-rotated-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:126px;overflow:hidden}
+.result-rotated-text{writing-mode:vertical-rl;transform:rotate(180deg);white-space:normal;word-break:break-word;overflow-wrap:break-word;line-height:1.15;max-height:120px;max-width:48px;font-size:11.5px;font-weight:800;color:#111;text-align:center}
+.result-mark-col{width:54px;min-width:54px;max-width:54px}
+
 /* জলছাপ ও লোগো লেয়ার */
 .watermark-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1}
 .watermark-layer img{max-width:34%;max-height:54%;object-fit:contain}
 .admit-inner{position:relative;z-index:2}
 
-/* প্রবেশপত্র: 1000097164.jpg ডিজাইন ও বিন্যাস */
+/* প্রবেশপত্র */
 .admit-controls{background:#fff;border:1px solid #333;padding:10px;border-radius:3px;max-width:460px;width:100%;margin:0 auto 12px;overflow:hidden}
 .single-admit-stage{display:flex;justify-content:center;margin:10px auto;max-width:100%}
 .multi-admit-pages{display:flex;flex-direction:column;gap:14px;margin-top:10px}
@@ -152,7 +158,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-grid-btn-wrap button{padding:5px 7px;font-size:12px;border:1px solid #777;background:#fff;border-radius:2px;cursor:pointer;font-weight:600;line-height:1.2;max-width:100%}
 .q-grid-btn-wrap button:hover{background:#f0f0f0}
 
-/* প্রশ্ন এডিটর টেবিল */
+/* প্রশ্ন এডিটর টেবিল ও কাটা/জোড়া ঘর */
 .question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.6;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
 .question-editor table.q-custom-grid{border-collapse:collapse;margin:10px 0;background:#fff;max-width:100%!important;border:1.5px solid #222;table-layout:fixed}
 .question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{border:1.5px solid #222;padding:5px 7px;min-width:24px;vertical-align:middle;word-break:break-word;overflow-wrap:break-word;cursor:text;position:relative;background:#fff}
@@ -203,7 +209,7 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important}
 
-  /* প্রশ্ন এডিটরের টেবিল ও মার্জ ঘর হুবহু প্রিন্টে ধরে রাখার নিয়ম */
+  /* প্রশ্ন এডিটরের টেবিল, কাটা ও জোড়া ঘর হুবহু প্রিন্টে ধরে রাখার নিয়ম */
   .question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important}
   .question-editor table.q-custom-grid,.question-editor table{border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;break-inside:avoid!important;page-break-inside:avoid!important}
   .question-editor table.q-custom-grid tr,.question-editor table tr{break-inside:avoid!important;page-break-inside:avoid!important}
@@ -215,12 +221,16 @@ textarea{resize:none}
   .card{border:none!important;padding:0!important;margin:0 0 4px 0!important;width:100%!important;background:transparent!important}
   .sheet-wrap{overflow:visible!important;border:none!important;width:100%!important;margin:0!important}
 
+  /* ক্লাস ভিত্তিক ফলাফল প্রিন্টে ঘোরানো হেডার ও অপরিবর্তিত নম্বর ঘর */
   .class-result-sheet .sheet,.class-result-sheet .sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #222!important}
   .class-result-sheet .sheet th,.class-result-sheet .sheet td{height:auto!important;min-height:18px!important;padding:2.5px 2px!important;font-size:8.5px!important;line-height:1.22!important;border:1px solid #222!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+  .class-result-sheet th.result-sub-header-th{height:110px!important;vertical-align:bottom!important;padding:4px 1px!important}
+  .class-result-sheet .result-rotated-wrap{height:102px!important}
+  .class-result-sheet .result-rotated-text{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font-size:8.5px!important;line-height:1.12!important;max-height:98px!important;max-width:38px!important}
   .class-result-sheet .sheet input{min-height:14px!important;height:14px!important;padding:0 1px!important;font-size:8.5px!important;border:none!important;background:transparent!important}
-  .class-result-mark-dist{margin-top:8px!important;max-width:320px!important}
-  .class-result-mark-dist .grade-scale-table{font-size:9px!important}
-  .class-result-mark-dist .grade-scale-table th,.class-result-mark-dist .grade-scale-table td{padding:2px 5px!important}
+  .class-result-sheet .class-result-mark-dist{margin-top:8px!important;max-width:320px!important}
+  .class-result-sheet .class-result-mark-dist .grade-scale-table{font-size:9px!important}
+  .class-result-sheet .class-result-mark-dist .grade-scale-table th,.class-result-sheet .class-result-mark-dist .grade-scale-table td{padding:2px 5px!important}
 
   .sheet,.sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
   .sheet th,.sheet td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
@@ -249,7 +259,6 @@ textarea{resize:none}
   .pr-subj-table th,.pr-subj-table td{padding:2.5px 5px!important;font-size:10.5px!important;line-height:1.15!important}
   .admit-ref-signatures{margin-top:30px!important;padding:0 8px 2px!important;font-size:11px!important}
 
-  /* একক প্রবেশপত্র: প্রিন্টেও এক লাইনে মাদ্রাসার নাম, নিচে ঠিকানা ও বড়-হালকা শ্রেণী, রঙিন ব্যাকগ্রাউন্ডে প্রবেশপত্র */
   .single-admit-stage{display:flex!important;justify-content:center!important;margin:0 auto!important;width:100%!important}
   .single-admit-stage .admit-mini-card{width:112mm!important;max-width:112mm!important;min-height:0!important;margin:0 auto!important;padding:12px 14px 12px!important;border:2px solid #b58d28!important}
   .single-admit-stage .mini-logo{width:34px!important;height:34px!important}
@@ -265,7 +274,6 @@ textarea{resize:none}
   .single-admit-stage .mini-sigs{gap:16px!important;font-size:7.5px!important;margin-top:18px!important;padding:0 6px!important}
   .single-admit-stage .mini-foot-note{font-size:7px!important;margin-top:12px!important}
 
-  /* একসঙ্গে ৪টি প্রবেশপত্র: 2x2 গ্রিড */
   .multi-admit-pages{display:block!important;margin:0!important;width:100%!important}
   .admit-a4-page{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin-bottom:8px!important;page-break-after:always!important;break-after:page!important;overflow:visible!important}
   .admit-a4-page:last-child{page-break-after:auto!important;break-after:auto!important;margin-bottom:0!important}
@@ -289,7 +297,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.0)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.2)</p>
 </header>
 
 <main>
@@ -347,9 +355,11 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.0';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v60';
+const APP_VERSION = '6.2';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v62';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v61',
+  'madrasa_multi_user_profiles_v60',
   'madrasa_multi_user_profiles_v59',
   'madrasa_multi_user_profiles_v58',
   'madrasa_multi_user_profiles_v57',
@@ -379,7 +389,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v60';
+const IDB_NAME = 'MadrasaMediaDB_v62';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -1634,7 +1644,7 @@ function renderSheetContent(type, title, cls) {
           ${subNames.map((_, sIdx) => {
             const cellVal = sVals[sIdx] || '';
             const failCls = isSubjectFailedMark(cellVal) ? 'fail-cell' : '';
-            return `<td id="res_cell_${i}_${sIdx}" class="${failCls}"><input type="text" inputmode="numeric" class="num-en center" value="${esc(cellVal)}" oninput="handleEnDigitsInput(this,v=>updateResultSubjectMark('${qCls}',${i},${sIdx},v))"></td>`;
+            return `<td id="res_cell_${i}_${sIdx}" class="result-mark-col ${failCls}"><input type="text" inputmode="numeric" class="num-en center" value="${esc(cellVal)}" oninput="handleEnDigitsInput(this,v=>updateResultSubjectMark('${qCls}',${i},${sIdx},v))"></td>`;
           }).join('')}
           <td class="center num-en" style="font-weight:700" id="res_row_tot_${i}">${rSumText}</td>
           <td class="center num-en" style="font-weight:700" id="res_row_avg_${i}">${rAvgText}</td>
@@ -1654,12 +1664,29 @@ function renderSheetContent(type, title, cls) {
           <button type="button" class="action" onclick="addResultSubjectColumn('${qTitle}','${qCls}')">➕ বিষয় যোগ করুন</button>
           <button type="button" class="action" onclick="removeResultSubjectColumn('${qTitle}','${qCls}')">➖ বিষয় কমান</button>
         </div>
+        <div class="card no-print" style="margin-bottom:8px">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px">বিষয় / কিতাবের নাম লিখুন বা পরিবর্তন করুন (সাথে সাথে টেবিলে আপডেট হবে):</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${subNames.map((sName, sIdx) => `
+              <div class="q-meta-pair">
+                <label>বিষয় ${toBnDigits(sIdx + 1)}:</label>
+                <input value="${esc(sName)}" oninput="updateResultSubjectHeader(${sIdx},this.value)" style="max-width:160px;text-align:left">
+              </div>
+            `).join('')}
+          </div>
+        </div>
         <div class="sheet-wrap">
           <table class="sheet wide-sheet">
             <thead>
               <tr>
                 <th style="width:36px">ক্রমিক</th><th style="width:60px">দাখিলা</th><th style="width:110px">নাম</th>
-                ${subNames.map((sName, sIdx) => `<th style="width:52px"><input value="${esc(sName)}" style="font-weight:700;text-align:center" oninput="updateResultSubjectHeader(${sIdx},this.value)"></th>`).join('')}
+                ${subNames.map((sName, sIdx) => `
+                  <th class="result-sub-header-th">
+                    <div class="result-rotated-wrap">
+                      <span class="result-rotated-text" id="res_sub_rot_${sIdx}">${esc(sName)}</span>
+                    </div>
+                  </th>
+                `).join('')}
                 <th style="width:52px">মোট</th><th style="width:52px">গড়</th><th style="width:78px">মেধার স্তর</th>
               </tr>
             </thead>
@@ -1681,6 +1708,8 @@ function updateResultSubjectHeader(sIdx, val) {
   if (!appData.sheets.result) return;
   if (!Array.isArray(appData.sheets.result.subjectNames)) appData.sheets.result.subjectNames = [];
   appData.sheets.result.subjectNames[sIdx] = val;
+  const rotEl = document.getElementById(`res_sub_rot_${sIdx}`);
+  if (rotEl) rotEl.textContent = val;
   saveData();
 }
 
@@ -2740,7 +2769,7 @@ function addBulkFourSlot() {
   openBulkFourAdmit();
 }
 
-/* ---------------- প্রশ্নপত্র তৈরি ও মার্জ ঘর ---------------- */
+/* ---------------- প্রশ্নপত্র তৈরি ও কাটা/জোড়া ঘর ---------------- */
 function openQuestion() {
   showScreen('content');
   const q = appData.question;

@@ -160,10 +160,47 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-grid-btn-wrap button{padding:5px 7px;font-size:12px;border:1px solid #777;background:#fff;border-radius:2px;cursor:pointer;font-weight:600;line-height:1.2;max-width:100%}
 .q-grid-btn-wrap button:hover{background:#f0f0f0}
 
-/* প্রশ্ন এডিটর টেবিল ও কাটা/জোড়া ঘর */
-.question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.6;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
-.question-editor table.q-custom-grid,.question-editor table{border-collapse:collapse;margin:10px 0;background:#fff;max-width:100%;border:1.5px solid #000}
-.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th,.question-editor table td,.question-editor table th{border:1.5px solid #000;padding:5px 7px;min-width:24px;vertical-align:middle;word-break:break-word;overflow-wrap:break-word;cursor:text;position:relative;background:#fff;color:#000}
+/* প্রশ্ন এডিটর টেবিল ও ঘর: মাঝখান থেকে শুরু, পূর্ণ হলে দ্বিতীয় লাইনে, অন্য ঘর ছোট-বড় হবে না */
+.question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.4;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
+.question-editor table.q-custom-grid,
+.question-editor table,
+#questionPrintableArea table.q-custom-grid,
+#questionPrintableArea table{
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:10px 0;
+  background:#fff;
+  max-width:100%;
+  border:1.5px solid #000;
+}
+.question-editor table.q-custom-grid tr,
+.question-editor table tr,
+#questionPrintableArea table.q-custom-grid tr,
+#questionPrintableArea table tr{
+  height:var(--q-row-h, 50px);
+}
+.question-editor table.q-custom-grid td,
+.question-editor table.q-custom-grid th,
+.question-editor table td,
+.question-editor table th,
+#questionPrintableArea table.q-custom-grid td,
+#questionPrintableArea table.q-custom-grid th,
+#questionPrintableArea table td,
+#questionPrintableArea table th{
+  border:1.5px solid #000;
+  padding:4px 6px;
+  text-align:center;
+  vertical-align:middle;
+  white-space:normal;
+  word-break:break-word;
+  overflow-wrap:break-word;
+  overflow:hidden;
+  cursor:text;
+  position:relative;
+  background:#fff;
+  color:#000;
+  line-height:1.25;
+}
 .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{outline:2px solid #0d47a1!important;outline-offset:-2px;background:#fff!important}
 
 .dakhila-suggest-box{position:absolute;top:100%;left:0;min-width:210px;max-width:280px;background:#fff;border:1px solid #14543f;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,0.18);z-index:999;max-height:180px;overflow:auto}
@@ -212,12 +249,53 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important;border:none!important}
 
-  #questionPrintableArea,#questionPrintableArea > div,.question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important;position:static!important;z-index:auto!important}
-  #questionPrintableArea table,.question-editor table,#questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important;position:static!important}
-  #questionPrintableArea tbody,.question-editor tbody{display:table-row-group!important;visibility:visible!important}
-  #questionPrintableArea tr,.question-editor tr{display:table-row!important;visibility:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  #questionPrintableArea td,#questionPrintableArea th,.question-editor td,.question-editor th{display:table-cell!important;border:1.5px solid #000!important;border-top:1.5px solid #000!important;border-right:1.5px solid #000!important;border-bottom:1.5px solid #000!important;border-left:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important;opacity:1!important;position:static!important}
-  .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#fff!important;outline:none!important}
+  /* প্রশ্ন প্রিন্টে ঘরগুলো অবশ্যই দেখা যাবে ও মাঝখান থেকে লেখা শুরু হবে */
+  #questionPrintableArea,#questionPrintableArea > div,.question-editor{
+    border:none!important;
+    padding:4px 0!important;
+    min-height:auto!important;
+    height:auto!important;
+    margin-top:4px!important;
+    text-align:left!important;
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+    font-size:14px!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #questionPrintableArea table,.question-editor table,#questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+    border:1.5px solid #000000!important;
+    max-width:100%!important;
+    background:#ffffff!important;
+    margin:8px 0!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #questionPrintableArea tr,.question-editor tr{
+    visibility:visible!important;
+    opacity:1!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  #questionPrintableArea td,#questionPrintableArea th,.question-editor td,.question-editor th{
+    border:1.5px solid #000000!important;
+    background:#ffffff!important;
+    color:#000000!important;
+    padding:4px 6px!important;
+    text-align:center!important;
+    vertical-align:middle!important;
+    white-space:normal!important;
+    word-break:break-word!important;
+    overflow-wrap:break-word!important;
+    overflow:hidden!important;
+    line-height:1.25!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#ffffff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
   .inst-header-logo{max-height:34px!important;max-width:34px!important;flex-shrink:0!important}
@@ -2867,28 +2945,42 @@ function openQuestion() {
 function syncMergedCellVisuals() {
   const ed = document.getElementById('questionEditor');
   if (!ed) return;
+  const fallbackH = Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || (appData?.question?.gridHeight) || '50'), 10) || 50);
+
   ed.querySelectorAll('table').forEach(tbl => {
+    const rowH = parseFloat(tbl.dataset.cellHeight) || fallbackH;
+    tbl.style.setProperty('--q-row-h', rowH + 'px');
     tbl.classList.add('q-custom-grid');
     tbl.setAttribute('border', '1');
     tbl.setAttribute('cellspacing', '0');
-    tbl.setAttribute('cellpadding', '5');
+    tbl.setAttribute('cellpadding', '4');
+    tbl.style.tableLayout = 'fixed';
     tbl.style.borderCollapse = 'collapse';
     tbl.style.border = '1.5px solid #000';
     tbl.style.background = '#fff';
-    tbl.style.display = 'table';
-  });
-  ed.querySelectorAll('tr').forEach(tr => {
-    tr.style.display = 'table-row';
-  });
-  ed.querySelectorAll('td, th').forEach(cell => {
-    cell.style.display = 'table-cell';
-    cell.style.background = '#fff';
-    cell.style.color = '#000';
-    cell.style.border = '1.5px solid #000';
-    cell.style.borderTop = '1.5px solid #000';
-    cell.style.borderRight = '1.5px solid #000';
-    cell.style.borderBottom = '1.5px solid #000';
-    cell.style.borderLeft = '1.5px solid #000';
+
+    tbl.querySelectorAll('tr').forEach(tr => {
+      tr.style.height = rowH + 'px';
+    });
+
+    tbl.querySelectorAll('td, th').forEach(cell => {
+      const rs = cell.rowSpan || 1;
+      cell.style.background = '#fff';
+      cell.style.color = '#000';
+      cell.style.textAlign = 'center';
+      cell.style.verticalAlign = 'middle';
+      cell.style.whiteSpace = 'normal';
+      cell.style.wordBreak = 'break-word';
+      cell.style.overflowWrap = 'break-word';
+      cell.style.overflow = 'hidden';
+      cell.style.lineHeight = '1.25';
+      cell.style.height = (rowH * rs) + 'px';
+      cell.style.border = '1.5px solid #000';
+      cell.style.borderTop = '1.5px solid #000';
+      cell.style.borderRight = '1.5px solid #000';
+      cell.style.borderBottom = '1.5px solid #000';
+      cell.style.borderLeft = '1.5px solid #000';
+    });
   });
 }
 
@@ -2936,22 +3028,31 @@ function insertQuestionGridBox() {
 
   const tbl = document.createElement('table');
   tbl.className = 'q-custom-grid';
+  tbl.dataset.cellHeight = String(cellH);
   tbl.setAttribute('border', '1');
   tbl.setAttribute('cellspacing', '0');
-  tbl.setAttribute('cellpadding', '5');
+  tbl.setAttribute('cellpadding', '4');
   tbl.style.width = widthPct + '%';
   tbl.style.maxWidth = '100%';
+  tbl.style.tableLayout = 'fixed';
   tbl.style.borderCollapse = 'collapse';
   tbl.style.border = '1.5px solid #000';
   const tbody = document.createElement('tbody');
   for (let r = 0; r < rowsCount; r++) {
     const tr = document.createElement('tr');
+    tr.style.height = cellH + 'px';
     for (let c = 0; c < colsCount; c++) {
       const td = document.createElement('td');
       td.style.height = cellH + 'px';
+      td.style.textAlign = 'center';
+      td.style.verticalAlign = 'middle';
+      td.style.whiteSpace = 'normal';
+      td.style.wordBreak = 'break-word';
+      td.style.overflowWrap = 'break-word';
+      td.style.overflow = 'hidden';
       td.style.border = '1.5px solid #000';
       td.style.background = '#fff';
-      td.innerHTML = '&nbsp;';
+      td.innerHTML = '<br>';
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -3019,14 +3120,21 @@ function addQuestionTableRow() {
   let colCount = 0;
   for (const c of tbl.rows[0]?.cells || []) colCount += (c.colSpan || 1);
   colCount = Math.max(1, colCount);
-  const cellH = Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
+  const cellH = parseFloat(tbl.dataset.cellHeight) || Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
   const tr = tbl.insertRow(-1);
+  tr.style.height = cellH + 'px';
   for (let i = 0; i < colCount; i++) {
     const td = tr.insertCell(-1);
     td.style.height = cellH + 'px';
+    td.style.textAlign = 'center';
+    td.style.verticalAlign = 'middle';
+    td.style.whiteSpace = 'normal';
+    td.style.wordBreak = 'break-word';
+    td.style.overflowWrap = 'break-word';
+    td.style.overflow = 'hidden';
     td.style.border = '1.5px solid #000';
     td.style.background = '#fff';
-    td.innerHTML = '&nbsp;';
+    td.innerHTML = '<br>';
   }
   syncMergedCellVisuals();
   saveQuestionBody();
@@ -3043,13 +3151,19 @@ function addQuestionTableCol() {
   const tbl = getActiveQuestionTable();
   if (!tbl) return;
   tbl.classList.add('q-custom-grid');
-  const cellH = Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
+  const cellH = parseFloat(tbl.dataset.cellHeight) || Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
   for (let i = 0; i < tbl.rows.length; i++) {
     const td = tbl.rows[i].insertCell(-1);
     td.style.height = cellH + 'px';
+    td.style.textAlign = 'center';
+    td.style.verticalAlign = 'middle';
+    td.style.whiteSpace = 'normal';
+    td.style.wordBreak = 'break-word';
+    td.style.overflowWrap = 'break-word';
+    td.style.overflow = 'hidden';
     td.style.border = '1.5px solid #000';
     td.style.background = '#fff';
-    td.innerHTML = '&nbsp;';
+    td.innerHTML = '<br>';
   }
   syncMergedCellVisuals();
   saveQuestionBody();
@@ -3135,7 +3249,7 @@ function mergeSelectedQuestionCells() {
 
   const baseH = (anchorCell.innerHTML || '').replace(/<br\s*\/?>|&nbsp;/gi, '').trim();
   const combined = [baseH, ...mergedTexts].filter(Boolean).join(' ');
-  anchorCell.innerHTML = combined || '&nbsp;';
+  anchorCell.innerHTML = combined || '<br>';
 
   syncMergedCellVisuals();
   clearSelectedQuestionCells();
@@ -3170,7 +3284,7 @@ function unmergeSelectedQuestionCell() {
       newTd.style.height = cellH + 'px';
       newTd.style.background = '#fff';
       newTd.style.border = '1.5px solid #000';
-      newTd.innerHTML = '&nbsp;';
+      newTd.innerHTML = '<br>';
       tr.insertBefore(newTd, insertAfter);
     }
   }
@@ -3197,7 +3311,8 @@ function saveQuestionBody() {
       tbl.classList.add('q-custom-grid');
       tbl.setAttribute('border', '1');
       tbl.setAttribute('cellspacing', '0');
-      tbl.setAttribute('cellpadding', '5');
+      tbl.setAttribute('cellpadding', '4');
+      tbl.style.tableLayout = 'fixed';
       tbl.style.borderCollapse = 'collapse';
       tbl.style.border = '1.5px solid #000';
       tbl.style.background = '#fff';
@@ -3206,6 +3321,12 @@ function saveQuestionBody() {
       cell.style.border = '1.5px solid #000';
       cell.style.background = '#fff';
       cell.style.color = '#000';
+      cell.style.textAlign = 'center';
+      cell.style.verticalAlign = 'middle';
+      cell.style.whiteSpace = 'normal';
+      cell.style.wordBreak = 'break-word';
+      cell.style.overflowWrap = 'break-word';
+      cell.style.overflow = 'hidden';
     });
     appData.question.bodyHtml = clone.innerHTML;
     saveData();

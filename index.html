@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.2</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.3</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -50,11 +50,13 @@ h2{font-size:19px;margin:6px 0 8px}
 .logo-box{margin:8px 0}
 .logo-box img{max-width:100px;max-height:100px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
 
-/* ক্লাস ভিত্তিক ফলাফল: ঘোরানো সাবজেক্ট হেডার (২-৩ লাইন সাপোর্ট) ও অপরিবর্তিত নম্বর ঘর */
+/* ক্লাস ভিত্তিক ফলাফল: ঘোরানো সাবজেক্ট হেডার ও অপরিবর্তিত নম্বর ঘর */
 .result-sub-header-th{width:54px;min-width:54px;max-width:54px;height:138px;vertical-align:bottom!important;padding:6px 2px!important;background:#eceff4!important}
 .result-rotated-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:126px;overflow:hidden}
 .result-rotated-text{writing-mode:vertical-rl;transform:rotate(180deg);white-space:normal;word-break:break-word;overflow-wrap:break-word;line-height:1.15;max-height:120px;max-width:48px;font-size:11.5px;font-weight:800;color:#111;text-align:center}
 .result-mark-col{width:54px;min-width:54px;max-width:54px}
+.class-result-top-bar{display:flex;justify-content:flex-start;align-items:flex-start;margin-bottom:8px}
+.class-result-mark-dist{width:100%;max-width:300px}
 
 /* জলছাপ ও লোগো লেয়ার */
 .watermark-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1}
@@ -160,7 +162,7 @@ h2{font-size:19px;margin:6px 0 8px}
 
 /* প্রশ্ন এডিটর টেবিল ও কাটা/জোড়া ঘর */
 .question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.6;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
-.question-editor table.q-custom-grid{border-collapse:collapse;margin:10px 0;background:#fff;max-width:100%!important;border:1.5px solid #222;table-layout:fixed}
+.question-editor table.q-custom-grid{border-collapse:collapse;margin:10px 0;background:#fff;max-width:100%;border:1.5px solid #222}
 .question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{border:1.5px solid #222;padding:5px 7px;min-width:24px;vertical-align:middle;word-break:break-word;overflow-wrap:break-word;cursor:text;position:relative;background:#fff}
 .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{outline:2px solid #0d47a1!important;outline-offset:-2px;background:#fff!important}
 
@@ -209,11 +211,12 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important}
 
-  /* প্রশ্ন এডিটরের টেবিল, কাটা ও জোড়া ঘর হুবহু প্রিন্টে ধরে রাখার নিয়ম */
-  .question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important}
-  .question-editor table.q-custom-grid,.question-editor table{border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  .question-editor table.q-custom-grid tr,.question-editor table tr{break-inside:avoid!important;page-break-inside:avoid!important}
-  .question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th,.question-editor table td,.question-editor table th{border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important}
+  /* প্রশ্ন এডিটরের টেবিল, কাটা ও জোড়া ঘর প্রিন্টে স্পষ্টভাবে দেখানোর নিয়ম */
+  .question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important}
+  .question-editor table,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;width:100%!important;table-layout:auto!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .question-editor thead,.question-editor tbody{display:table-row-group!important}
+  .question-editor tr{display:table-row!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .question-editor td,.question-editor th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important}
   .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#fff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
@@ -221,16 +224,17 @@ textarea{resize:none}
   .card{border:none!important;padding:0!important;margin:0 0 4px 0!important;width:100%!important;background:transparent!important}
   .sheet-wrap{overflow:visible!important;border:none!important;width:100%!important;margin:0!important}
 
-  /* ক্লাস ভিত্তিক ফলাফল প্রিন্টে ঘোরানো হেডার ও অপরিবর্তিত নম্বর ঘর */
+  /* ক্লাস ভিত্তিক ফলাফল প্রিন্টে মার্ক বণ্টন ওপরে এবং ঘোরানো হেডার */
+  .class-result-top-bar{display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;margin-bottom:6px!important}
+  .class-result-mark-dist{max-width:250px!important;margin-top:0!important}
+  .class-result-mark-dist .grade-scale-table{font-size:8.5px!important}
+  .class-result-mark-dist .grade-scale-table th,.class-result-mark-dist .grade-scale-table td{padding:1.5px 4px!important}
   .class-result-sheet .sheet,.class-result-sheet .sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #222!important}
   .class-result-sheet .sheet th,.class-result-sheet .sheet td{height:auto!important;min-height:18px!important;padding:2.5px 2px!important;font-size:8.5px!important;line-height:1.22!important;border:1px solid #222!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
   .class-result-sheet th.result-sub-header-th{height:110px!important;vertical-align:bottom!important;padding:4px 1px!important}
   .class-result-sheet .result-rotated-wrap{height:102px!important}
   .class-result-sheet .result-rotated-text{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font-size:8.5px!important;line-height:1.12!important;max-height:98px!important;max-width:38px!important}
   .class-result-sheet .sheet input{min-height:14px!important;height:14px!important;padding:0 1px!important;font-size:8.5px!important;border:none!important;background:transparent!important}
-  .class-result-sheet .class-result-mark-dist{margin-top:8px!important;max-width:320px!important}
-  .class-result-sheet .class-result-mark-dist .grade-scale-table{font-size:9px!important}
-  .class-result-sheet .class-result-mark-dist .grade-scale-table th,.class-result-sheet .class-result-mark-dist .grade-scale-table td{padding:2px 5px!important}
 
   .sheet,.sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
   .sheet th,.sheet td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
@@ -297,7 +301,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.2)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.3)</p>
 </header>
 
 <main>
@@ -355,9 +359,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.2';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v62';
+const APP_VERSION = '6.3';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v63';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v62',
   'madrasa_multi_user_profiles_v61',
   'madrasa_multi_user_profiles_v60',
   'madrasa_multi_user_profiles_v59',
@@ -389,7 +394,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v62';
+const IDB_NAME = 'MadrasaMediaDB_v63';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -1098,6 +1103,7 @@ function triggerPrintAction() {
   hideAllDakhilaPopups();
   if (document.getElementById('questionEditor')) {
     saveQuestionBody();
+    syncMergedCellVisuals();
   }
   if (document.getElementById('bulkFourAdmitSheet')) {
     refreshBulkAdmitPreviewDom();
@@ -1664,6 +1670,14 @@ function renderSheetContent(type, title, cls) {
           <button type="button" class="action" onclick="addResultSubjectColumn('${qTitle}','${qCls}')">➕ বিষয় যোগ করুন</button>
           <button type="button" class="action" onclick="removeResultSubjectColumn('${qTitle}','${qCls}')">➖ বিষয় কমান</button>
         </div>
+
+        <div class="class-result-top-bar">
+          <div class="class-result-mark-dist">
+            <div style="font-weight:800;font-size:11px;margin-bottom:3px">মার্ক বণ্টন</div>
+            ${renderMarkDistributionTableHtml()}
+          </div>
+        </div>
+
         <div class="card no-print" style="margin-bottom:8px">
           <div style="font-weight:800;font-size:13px;margin-bottom:6px">বিষয় / কিতাবের নাম লিখুন বা পরিবর্তন করুন (সাথে সাথে টেবিলে আপডেট হবে):</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
@@ -1675,6 +1689,7 @@ function renderSheetContent(type, title, cls) {
             `).join('')}
           </div>
         </div>
+
         <div class="sheet-wrap">
           <table class="sheet wide-sheet">
             <thead>
@@ -1694,10 +1709,6 @@ function renderSheetContent(type, title, cls) {
               ${rowHtml}
             </tbody>
           </table>
-        </div>
-        <div class="class-result-mark-dist" style="margin-top:10px;max-width:340px">
-          <div style="font-weight:800;font-size:12.5px;margin-bottom:4px">মার্ক বণ্টন</div>
-          ${renderMarkDistributionTableHtml()}
         </div>
       </div>
     `;
@@ -2884,9 +2895,16 @@ function openQuestion() {
 function syncMergedCellVisuals() {
   const ed = document.getElementById('questionEditor');
   if (!ed) return;
-  ed.querySelectorAll('table.q-custom-grid td, table.q-custom-grid th, table td, table th').forEach(cell => {
+  ed.querySelectorAll('table').forEach(tbl => {
+    tbl.classList.add('q-custom-grid');
+    tbl.style.borderCollapse = 'collapse';
+    tbl.style.border = '1.5px solid #000';
+    tbl.style.background = '#fff';
+  });
+  ed.querySelectorAll('td, th').forEach(cell => {
     cell.style.background = '#fff';
-    cell.style.border = '1.5px solid #222';
+    cell.style.color = '#000';
+    cell.style.border = '1.5px solid #000';
   });
 }
 
@@ -2934,15 +2952,22 @@ function insertQuestionGridBox() {
 
   const tbl = document.createElement('table');
   tbl.className = 'q-custom-grid';
+  tbl.setAttribute('border', '1');
+  tbl.setAttribute('cellspacing', '0');
+  tbl.setAttribute('cellpadding', '5');
   tbl.style.width = widthPct + '%';
   tbl.style.maxWidth = '100%';
+  tbl.style.borderCollapse = 'collapse';
+  tbl.style.border = '1.5px solid #000';
   const tbody = document.createElement('tbody');
   for (let r = 0; r < rowsCount; r++) {
     const tr = document.createElement('tr');
     for (let c = 0; c < colsCount; c++) {
       const td = document.createElement('td');
       td.style.height = cellH + 'px';
-      td.innerHTML = '<br>';
+      td.style.border = '1.5px solid #000';
+      td.style.background = '#fff';
+      td.innerHTML = '&nbsp;';
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -3014,7 +3039,9 @@ function addQuestionTableRow() {
   for (let i = 0; i < colCount; i++) {
     const td = tr.insertCell(-1);
     td.style.height = cellH + 'px';
-    td.innerHTML = '<br>';
+    td.style.border = '1.5px solid #000';
+    td.style.background = '#fff';
+    td.innerHTML = '&nbsp;';
   }
   saveQuestionBody();
 }
@@ -3034,7 +3061,9 @@ function addQuestionTableCol() {
   for (let i = 0; i < tbl.rows.length; i++) {
     const td = tbl.rows[i].insertCell(-1);
     td.style.height = cellH + 'px';
-    td.innerHTML = '<br>';
+    td.style.border = '1.5px solid #000';
+    td.style.background = '#fff';
+    td.innerHTML = '&nbsp;';
   }
   saveQuestionBody();
 }
@@ -3103,7 +3132,7 @@ function mergeSelectedQuestionCells() {
         anchorCell = cell;
       } else if (cell !== anchorCell && !toRemove.includes(cell)) {
         toRemove.push(cell);
-        const h = (cell.innerHTML || '').replace(/<br\s*\/?>/gi, '').trim();
+        const h = (cell.innerHTML || '').replace(/<br\s*\/?>|&nbsp;/gi, '').trim();
         if (h) mergedTexts.push(h);
       }
     }
@@ -3115,10 +3144,11 @@ function mergeSelectedQuestionCells() {
   anchorCell.colSpan = (maxC - minC + 1);
   anchorCell.rowSpan = (maxR - minR + 1);
   anchorCell.style.background = '#fff';
+  anchorCell.style.border = '1.5px solid #000';
 
-  const baseH = (anchorCell.innerHTML || '').replace(/<br\s*\/?>/gi, '').trim();
+  const baseH = (anchorCell.innerHTML || '').replace(/<br\s*\/?>|&nbsp;/gi, '').trim();
   const combined = [baseH, ...mergedTexts].filter(Boolean).join(' ');
-  anchorCell.innerHTML = combined || '<br>';
+  anchorCell.innerHTML = combined || '&nbsp;';
 
   syncMergedCellVisuals();
   clearSelectedQuestionCells();
@@ -3140,6 +3170,7 @@ function unmergeSelectedQuestionCell() {
   cell.colSpan = 1;
   cell.rowSpan = 1;
   cell.style.background = '#fff';
+  cell.style.border = '1.5px solid #000';
 
   const rowIdx = cell.closest('tr').rowIndex;
   for (let r = rowIdx; r < rowIdx + rs; r++) {
@@ -3151,7 +3182,8 @@ function unmergeSelectedQuestionCell() {
       const newTd = document.createElement('td');
       newTd.style.height = cellH + 'px';
       newTd.style.background = '#fff';
-      newTd.innerHTML = '<br>';
+      newTd.style.border = '1.5px solid #000';
+      newTd.innerHTML = '&nbsp;';
       tr.insertBefore(newTd, insertAfter);
     }
   }

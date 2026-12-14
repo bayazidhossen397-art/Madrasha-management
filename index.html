@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.5</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.6</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -212,11 +212,11 @@ textarea{resize:none}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important}
 
   /* প্রশ্ন এডিটরের টেবিল, কাটা ও জোড়া ঘর প্রিন্টে পরিপূর্ণ ৪-পাশের বর্ডারসহ দেখানোর নিয়ম */
-  .question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important}
-  .question-editor table,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;width:100%!important;table-layout:auto!important;background:#fff!important;margin:8px 0!important}
-  .question-editor thead,.question-editor tbody{display:table-row-group!important}
-  .question-editor tr{display:table-row!important}
-  .question-editor td,.question-editor th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important}
+  #questionPrintableArea,.question-editor{border:none!important;padding:4px 0!important;min-height:auto!important;margin-top:4px!important;text-align:left!important;width:100%!important;max-width:100%!important;overflow:visible!important;font-size:14px!important;display:block!important;height:auto!important}
+  #questionPrintableArea table,#questionPrintableArea table.q-custom-grid,.question-editor table,.question-editor table.q-custom-grid{display:table!important;border-collapse:collapse!important;border:1.5px solid #000!important;max-width:100%!important;width:100%!important;table-layout:fixed!important;background:#fff!important;margin:8px 0!important;visibility:visible!important;opacity:1!important}
+  #questionPrintableArea thead,#questionPrintableArea tbody,.question-editor thead,.question-editor tbody{display:table-row-group!important;visibility:visible!important}
+  #questionPrintableArea tr,.question-editor tr{display:table-row!important;visibility:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #questionPrintableArea td,#questionPrintableArea th,#questionPrintableArea table.q-custom-grid td,#questionPrintableArea table.q-custom-grid th,.question-editor td,.question-editor th,.question-editor table.q-custom-grid td,.question-editor table.q-custom-grid th{display:table-cell!important;border-top:1.5px solid #000!important;border-right:1.5px solid #000!important;border-bottom:1.5px solid #000!important;border-left:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:5px 7px!important;vertical-align:middle!important;word-break:break-word!important;overflow-wrap:break-word!important;visibility:visible!important;opacity:1!important}
   .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#fff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
@@ -301,7 +301,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.5)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.6)</p>
 </header>
 
 <main>
@@ -359,9 +359,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.5';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v65';
+const APP_VERSION = '6.6';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v66';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v65',
   'madrasa_multi_user_profiles_v64',
   'madrasa_multi_user_profiles_v63',
   'madrasa_multi_user_profiles_v62',
@@ -396,7 +397,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v65';
+const IDB_NAME = 'MadrasaMediaDB_v66';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -473,11 +474,11 @@ function optimizeUploadedImage(file, maxDim, quality) {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         try {
-          const compressed = canvas.toDataURL('image/png');
-          if (compressed.length > 600000) {
-            resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
+          const pngUrl = canvas.toDataURL('image/png');
+          if (pngUrl.length <= 900000) {
+            resolve(pngUrl);
           } else {
-            resolve(compressed);
+            resolve(canvas.toDataURL('image/jpeg', quality || 0.82));
           }
         } catch (err) {
           resolve(rawDataUrl);
@@ -724,6 +725,9 @@ function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
   const merged = Object.assign(base, parsed || {}, {
     institutionName: typeof parsed?.institutionName === 'string' ? parsed.institutionName : base.institutionName,
     institutionAddress: typeof parsed?.institutionAddress === 'string' ? parsed.institutionAddress : base.institutionAddress,
+    logoData: typeof parsed?.logoData === 'string' ? parsed.logoData : '',
+    watermarkData: typeof parsed?.watermarkData === 'string' ? parsed.watermarkData : '',
+    watermarkOpacity: typeof parsed?.watermarkOpacity === 'number' ? parsed.watermarkOpacity : (parseFloat(parsed?.watermarkOpacity) || 0.12),
     customClasses: cleanedCustomClasses,
     studentsByClass: parsed?.studentsByClass || {},
     sheets: parsed?.sheets || {},
@@ -816,7 +820,10 @@ async function restoreMediaFromIDBOnStart() {
     saveMediaToIDB(pid, 'watermark', appData.watermarkData);
   }
   if (changed) {
-    persistMultiStore();
+    multiStore.profiles[pid] = appData;
+    try {
+      localStorage.setItem(MULTI_STORE_KEY, JSON.stringify(multiStore));
+    } catch (e) {}
     renderHomeFields();
     refreshBulkAdmitPreviewDom();
   }
@@ -920,7 +927,8 @@ function saveHomeSettingsNow() {
   if (a) appData.institutionAddress = a.value;
   if (r) appData.watermarkOpacity = parseFloat(r.value);
   saveData();
-  alert('মাদ্রাসার তথ্য সেভ হয়েছে।');
+  renderHomeFields();
+  alert('মাদ্রাসার তথ্য, লোগো ও জলছাপ সেভ হয়েছে।');
 }
 
 function getAllClasses() {
@@ -1008,11 +1016,15 @@ function renderHomeFields() {
   const r = document.getElementById('wmOpacityRange');
   if (n && document.activeElement !== n) n.value = appData.institutionName || '';
   if (a && document.activeElement !== a) a.value = appData.institutionAddress || '';
-  if (r) r.value = appData.watermarkOpacity ?? 0.12;
+  if (r && document.activeElement !== r) r.value = appData.watermarkOpacity ?? 0.12;
   const logoBox = document.getElementById('logoPreviewBox');
-  if (logoBox) logoBox.innerHTML = appData.logoData ? `<img src="${appData.logoData}" alt="লোগো">` : '';
+  if (logoBox) {
+    logoBox.innerHTML = appData.logoData ? `<img src="${appData.logoData}" alt="লোগো">` : '<div class="sub">কোনো লোগো যুক্ত করা হয়নি</div>';
+  }
   const wmBox = document.getElementById('wmPreviewBox');
-  if (wmBox) wmBox.innerHTML = appData.watermarkData ? `<img src="${appData.watermarkData}" alt="জলছাপ">` : '';
+  if (wmBox) {
+    wmBox.innerHTML = appData.watermarkData ? `<img src="${appData.watermarkData}" alt="জলছাপ">` : '<div class="sub">কোনো জলছাপ ছবি যুক্ত করা হয়নি</div>';
+  }
 }
 
 async function handleLogoUpload(input) {
@@ -1020,14 +1032,14 @@ async function handleLogoUpload(input) {
   if (!file) return;
   const optImg = await optimizeUploadedImage(file, 360, 0.85);
   appData.logoData = optImg;
-  renderHomeFields();
   saveData();
+  renderHomeFields();
 }
 
 function removeLogo() {
   appData.logoData = '';
-  renderHomeFields();
   saveData();
+  renderHomeFields();
 }
 
 async function handleWatermarkUpload(input) {
@@ -1035,14 +1047,14 @@ async function handleWatermarkUpload(input) {
   if (!file) return;
   const optImg = await optimizeUploadedImage(file, 640, 0.8);
   appData.watermarkData = optImg;
-  renderHomeFields();
   saveData();
+  renderHomeFields();
 }
 
 function removeWatermark() {
   appData.watermarkData = '';
-  renderHomeFields();
   saveData();
+  renderHomeFields();
 }
 
 function renderWatermarkHtml() {
@@ -2899,14 +2911,26 @@ function syncMergedCellVisuals() {
   if (!ed) return;
   ed.querySelectorAll('table').forEach(tbl => {
     tbl.classList.add('q-custom-grid');
+    tbl.setAttribute('border', '1');
+    tbl.setAttribute('cellspacing', '0');
+    tbl.setAttribute('cellpadding', '5');
     tbl.style.borderCollapse = 'collapse';
     tbl.style.border = '1.5px solid #000';
     tbl.style.background = '#fff';
+    tbl.style.display = 'table';
+  });
+  ed.querySelectorAll('tr').forEach(tr => {
+    tr.style.display = 'table-row';
   });
   ed.querySelectorAll('td, th').forEach(cell => {
+    cell.style.display = 'table-cell';
     cell.style.background = '#fff';
     cell.style.color = '#000';
     cell.style.border = '1.5px solid #000';
+    cell.style.borderTop = '1.5px solid #000';
+    cell.style.borderRight = '1.5px solid #000';
+    cell.style.borderBottom = '1.5px solid #000';
+    cell.style.borderLeft = '1.5px solid #000';
   });
 }
 
@@ -2994,6 +3018,7 @@ function insertQuestionGridBox() {
   sel.removeAllRanges();
   sel.addRange(nextRng);
   savedEditorRange = nextRng.cloneRange();
+  syncMergedCellVisuals();
   saveQuestionBody();
 }
 
@@ -3045,6 +3070,7 @@ function addQuestionTableRow() {
     td.style.background = '#fff';
     td.innerHTML = '&nbsp;';
   }
+  syncMergedCellVisuals();
   saveQuestionBody();
 }
 
@@ -3067,6 +3093,7 @@ function addQuestionTableCol() {
     td.style.background = '#fff';
     td.innerHTML = '&nbsp;';
   }
+  syncMergedCellVisuals();
   saveQuestionBody();
 }
 
@@ -3207,6 +3234,20 @@ function saveQuestionBody() {
     clone.querySelectorAll('.q-selected-cell').forEach(el => {
       el.classList.remove('q-selected-cell');
       el.style.background = '#fff';
+    });
+    clone.querySelectorAll('table').forEach(tbl => {
+      tbl.classList.add('q-custom-grid');
+      tbl.setAttribute('border', '1');
+      tbl.setAttribute('cellspacing', '0');
+      tbl.setAttribute('cellpadding', '5');
+      tbl.style.borderCollapse = 'collapse';
+      tbl.style.border = '1.5px solid #000';
+      tbl.style.background = '#fff';
+    });
+    clone.querySelectorAll('td, th').forEach(cell => {
+      cell.style.border = '1.5px solid #000';
+      cell.style.background = '#fff';
+      cell.style.color = '#000';
     });
     appData.question.bodyHtml = clone.innerHTML;
     saveData();

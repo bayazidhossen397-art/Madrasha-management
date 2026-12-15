@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.16</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.17</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -57,14 +57,17 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-tool-row:last-child{margin-bottom:0}
 .q-tool-btn{padding:6px 10px;background:#fff;border:1px solid #444;border-radius:3px;font-size:13.5px;font-weight:700;cursor:pointer;color:#111;display:inline-flex;align-items:center;gap:4px}
 .q-tool-btn:hover{background:#eef6f2}
-.q-tool-btn.active-mode{background:#16a34a;color:#fff;border-color:#14532d}
+.q-tool-btn.active-mode{background:#16a34a!important;color:#fff!important;border-color:#14532d!important}
 .q-tool-select{padding:6px 8px;border:1px solid #444;border-radius:3px;font-size:13px;font-weight:700;background:#fff;color:#111}
 .q-grid-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .q-grid-cfg-item{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700}
 .q-grid-cfg-item input{width:76px;padding:5px 7px;border:1px solid #555;border-radius:3px;font-size:13.5px;font-weight:700;text-align:center}
 
 .q-paper-sheet{background:#fff;border:1.5px solid #222;border-radius:3px;padding:18px 20px;min-height:460px;position:relative}
-.q-editor-canvas{outline:none;min-height:360px;font-size:16px;line-height:1.55;color:#111}
+.q-paper-header{text-align:center;border-bottom:1.5px solid #222;padding-bottom:8px;margin-bottom:12px}
+.q-paper-inst-name{font-size:18px;font-weight:900;color:#0b2c59;line-height:1.25}
+.q-paper-inst-addr{font-size:13px;font-weight:700;color:#222;margin-top:2px;line-height:1.25}
+.q-editor-canvas{outline:none;min-height:340px;font-size:16px;line-height:1.55;color:#111}
 .q-editor-canvas p{margin:0 0 8px 0}
 .q-seg-left{display:inline-block;text-align:left;width:100%}
 .q-seg-center{display:inline-block;text-align:center;width:100%}
@@ -77,8 +80,8 @@ h2{font-size:19px;margin:6px 0 8px}
 
 .q-box-wrapper{display:block;margin:8px 0;position:relative}
 .q-box-table{border-collapse:collapse;table-layout:fixed;width:100%}
-.q-box-cell{border:1.5px solid #111;vertical-align:middle;padding:4px 6px;position:relative;overflow:hidden;background:#fff}
-.q-box-cell.q-cell-selected{background:#bbf7d0!important;outline:2px solid #15803d;outline-offset:-2px}
+.q-box-cell{border:1.5px solid #111;vertical-align:middle;padding:4px 6px;position:relative;overflow:hidden;background:#fff;touch-action:none}
+.q-box-cell.q-cell-selected{background:#bbf7d0!important;outline:2.5px solid #15803d;outline-offset:-2px}
 .q-cell-editor{
   display:flex;
   flex-direction:column;
@@ -307,7 +310,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.16)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.17)</p>
 </header>
 
 <main>
@@ -365,9 +368,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.16';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v616';
+const APP_VERSION = '6.17';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v617';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v616',
   'madrasa_multi_user_profiles_v615',
   'madrasa_multi_user_profiles_v614',
   'madrasa_multi_user_profiles_v613',
@@ -413,7 +417,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v616';
+const IDB_NAME = 'MadrasaMediaDB_v617';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 let currentActiveFileKey = '';
@@ -767,7 +771,7 @@ function initMultiStore() {
       if (parsedMulti && typeof parsedMulti.profiles === 'object' && Object.keys(parsedMulti.profiles).length > 0) {
         multiStore.activeProfileId = parsedMulti.activeProfileId || Object.keys(parsedMulti.profiles)[0];
         if (!multiStore.profiles[multiStore.activeProfileId]) {
-          multiStore.activeProfileId = Object.keys(parsedMulti.profiles)[0];
+          multiStore.profiles[multiStore.activeProfileId] = Object.keys(parsedMulti.profiles)[0];
         }
         for (const [pid, pObj] of Object.entries(parsedMulti.profiles)) {
           multiStore.profiles[pid] = hydrateProfileObject(pObj, pObj?.profileLabel || pid, false);
@@ -847,8 +851,16 @@ function saveData() {
   } catch (e) {}
 }
 
+function syncQuestionHeaderFromHome() {
+  const nameEl = document.getElementById('qPaperInstName');
+  const addrEl = document.getElementById('qPaperInstAddr');
+  if (nameEl) nameEl.textContent = appData.institutionName || '';
+  if (addrEl) addrEl.textContent = appData.institutionAddress || '';
+}
+
 function onHomeTextChange(field, val) {
   appData[field] = val;
+  syncQuestionHeaderFromHome();
   saveData();
 }
 
@@ -864,6 +876,7 @@ function saveHomeSettingsNow() {
   if (n) appData.institutionName = n.value;
   if (a) appData.institutionAddress = a.value;
   if (r) appData.watermarkOpacity = parseFloat(r.value);
+  syncQuestionHeaderFromHome();
   saveData();
   renderHomeFields();
   alert('মাদ্রাসার তথ্য, লোগো ও জলছাপ সেভ হয়েছে।');
@@ -963,6 +976,7 @@ function renderHomeFields() {
   if (wmBox) {
     wmBox.innerHTML = appData.watermarkData ? `<img src="${appData.watermarkData}" alt="জলছাপ">` : '<div class="sub">কোনো জলছাপ ছবি যুক্ত করা হয়নি</div>';
   }
+  syncQuestionHeaderFromHome();
 }
 
 async function handleLogoUpload(input) {
@@ -1079,11 +1093,12 @@ function setTopBar(backHtml, showPrintPdf) {
 }
 
 /* =========================================================
-   QUESTION MAKER (প্রশ্ন তৈরি করুন) — v6.16
+   QUESTION MAKER (প্রশ্ন তৈরি করুন) — v6.17
    ========================================================= */
 let savedCaretRange = null;
 let selectedQuestionCells = [];
 let boxMarginToggleState = true;
+let multiSelectToggleMode = false;
 let isDraggingGridCells = false;
 let dragStartCell = null;
 
@@ -1159,6 +1174,7 @@ function openQuestionMaker() {
   setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
   const qp = ensureQuestionPaperData();
   selectedQuestionCells = [];
+  multiSelectToggleMode = false;
 
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">📝 প্রশ্ন তৈরি করুন</h2>
@@ -1226,6 +1242,7 @@ function openQuestionMaker() {
 
       <div class="q-tool-row">
         <button type="button" class="q-tool-btn" onclick="insertQuestionBoxAtCaret()">প্রশ্নে ঘর বসান</button>
+        <button type="button" class="q-tool-btn" id="qMultiSelectBtn" onclick="toggleMultiCellSelectMode()">☑️ একাধিক ঘর নির্বাচন</button>
         <button type="button" class="q-tool-btn" onclick="adjustSelectedBoxRows(1)">+ সারি যোগ করুন</button>
         <button type="button" class="q-tool-btn" onclick="adjustSelectedBoxRows(-1)">- সারি কমান</button>
       </div>
@@ -1252,12 +1269,14 @@ function openQuestionMaker() {
     </div>
 
     <div class="q-paper-sheet" id="qPaperPrintable">
-      ${renderWatermarkHtml()}
+      <div class="q-paper-header">
+        <div class="q-paper-inst-name" id="qPaperInstName">${esc(appData.institutionName || '')}</div>
+        <div class="q-paper-inst-addr" id="qPaperInstAddr">${esc(appData.institutionAddress || '')}</div>
+      </div>
       <div
         id="qEditorCanvas"
         class="q-editor-canvas"
         contenteditable="true"
-        style="position:relative;z-index:2"
         onkeyup="captureCaretPositionInQuestionCanvas()"
         onclick="onQuestionCanvasClick(event)"
         oninput="syncQuestionPaperStateFromDom();saveData()"
@@ -1272,6 +1291,15 @@ function openQuestionMaker() {
     range.selectNodeContents(canvas);
     range.collapse(false);
     savedCaretRange = range;
+  }
+}
+
+function toggleMultiCellSelectMode() {
+  multiSelectToggleMode = !multiSelectToggleMode;
+  const btn = document.getElementById('qMultiSelectBtn');
+  if (btn) {
+    if (multiSelectToggleMode) btn.classList.add('active-mode');
+    else btn.classList.remove('active-mode');
   }
 }
 
@@ -1587,7 +1615,7 @@ function onQuestionCanvasClick(e) {
   const cell = e.target.closest('.q-box-cell');
   if (!cell) return;
 
-  if (e.shiftKey || e.ctrlKey || e.metaKey) {
+  if (multiSelectToggleMode || e.shiftKey || e.ctrlKey || e.metaKey) {
     const idx = selectedQuestionCells.indexOf(cell);
     if (idx >= 0) {
       cell.classList.remove('q-cell-selected');
@@ -1608,7 +1636,7 @@ function bindAllQuestionBoxEvents() {
     cell.onmousedown = function(ev) {
       const table = cell.closest('.q-box-table');
       if (!table) return;
-      if (!ev.shiftKey && !ev.ctrlKey && !ev.metaKey) {
+      if (!multiSelectToggleMode && !ev.shiftKey && !ev.ctrlKey && !ev.metaKey) {
         isDraggingGridCells = true;
         dragStartCell = cell;
         clearQuestionSelection();
@@ -1619,6 +1647,27 @@ function bindAllQuestionBoxEvents() {
     cell.onmouseenter = function() {
       if (isDraggingGridCells && dragStartCell && cell.closest('.q-box-table') === dragStartCell.closest('.q-box-table')) {
         selectRectangularRangeInTable(dragStartCell.closest('.q-box-table'), dragStartCell, cell);
+      }
+    };
+    cell.ontouchstart = function(ev) {
+      const table = cell.closest('.q-box-table');
+      if (!table || !ev.touches || ev.touches.length === 0) return;
+      if (!multiSelectToggleMode) {
+        isDraggingGridCells = true;
+        dragStartCell = cell;
+        clearQuestionSelection();
+        cell.classList.add('q-cell-selected');
+        selectedQuestionCells = [cell];
+      }
+    };
+    cell.ontouchmove = function(ev) {
+      if (!isDraggingGridCells || !dragStartCell || !ev.touches || ev.touches.length === 0) return;
+      const touch = ev.touches[0];
+      const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+      const hoverCell = targetEl ? targetEl.closest('.q-box-cell') : null;
+      if (hoverCell && hoverCell.closest('.q-box-table') === dragStartCell.closest('.q-box-table')) {
+        ev.preventDefault();
+        selectRectangularRangeInTable(dragStartCell.closest('.q-box-table'), dragStartCell, hoverCell);
       }
     };
     const ed = cell.querySelector('.q-cell-editor');
@@ -1633,6 +1682,11 @@ function bindAllQuestionBoxEvents() {
 }
 
 document.addEventListener('mouseup', function() {
+  isDraggingGridCells = false;
+  dragStartCell = null;
+});
+
+document.addEventListener('touchend', function() {
   isDraggingGridCells = false;
   dragStartCell = null;
 });
@@ -1708,7 +1762,7 @@ function adjustSelectedBoxCols(delta) {
 
 function mergeSelectedQuestionCells() {
   if (selectedQuestionCells.length < 2) {
-    alert('জোড়া লাগানোর জন্য আঙুল/মাউস টেনে বা Shift চেপে অন্তত ২টি ঘর নির্বাচন করুন।');
+    alert('জোড়া লাগানোর জন্য "একাধিক ঘর নির্বাচন" চালু করে ঘরগুলো ট্যাপ করুন অথবা মাউস/আঙুল টেনে অন্তত ২টি ঘর নির্বাচন করুন।');
     return;
   }
   const firstTable = selectedQuestionCells[0].closest('.q-box-table');

@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.15</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.16</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -21,7 +21,7 @@ main{padding:10px;max-width:1200px;width:100%;margin:auto;overflow-x:hidden}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .menu button{padding:13px 8px;font-size:14.5px;background:#fff;border:1px solid #333;border-radius:3px;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;text-align:center;min-width:0;transition:all 0.15s ease}
 .menu button:hover{background:#eef6f2}
-.menu button.active-file-opt{background:#14543f!important;color:#fff!important;border-color:#0b2c59!important;box-shadow:0 0 0 2px #d4af37}
+.menu button.active-file-opt{background:#16a34a!important;color:#ffffff!important;border-color:#14532d!important;box-shadow:0 0 0 3px rgba(22,163,74,0.35)!important}
 .back,.action{padding:7px 10px;background:#fff;border:1px solid #333;border-radius:3px;margin:0 4px 8px 0;cursor:pointer;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
 .back:hover,.action:hover{background:#f0f0f0}
 h2{font-size:19px;margin:6px 0 8px}
@@ -57,7 +57,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-tool-row:last-child{margin-bottom:0}
 .q-tool-btn{padding:6px 10px;background:#fff;border:1px solid #444;border-radius:3px;font-size:13.5px;font-weight:700;cursor:pointer;color:#111;display:inline-flex;align-items:center;gap:4px}
 .q-tool-btn:hover{background:#eef6f2}
-.q-tool-btn.active-mode{background:#0b2c59;color:#fff;border-color:#0b2c59}
+.q-tool-btn.active-mode{background:#16a34a;color:#fff;border-color:#14532d}
 .q-tool-select{padding:6px 8px;border:1px solid #444;border-radius:3px;font-size:13px;font-weight:700;background:#fff;color:#111}
 .q-grid-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .q-grid-cfg-item{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700}
@@ -66,11 +66,19 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-paper-sheet{background:#fff;border:1.5px solid #222;border-radius:3px;padding:18px 20px;min-height:460px;position:relative}
 .q-editor-canvas{outline:none;min-height:360px;font-size:16px;line-height:1.55;color:#111}
 .q-editor-canvas p{margin:0 0 8px 0}
+.q-seg-left{display:inline-block;text-align:left;width:100%}
+.q-seg-center{display:inline-block;text-align:center;width:100%}
+.q-seg-right{display:inline-block;text-align:right;width:100%}
+
+.q-math-block{display:inline-block;border:1px dashed #666;background:#fafafa;padding:4px 10px;margin:4px 2px;border-radius:3px;vertical-align:middle;font-family:"Noto Sans Bengali",system-ui,sans-serif}
+.q-math-line{display:flex;justify-content:flex-end;gap:10px;font-size:15px;font-weight:700;line-height:1.35}
+.q-math-op-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;border-bottom:1.5px solid #111;padding-bottom:2px;min-width:68px}
+.q-math-ans{display:flex;justify-content:flex-end;font-size:15px;font-weight:700;padding-top:2px;min-height:22px}
 
 .q-box-wrapper{display:block;margin:8px 0;position:relative}
 .q-box-table{border-collapse:collapse;table-layout:fixed;width:100%}
 .q-box-cell{border:1.5px solid #111;vertical-align:middle;padding:4px 6px;position:relative;overflow:hidden;background:#fff}
-.q-box-cell.q-cell-selected{background:#d8ecff!important;outline:2px solid #0b57d0;outline-offset:-2px}
+.q-box-cell.q-cell-selected{background:#bbf7d0!important;outline:2px solid #15803d;outline-offset:-2px}
 .q-cell-editor{
   display:flex;
   flex-direction:column;
@@ -214,6 +222,7 @@ textarea{resize:none}
 
   .q-paper-sheet{border:none!important;padding:0!important;min-height:auto!important;width:100%!important}
   .q-editor-canvas{min-height:auto!important;width:100%!important}
+  .q-math-block{border:none!important;background:transparent!important;padding:2px 6px!important}
   .q-box-cell{background:#fff!important;outline:none!important}
   .q-box-cell.q-cell-selected{background:#fff!important;outline:none!important}
 
@@ -298,7 +307,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.15)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.16)</p>
 </header>
 
 <main>
@@ -356,9 +365,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.15';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v615';
+const APP_VERSION = '6.16';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v616';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v615',
   'madrasa_multi_user_profiles_v614',
   'madrasa_multi_user_profiles_v613',
   'madrasa_multi_user_profiles_v612',
@@ -403,7 +413,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v615';
+const IDB_NAME = 'MadrasaMediaDB_v616';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 let currentActiveFileKey = '';
@@ -1069,11 +1079,13 @@ function setTopBar(backHtml, showPrintPdf) {
 }
 
 /* =========================================================
-   QUESTION MAKER (প্রশ্ন তৈরি করুন) — FULL CUSTOM GRID ENGINE
+   QUESTION MAKER (প্রশ্ন তৈরি করুন) — v6.16
    ========================================================= */
 let savedCaretRange = null;
 let selectedQuestionCells = [];
 let boxMarginToggleState = true;
+let isDraggingGridCells = false;
+let dragStartCell = null;
 
 function ensureQuestionPaperData() {
   if (!appData.questionPaper) {
@@ -1183,6 +1195,12 @@ function openQuestionMaker() {
 
       <div class="q-tool-row">
         <button type="button" class="q-tool-btn" id="qToggleMarginBtn" onclick="qToggleBoxMargin()">⊞ ঘর/মার্জিন আঁকুন</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('+')">+ যোগ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('-')">− বিয়োগ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('×')">× গুণ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('÷')">÷ ভাগ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('=')">= সমান</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathProblemBlock()">🧮 অংক ব্লক বসান</button>
       </div>
     </div>
 
@@ -1281,6 +1299,64 @@ function qChangeFontSize(sizeVal) {
   saveData();
 }
 
+function qInsertMathSymbol(sym) {
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+  restoreCaretPositionInQuestionCanvas();
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0 && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    const range = sel.getRangeAt(0);
+    range.deleteContents();
+    const txtNode = document.createTextNode(` ${sym} `);
+    range.insertNode(txtNode);
+    range.setStartAfter(txtNode);
+    range.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    savedCaretRange = range.cloneRange();
+  } else {
+    canvas.insertAdjacentHTML('beforeend', `<p> ${esc(sym)} </p>`);
+  }
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qInsertMathProblemBlock() {
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+  const mathHtml = `
+    <div class="q-math-block" contenteditable="false">
+      <div class="q-math-line"><span contenteditable="true">২৫</span></div>
+      <div class="q-math-op-row"><span contenteditable="true">+</span><span contenteditable="true">১৪</span></div>
+      <div class="q-math-ans"><span contenteditable="true"></span></div>
+    </div>
+  `;
+  const temp = document.createElement('div');
+  temp.innerHTML = mathHtml;
+  const blockNode = temp.firstElementChild;
+  const spacer = document.createElement('span');
+  spacer.innerHTML = '&nbsp;';
+
+  restoreCaretPositionInQuestionCanvas();
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0 && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    const range = sel.getRangeAt(0);
+    range.deleteContents();
+    range.insertNode(spacer);
+    range.insertNode(blockNode);
+    range.setStartAfter(spacer);
+    range.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    savedCaretRange = range.cloneRange();
+  } else {
+    canvas.appendChild(blockNode);
+    canvas.appendChild(spacer);
+  }
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
 function qSetAlign(alignDir) {
   const activeCellEditor = selectedQuestionCells.length > 0
     ? selectedQuestionCells[0].querySelector('.q-cell-editor')
@@ -1296,6 +1372,33 @@ function qSetAlign(alignDir) {
     syncQuestionPaperStateFromDom();
     saveData();
     return;
+  }
+
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+  const sel = window.getSelection();
+
+  if (sel && sel.rangeCount > 0 && !sel.isCollapsed && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    const range = sel.getRangeAt(0);
+    const span = document.createElement('span');
+    span.className = 'q-seg-' + alignDir;
+    try {
+      const extracted = range.extractContents();
+      span.appendChild(extracted);
+      range.insertNode(span);
+      const pAfter = document.createElement('p');
+      pAfter.innerHTML = '<br>';
+      span.parentNode.insertBefore(pAfter, span.nextSibling);
+      const nextRange = document.createRange();
+      nextRange.setStart(pAfter, 0);
+      nextRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(nextRange);
+      savedCaretRange = nextRange.cloneRange();
+      syncQuestionPaperStateFromDom();
+      saveData();
+      return;
+    } catch (e) {}
   }
 
   restoreCaretPositionInQuestionCanvas();
@@ -1338,7 +1441,7 @@ function buildQuestionGridTableHtml(rows, cols, cellHeight, widthPercent) {
     let tdHtml = '';
     for (let c = 0; c < cCount; c++) {
       tdHtml += `
-        <td class="q-box-cell" data-r="${r}" data-c="${c}" style="height:${hPx}px">
+        <td class="q-box-cell" style="height:${hPx}px">
           <div class="q-cell-editor align-center" contenteditable="true"></div>
         </td>
       `;
@@ -1405,8 +1508,8 @@ function insertQuestionBoxAtCaret() {
       afterRange.setStart(range.startContainer, range.startOffset);
       const afterFrag = afterRange.extractContents();
 
-      const beforeHasContent = (beforeFrag.textContent || '').trim() !== '' || beforeFrag.querySelector('img,table,.q-box-wrapper') !== null;
-      const afterHasContent = (afterFrag.textContent || '').trim() !== '' || afterFrag.querySelector('img,table,.q-box-wrapper') !== null;
+      const beforeHasContent = (beforeFrag.textContent || '').trim() !== '' || beforeFrag.querySelector('img,table,.q-box-wrapper,.q-math-block') !== null;
+      const afterHasContent = (afterFrag.textContent || '').trim() !== '' || afterFrag.querySelector('img,table,.q-box-wrapper,.q-math-block') !== null;
 
       const insertRef = anchorBlock.nextSibling;
       if (!beforeHasContent && !afterHasContent) {
@@ -1439,10 +1542,10 @@ function insertQuestionBoxAtCaret() {
 
   bindAllQuestionBoxEvents();
   clearQuestionSelection();
-  const firstCellEd = wrapperNode.querySelector('.q-cell-editor');
-  if (firstCellEd) {
-    selectedQuestionCells = [wrapperNode.querySelector('.q-box-cell')].filter(Boolean);
-    selectedQuestionCells.forEach(c => c.classList.add('q-cell-selected'));
+  const firstCell = wrapperNode.querySelector('.q-box-cell');
+  if (firstCell) {
+    selectedQuestionCells = [firstCell];
+    firstCell.classList.add('q-cell-selected');
   }
 
   const newRange = document.createRange();
@@ -1456,6 +1559,27 @@ function insertQuestionBoxAtCaret() {
 
   syncQuestionPaperStateFromDom();
   saveData();
+}
+
+function selectRectangularRangeInTable(table, cellA, cellB) {
+  if (!table || !cellA || !cellB) return;
+  const r1 = Math.min(cellA.parentElement.rowIndex, cellB.parentElement.rowIndex);
+  const r2 = Math.max(cellA.parentElement.rowIndex, cellB.parentElement.rowIndex);
+  const c1 = Math.min(cellA.cellIndex, cellB.cellIndex);
+  const c2 = Math.max(cellA.cellIndex, cellB.cellIndex);
+
+  clearQuestionSelection();
+  for (let r = r1; r <= r2; r++) {
+    const tr = table.rows[r];
+    if (!tr) continue;
+    for (let c = c1; c <= c2; c++) {
+      const td = tr.cells[c];
+      if (td && td.classList.contains('q-box-cell')) {
+        td.classList.add('q-cell-selected');
+        selectedQuestionCells.push(td);
+      }
+    }
+  }
 }
 
 function onQuestionCanvasClick(e) {
@@ -1473,32 +1597,28 @@ function onQuestionCanvasClick(e) {
       selectedQuestionCells.push(cell);
     }
   } else {
-    const table = cell.closest('.q-box-table');
-    if (table) {
-      const sameTableCells = Array.from(table.querySelectorAll('.q-box-cell'));
-      const alreadyAllInTable = sameTableCells.length > 0 && sameTableCells.every(c => selectedQuestionCells.includes(c));
-      if (!alreadyAllInTable) {
-        clearQuestionSelection();
-        cell.classList.add('q-cell-selected');
-        selectedQuestionCells = [cell];
-      }
-    }
+    clearQuestionSelection();
+    cell.classList.add('q-cell-selected');
+    selectedQuestionCells = [cell];
   }
 }
 
 function bindAllQuestionBoxEvents() {
   document.querySelectorAll('#qEditorCanvas .q-box-cell').forEach(cell => {
     cell.onmousedown = function(ev) {
-      if (ev.shiftKey) {
-        ev.preventDefault();
-        const idx = selectedQuestionCells.indexOf(cell);
-        if (idx >= 0) {
-          cell.classList.remove('q-cell-selected');
-          selectedQuestionCells.splice(idx, 1);
-        } else {
-          cell.classList.add('q-cell-selected');
-          selectedQuestionCells.push(cell);
-        }
+      const table = cell.closest('.q-box-table');
+      if (!table) return;
+      if (!ev.shiftKey && !ev.ctrlKey && !ev.metaKey) {
+        isDraggingGridCells = true;
+        dragStartCell = cell;
+        clearQuestionSelection();
+        cell.classList.add('q-cell-selected');
+        selectedQuestionCells = [cell];
+      }
+    };
+    cell.onmouseenter = function() {
+      if (isDraggingGridCells && dragStartCell && cell.closest('.q-box-table') === dragStartCell.closest('.q-box-table')) {
+        selectRectangularRangeInTable(dragStartCell.closest('.q-box-table'), dragStartCell, cell);
       }
     };
     const ed = cell.querySelector('.q-cell-editor');
@@ -1511,6 +1631,11 @@ function bindAllQuestionBoxEvents() {
     }
   });
 }
+
+document.addEventListener('mouseup', function() {
+  isDraggingGridCells = false;
+  dragStartCell = null;
+});
 
 function clearQuestionSelection() {
   document.querySelectorAll('#qEditorCanvas .q-cell-selected').forEach(el => {
@@ -1583,7 +1708,7 @@ function adjustSelectedBoxCols(delta) {
 
 function mergeSelectedQuestionCells() {
   if (selectedQuestionCells.length < 2) {
-    alert('জোড়া লাগানোর জন্য Shift চেপে বা ক্লিক করে অন্তত ২টি ঘর নির্বাচন করুন।');
+    alert('জোড়া লাগানোর জন্য আঙুল/মাউস টেনে বা Shift চেপে অন্তত ২টি ঘর নির্বাচন করুন।');
     return;
   }
   const firstTable = selectedQuestionCells[0].closest('.q-box-table');
@@ -1600,7 +1725,7 @@ function mergeSelectedQuestionCells() {
   const primaryCell = cellsInSameTable[0];
   const primaryEditor = primaryCell.querySelector('.q-cell-editor');
   const combinedTexts = [];
-  let totalHeight = parseInt(primaryCell.style.height, 10) || 50;
+  const baseHeight = parseInt(primaryCell.style.height, 10) || 50;
 
   const sameRowCells = cellsInSameTable.filter(c => c.parentElement.rowIndex === primaryCell.parentElement.rowIndex);
   const distinctRows = new Set(cellsInSameTable.map(c => c.parentElement.rowIndex));
@@ -1619,7 +1744,7 @@ function mergeSelectedQuestionCells() {
   }
   if (distinctRows.size > 1) {
     primaryCell.rowSpan = (primaryCell.rowSpan || 1) + (distinctRows.size - 1);
-    primaryCell.style.height = (totalHeight * distinctRows.size) + 'px';
+    primaryCell.style.height = (baseHeight * distinctRows.size) + 'px';
   }
 
   if (primaryEditor) {

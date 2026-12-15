@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.9</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.10</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -160,7 +160,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-grid-btn-wrap button{padding:5px 7px;font-size:12px;border:1px solid #777;background:#fff;border-radius:2px;cursor:pointer;font-weight:600;line-height:1.2;max-width:100%}
 .q-grid-btn-wrap button:hover{background:#f0f0f0}
 
-/* প্রশ্ন এডিটর টেবিল ও ঘর: মাঝখান থেকে শুরু, পূর্ণ হলে দ্বিতীয় লাইনে, অন্য ঘর ছোট-বড় হবে না */
+/* প্রশ্ন এডিটর টেবিল ও ঘর: পূর্ণ মার্জিন ও স্পষ্ট চারপাশের বর্ডার */
 .question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.4;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
 .question-editor table.q-custom-grid,
 .question-editor table,
@@ -249,7 +249,7 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important;border:none!important}
 
-  /* প্রশ্ন প্রিন্টে ঘরগুলো অবশ্যই দেখা যাবে ও মাঝখান থেকে লেখা শুরু হবে */
+  /* প্রশ্ন প্রিন্টে মার্জিন ও ঘরগুলোর পূর্ণ বর্ডার নিশ্চিত করা হয়েছে */
   #questionPrintableArea,#questionPrintableArea > div,.question-editor{
     border:none!important;
     padding:4px 0!important;
@@ -282,6 +282,10 @@ textarea{resize:none}
   }
   #questionPrintableArea td,#questionPrintableArea th,.question-editor td,.question-editor th{
     border:1.5px solid #000000!important;
+    border-top:1.5px solid #000000!important;
+    border-right:1.5px solid #000000!important;
+    border-bottom:1.5px solid #000000!important;
+    border-left:1.5px solid #000000!important;
     background:#ffffff!important;
     color:#000000!important;
     padding:4px 6px!important;
@@ -378,7 +382,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.9)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.10)</p>
 </header>
 
 <main>
@@ -436,9 +440,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.9';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v69';
+const APP_VERSION = '6.10';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v610';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v69',
   'madrasa_multi_user_profiles_v68',
   'madrasa_multi_user_profiles_v67',
   'madrasa_multi_user_profiles_v66',
@@ -477,7 +482,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v69';
+const IDB_NAME = 'MadrasaMediaDB_v610';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 

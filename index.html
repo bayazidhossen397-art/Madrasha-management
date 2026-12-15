@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.13</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.14</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -131,84 +131,15 @@ h2{font-size:19px;margin:6px 0 8px}
 .student-pick-grid input,.student-pick-grid select{padding:3px 3px;border:0;border-bottom:1px solid #777;border-radius:0;background:transparent;font-size:14px;font-weight:600;outline:0;width:100%;min-width:0}
 .bulk-check-box{width:20px;height:20px;accent-color:#1976d2;cursor:pointer;margin-top:4px;flex-shrink:0}
 
-/* প্রশ্ন হেডার: ওভারল্যাপ প্রতিরোধী গ্রিড */
-.question-head{background:#fff;padding:10px;border:1px solid #999;border-radius:2px;text-align:center;max-width:100%}
-.question-school,.question-address{width:100%;border:0;outline:0;background:transparent;text-align:center;font:inherit;min-width:0}
-.question-school{font-size:19px;font-weight:900;color:#111;line-height:1.3}
-.question-address{font-size:13.5px;color:#222;margin-top:2px;font-weight:700}
-
-.q-exam-banner{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px;font-weight:800;color:#111}
-.q-exam-banner select,.q-exam-banner input{font-size:15px;font-weight:800;color:#111;border:0;outline:0;background:transparent;text-align:center;width:auto;max-width:180px;padding:2px 4px}
-
-.q-two-side-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px;width:100%;align-items:center}
 .q-meta-pair{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
 .q-meta-pair label{font-weight:800;font-size:14px;white-space:nowrap;color:#111;flex-shrink:0}
 .q-meta-pair select,.q-meta-pair input{flex:1;min-width:0;width:100%;padding:3px 4px;border:0;border-bottom:1px solid #999;border-radius:0;background:transparent;font-size:14px;font-weight:700;color:#111;text-align:left}
-
-.q-toolbar{background:#fff;border:1px solid #999;padding:6px;margin-top:8px;border-radius:2px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;max-width:100%}
-.q-toolbar button,.q-toolbar select{padding:5px 7px;border:1px solid #777;background:#fff;border-radius:2px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.2;min-width:0}
-.q-toolbar button:hover{background:#eef6f2}
-.q-toolbar button.full-row-btn{width:100%;text-align:left;justify-content:flex-start;display:flex;align-items:center;gap:6px}
-.q-grid-panel{display:none;background:#fff;border:1px solid #999;padding:8px;margin-top:8px;border-radius:2px;max-width:100%;overflow:hidden}
-.q-grid-panel.open{display:block}
-.q-grid-compact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
-.q-grid-compact-row{display:flex;align-items:center;gap:5px;min-width:0}
-.q-grid-compact-row label{font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
-.q-grid-compact-row input{width:100%;min-width:0;padding:4px 6px;font-size:13px;font-weight:600;border:1px solid #777;border-radius:2px}
-.q-grid-btn-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.q-grid-btn-wrap button{padding:5px 7px;font-size:12px;border:1px solid #777;background:#fff;border-radius:2px;cursor:pointer;font-weight:600;line-height:1.2;max-width:100%}
-.q-grid-btn-wrap button:hover{background:#f0f0f0}
-
-/* প্রশ্ন এডিটর টেবিল ও ঘর */
-.question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.45;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
-.question-editor table.q-custom-grid,
-.question-editor table,
-#questionPrintableArea table.q-custom-grid,
-#questionPrintableArea table{
-  width:100%;
-  table-layout:fixed;
-  border-collapse:collapse;
-  margin:10px 0;
-  background:#fff;
-  max-width:100%;
-  border:1px solid #000;
-}
-.question-editor table.q-custom-grid tr,
-.question-editor table tr,
-#questionPrintableArea table.q-custom-grid tr,
-#questionPrintableArea table tr{
-  height:var(--q-row-h, 50px);
-}
-.question-editor table.q-custom-grid td,
-.question-editor table.q-custom-grid th,
-.question-editor table td,
-.question-editor table th,
-#questionPrintableArea table.q-custom-grid td,
-#questionPrintableArea table.q-custom-grid th,
-#questionPrintableArea table td,
-#questionPrintableArea table th{
-  border:1px solid #000;
-  padding:5px 7px;
-  text-align:center;
-  vertical-align:middle;
-  white-space:normal;
-  word-break:break-word;
-  overflow-wrap:break-word;
-  overflow:hidden;
-  cursor:text;
-  position:relative;
-  background:#fff;
-  color:#000;
-  line-height:1.3;
-}
-.question-editor td.q-selected-cell,.question-editor th.q-selected-cell{outline:2px solid #0d47a1!important;outline-offset:-2px;background:#fff!important}
 
 .dakhila-suggest-box{position:absolute;top:100%;left:0;min-width:210px;max-width:280px;background:#fff;border:1px solid #14543f;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,0.18);z-index:999;max-height:180px;overflow:auto}
 .dakhila-suggest-item{padding:7px 10px;cursor:pointer;border-bottom:1px solid #eee;font-size:13px;font-weight:600;white-space:normal}
 .dakhila-suggest-item:hover{background:#eef6f2}
 .num-en{font-variant-numeric:lining-nums}
 .print-only{display:none}
-.q-print-line{display:block;border-bottom:2.5px solid #111;margin:10px 0 4px}
 .inst-header-row{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;margin-bottom:6px}
 .inst-header-logo{max-height:44px;max-width:44px;object-fit:contain;flex-shrink:0}
 .inst-header-text{text-align:center}
@@ -230,85 +161,14 @@ textarea{resize:none}
 @media print{
   html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   *{box-sizing:border-box!important;box-shadow:none!important}
-  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.q-toolbar,.q-grid-panel,.dakhila-suggest-box,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
+  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.dakhila-suggest-box,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn{display:none!important}
   select,input{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:none!important;outline:none!important}
-  input,.question-school,.question-address{border:none!important}
+  input{border:none!important}
   input[type="date"]::-webkit-calendar-picker-indicator,input[type="date"]::-webkit-inner-spin-button,input[type="date"]::-webkit-clear-button{display:none!important;-webkit-appearance:none!important;opacity:0!important;width:0!important;height:0!important}
   main{padding:0!important;max-width:100%!important;width:100%!important;margin:0!important;overflow:visible!important}
   .screen.active{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important}
   #viewContainer{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
   .print-only{display:block!important;text-align:center;margin-bottom:3px;width:100%!important}
-  .q-print-line{display:block!important;border-bottom:2.5px solid #111!important;margin:6px 0 10px!important}
-
-  .question-head{border:none!important;padding:2px 0!important;text-align:center!important;width:100%!important;overflow:visible!important}
-  .question-school{font-size:19px!important;line-height:1.25!important}
-  .question-address{font-size:13px!important;line-height:1.25!important}
-  .q-exam-banner{display:flex!important;justify-content:center!important;align-items:center!important;gap:14px!important;margin-top:6px!important;font-size:15px!important;font-weight:800!important;color:#111!important}
-  .q-exam-banner select,.q-exam-banner input{font-size:15px!important;font-weight:800!important;color:#111!important;border:none!important;background:transparent!important;width:auto!important;max-width:190px!important;padding:0!important}
-
-  .q-two-side-meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 14px!important;margin-top:8px!important;width:100%!important}
-  .q-meta-pair{display:flex!important;align-items:center!important;gap:4px!important;width:100%!important}
-  .q-meta-pair label{font-size:14px!important;font-weight:800!important;color:#111!important;white-space:nowrap!important}
-  .q-meta-pair input,.q-meta-pair select{font-size:14px!important;font-weight:700!important;color:#111!important;padding:0 2px!important;border:none!important;background:transparent!important;flex:1!important;width:100%!important;max-width:none!important;text-align:left!important}
-
-  #questionPrintableArea,#questionPrintableArea > div,.question-editor{
-    border:none!important;
-    padding:4px 0!important;
-    min-height:auto!important;
-    height:auto!important;
-    margin-top:4px!important;
-    text-align:left!important;
-    width:100%!important;
-    max-width:100%!important;
-    overflow:visible!important;
-    font-size:15px!important;
-    line-height:1.45!important;
-    visibility:visible!important;
-    opacity:1!important;
-  }
-
-  /* প্রিন্টে ঘরগুলো অবশ্যই দেখানোর নিয়ম */
-  #questionPrintableArea table,
-  .question-editor table,
-  #questionPrintableArea table.q-custom-grid,
-  .question-editor table.q-custom-grid{
-    display:table!important;
-    width:100%!important;
-    max-width:100%!important;
-    table-layout:auto!important;
-    border-collapse:collapse!important;
-    border:1px solid #000000!important;
-    background:#ffffff!important;
-    margin:10px 0!important;
-    visibility:visible!important;
-    opacity:1!important;
-  }
-  #questionPrintableArea tr,.question-editor tr{
-    display:table-row!important;
-    visibility:visible!important;
-    opacity:1!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  #questionPrintableArea td,#questionPrintableArea th,.question-editor td,.question-editor th{
-    display:table-cell!important;
-    border:1px solid #000000!important;
-    background:#ffffff!important;
-    color:#000000!important;
-    padding:6px 8px!important;
-    min-height:34px!important;
-    text-align:center!important;
-    vertical-align:middle!important;
-    white-space:normal!important;
-    word-break:break-word!important;
-    overflow-wrap:break-word!important;
-    overflow:visible!important;
-    font-size:14.5px!important;
-    line-height:1.3!important;
-    visibility:visible!important;
-    opacity:1!important;
-  }
-  .question-editor td.q-selected-cell,.question-editor th.q-selected-cell{background:#ffffff!important;outline:none!important}
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
   .inst-header-logo{max-height:34px!important;max-width:34px!important;flex-shrink:0!important}
@@ -326,14 +186,14 @@ textarea{resize:none}
   .class-result-sheet .result-rotated-text{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font-size:8.5px!important;line-height:1.12!important;max-height:98px!important;max-width:38px!important}
   .class-result-sheet .sheet input{min-height:14px!important;height:14px!important;padding:0 1px!important;font-size:8.5px!important;border:none!important;background:transparent!important}
 
-  .sheet:not(.q-custom-grid),.sheet.wide-sheet:not(.q-custom-grid){width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
-  .sheet:not(.q-custom-grid) th,.sheet:not(.q-custom-grid) td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+  .sheet,.sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
+  .sheet th,.sheet td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
   .routine-table th.routine-period-col,.routine-table td.routine-period-col{width:15%!important;min-width:0!important;font-size:7px!important}
   .routine-table th.routine-cls-col,.routine-table td.routine-cls-col{width:auto!important;min-width:0!important}
   .exam-date-picker-input,.exam-day-auto{font-size:7px!important;line-height:1.12!important;height:auto!important;padding:0!important}
   .fail-cell{background:#ffcdd2!important;color:#b71c1c!important;font-weight:800!important}
-  .sheet:not(.q-custom-grid) input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
-  .sheet:not(.q-custom-grid) textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
+  .sheet input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
+  .sheet textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
 
   .personal-result-sheet{max-width:100%!important;width:100%!important;margin:0 auto!important;padding:10px 14px 12px!important;border:2.5px solid #153e75!important;break-inside:avoid!important;page-break-inside:avoid!important}
   .personal-result-sheet::before{inset:3.5px!important}
@@ -391,7 +251,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.13)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.14)</p>
 </header>
 
 <main>
@@ -436,7 +296,6 @@ textarea{resize:none}
       <button type="button" onclick="openRoutine('class','ক্লাস রুটিন')">📅 ক্লাস রুটিন</button>
       <button type="button" onclick="openAdmitModeSelect()">🪪 প্রবেশপত্র তৈরি করুন</button>
       <button type="button" onclick="openResultModeSelect()">📊 পরীক্ষার ফলাফল</button>
-      <button type="button" onclick="openQuestion()">📝 প্রশ্ন তৈরি করুন</button>
       <button type="button" onclick="openStudentsHub(null,true)">👥 সকল ছাত্র-ছাত্রীর তথ্য</button>
       <button type="button" onclick="openSavedFilesHub()">📁 সেভ করা ফাইল</button>
     </div>
@@ -449,9 +308,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.13';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v613';
+const APP_VERSION = '6.14';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v614';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v613',
   'madrasa_multi_user_profiles_v612',
   'madrasa_multi_user_profiles_v611',
   'madrasa_multi_user_profiles_v610',
@@ -494,7 +354,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v613';
+const IDB_NAME = 'MadrasaMediaDB_v614';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -781,20 +641,6 @@ function defaultProfileData(profileLabel, isBlankFresh) {
       note: 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।',
       selectedIds: [],
       bulkSlots: []
-    },
-    question: {
-      examName: 'মাসিক পরীক্ষা',
-      yearLabel: years.englishList[3] || '২০২৬-২০২৭ ইংরেজি',
-      className: 'প্রথম শ্রেণী',
-      examDate: '',
-      subject: '',
-      marks: '',
-      time: '',
-      gridRows: 3,
-      gridCols: 3,
-      gridHeight: 50,
-      gridWidthPct: 100,
-      bodyHtml: '<p>১। যেকোনো ৫টি প্রশ্নের উত্তর দাও:</p><p>(ক) </p><p>(খ) </p>'
     }
   };
 }
@@ -818,8 +664,7 @@ function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
       exam: Object.assign(base.routines.exam, parsed?.routines?.exam || {}),
       class: Object.assign(base.routines.class, parsed?.routines?.class || {})
     },
-    admit: Object.assign(base.admit, parsed?.admit || {}),
-    question: Object.assign(base.question, parsed?.question || {})
+    admit: Object.assign(base.admit, parsed?.admit || {})
   });
   normalizeRoutineData(merged.routines.exam, 'exam');
   normalizeRoutineData(merged.routines.class, 'class');
@@ -892,54 +737,6 @@ async function restoreMediaFromIDBOnStart() {
 }
 
 initMultiStore();
-
-let selectedQuestionCells = [];
-let savedEditorRange = null;
-
-function saveCursorRange() {
-  const ed = document.getElementById('questionEditor');
-  if (!ed) return;
-  const sel = window.getSelection();
-  if (sel && sel.rangeCount > 0) {
-    const rng = sel.getRangeAt(0);
-    if (ed.contains(rng.startContainer)) {
-      savedEditorRange = rng.cloneRange();
-    }
-  }
-}
-
-function restoreCursorRange() {
-  const ed = document.getElementById('questionEditor');
-  if (!ed) return null;
-  ed.focus();
-  const sel = window.getSelection();
-  if (savedEditorRange && ed.contains(savedEditorRange.startContainer)) {
-    try {
-      sel.removeAllRanges();
-      sel.addRange(savedEditorRange);
-      return savedEditorRange;
-    } catch (e) {}
-  }
-  const range = document.createRange();
-  range.selectNodeContents(ed);
-  range.collapse(false);
-  sel.removeAllRanges();
-  sel.addRange(range);
-  savedEditorRange = range.cloneRange();
-  return range;
-}
-
-document.addEventListener('selectionchange', function() {
-  const ed = document.getElementById('questionEditor');
-  if (!ed) return;
-  const sel = window.getSelection();
-  if (sel && sel.rangeCount > 0) {
-    const rng = sel.getRangeAt(0);
-    if (ed.contains(rng.startContainer)) {
-      savedEditorRange = rng.cloneRange();
-    }
-  }
-});
 
 function normalizeRoutineData(r, key) {
   if (!Array.isArray(r.periods)) r.periods = [];
@@ -1177,10 +974,6 @@ function goHome() {
 function triggerPrintAction() {
   autoResizeAllRoutineTextareas();
   hideAllDakhilaPopups();
-  if (document.getElementById('questionEditor')) {
-    saveQuestionBody();
-    syncMergedCellVisuals();
-  }
   if (document.getElementById('bulkFourAdmitSheet')) {
     refreshBulkAdmitPreviewDom();
   }
@@ -2826,505 +2619,6 @@ function addBulkFourSlot() {
   });
   saveData();
   openBulkFourAdmit();
-}
-
-function openQuestion() {
-  showScreen('content');
-  const q = appData.question;
-  const years = getDynamicYears();
-  const allCls = getAllClasses();
-  selectedQuestionCells = [];
-  savedEditorRange = null;
-  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
-
-  document.getElementById('viewContainer').innerHTML = `
-    <h2 class="screen-heading-print-hide">প্রশ্ন তৈরি করুন</h2>
-    <div id="questionPrintableArea" style="position:relative;max-width:100%">
-      <div style="position:relative;z-index:1;max-width:100%">
-        <div class="question-head">
-          <div style="text-align:center">
-            <input class="question-school" value="${esc(appData.institutionName)}" oninput="appData.institutionName=this.value;saveData()">
-            <input class="question-address" value="${esc(appData.institutionAddress)}" oninput="appData.institutionAddress=this.value;saveData()">
-          </div>
-
-          <div class="q-exam-banner">
-            <select onchange="appData.question.examName=this.value;saveData()">${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === q.examName ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>
-            <select onchange="appData.question.yearLabel=this.value;saveData()">${years.englishList.map(y => `<option value="${esc(y)}" ${y === q.yearLabel ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
-          </div>
-
-          <div class="q-two-side-meta">
-            <div class="q-meta-pair">
-              <label>শ্রেণী:</label>
-              <select onchange="appData.question.className=this.value;saveData()">
-                <option value="">শ্রেণী নির্বাচন</option>
-                ${allCls.map(c => `<option value="${esc(c)}" ${c === q.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="q-meta-pair">
-              <label>বিষয়:</label>
-              <input placeholder="যে বিষয়ে পরীক্ষা" value="${esc(q.subject)}" oninput="appData.question.subject=this.value;saveData()">
-            </div>
-            <div class="q-meta-pair">
-              <label>সময়:</label>
-              <input placeholder="যেমন: ২ ঘণ্টা" value="${esc(q.time)}" oninput="appData.question.time=this.value;saveData()">
-            </div>
-            <div class="q-meta-pair">
-              <label>পূর্ণমান:</label>
-              <input type="text" inputmode="numeric" class="num-en" placeholder="পূর্ণমান" value="${esc(q.marks)}" oninput="handleEnDigitsInput(this,v=>{ appData.question.marks=v; saveData(); })">
-            </div>
-          </div>
-          <div class="q-print-line"></div>
-        </div>
-
-        <div class="q-toolbar no-print">
-          <button type="button" onclick="execQCmd('bold')"><b>B</b></button>
-          <button type="button" onclick="execQCmd('italic')"><i>I</i></button>
-          <button type="button" onclick="execQCmd('underline')"><u>U</u></button>
-          <button type="button" onclick="execQCmd('justifyRight')">ডান</button>
-          <button type="button" onclick="execQCmd('justifyCenter')">মাঝ</button>
-          <button type="button" onclick="execQCmd('justifyLeft')">বাম</button>
-          <select onchange="execQCmd('fontName',this.value)">
-            <option value='system-ui,"Noto Sans Bengali",sans-serif'>Noto Sans Bengali</option>
-            <option value='Arial,sans-serif'>Arial</option>
-          </select>
-          <select onchange="applyQuestionFontSize(this.value)">
-            <option value="16px">সাইজ: স্বাভাবিক</option>
-            <option value="19px">সাইজ: বড়</option>
-            <option value="14px">সাইজ: ছোট</option>
-          </select>
-          <button type="button" onclick="execQCmd('insertUnorderedList')">• তালিকা</button>
-          <button type="button" onclick="execQCmd('insertOrderedList')">১. তালিকা</button>
-          <button type="button" onclick="execQCmd('removeFormat')">ফরমেট মুছুন</button>
-          <button type="button" class="full-row-btn" onmousedown="saveCursorRange()" onclick="toggleQuestionGridPanel()">⊞ ঘর/মার্জিন আঁকুন</button>
-        </div>
-
-        <div id="qGridPanel" class="q-grid-panel no-print">
-          <div class="q-grid-compact-grid">
-            <div class="q-grid-compact-row"><label>সারি:</label><input type="text" inputmode="numeric" class="num-en" id="qGridRows" value="${q.gridRows || 3}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridRows=parseInt(v||'3',10); saveData(); })"></div>
-            <div class="q-grid-compact-row"><label>কলাম:</label><input type="text" inputmode="numeric" class="num-en" id="qGridCols" value="${q.gridCols || 3}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridCols=parseInt(v||'3',10); saveData(); })"></div>
-            <div class="q-grid-compact-row"><label>ঘরের উচ্চতা:</label><input type="text" inputmode="numeric" class="num-en" id="qGridHeight" value="${q.gridHeight || 50}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridHeight=parseInt(v||'50',10); saveData(); })"></div>
-            <div class="q-grid-compact-row"><label>ঘরের প্রস্থ %:</label><input type="text" inputmode="numeric" class="num-en" id="qGridWidth" value="${q.gridWidthPct || 100}" oninput="handleEnDigitsInput(this,v=>{ appData.question.gridWidthPct=parseInt(v||'100',10); saveData(); })"></div>
-          </div>
-          <div class="q-grid-btn-wrap">
-            <button type="button" onmousedown="saveCursorRange()" onclick="insertQuestionGridBox()">প্রশ্নে ঘর বসান</button>
-            <button type="button" onclick="addQuestionTableRow()">+ সারি যোগ করুন</button>
-            <button type="button" onclick="removeQuestionTableRow()">- সারি কমান</button>
-            <button type="button" onclick="addQuestionTableCol()">+ কলাম যোগ করুন</button>
-            <button type="button" onclick="removeQuestionTableCol()">- কলাম কমান</button>
-            <button type="button" onclick="mergeSelectedQuestionCells()">নির্বাচিত ঘর জোড়া লাগান</button>
-            <button type="button" onclick="unmergeSelectedQuestionCell()">জোড়া ঘর ভাঙুন</button>
-            <button type="button" onclick="deleteSelectedQuestionTable()">নির্বাচিত বক্স পুরো বাদ দিন</button>
-            <button type="button" onclick="clearSelectedQuestionCells()">নির্বাচন মুছুন</button>
-          </div>
-        </div>
-
-        <div class="actions no-print" style="margin-bottom:0">
-          <button type="button" class="action" onclick="saveQuestionBody()">সেভ করুন</button>
-          <button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
-        </div>
-
-        <div id="questionEditor" class="question-editor" contenteditable="true" onkeyup="saveCursorRange()" onmouseup="saveCursorRange()" oninput="saveCursorRange();saveQuestionBody()" onclick="saveCursorRange();handleEditorCellClick(event)">${q.bodyHtml}</div>
-      </div>
-    </div>
-  `;
-  syncMergedCellVisuals();
-}
-
-function syncMergedCellVisuals() {
-  const ed = document.getElementById('questionEditor');
-  if (!ed) return;
-  const fallbackH = Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || (appData?.question?.gridHeight) || '50'), 10) || 50);
-
-  ed.querySelectorAll('table').forEach(tbl => {
-    const rowH = parseFloat(tbl.dataset.cellHeight) || fallbackH;
-    tbl.style.setProperty('--q-row-h', rowH + 'px');
-    tbl.classList.add('q-custom-grid');
-    tbl.setAttribute('border', '1');
-    tbl.setAttribute('cellspacing', '0');
-    tbl.setAttribute('cellpadding', '5');
-    if (!tbl.style.width) tbl.style.width = '100%';
-    tbl.style.maxWidth = '100%';
-    tbl.style.tableLayout = 'fixed';
-    tbl.style.borderCollapse = 'collapse';
-    tbl.style.border = '1px solid #000';
-    tbl.style.background = '#fff';
-
-    tbl.querySelectorAll('tr').forEach(tr => {
-      tr.style.height = rowH + 'px';
-    });
-
-    tbl.querySelectorAll('td, th').forEach(cell => {
-      const rs = cell.rowSpan || 1;
-      cell.style.background = '#fff';
-      cell.style.color = '#000';
-      cell.style.textAlign = 'center';
-      cell.style.verticalAlign = 'middle';
-      cell.style.whiteSpace = 'normal';
-      cell.style.wordBreak = 'break-word';
-      cell.style.overflowWrap = 'break-word';
-      cell.style.overflow = 'hidden';
-      cell.style.lineHeight = '1.3';
-      cell.style.height = (rowH * rs) + 'px';
-      cell.style.border = '1px solid #000';
-      if (!cell.innerHTML || cell.innerHTML.trim() === '') {
-        cell.innerHTML = '<br>';
-      }
-    });
-  });
-}
-
-function toggleQuestionGridPanel() {
-  const panel = document.getElementById('qGridPanel');
-  if (panel) panel.classList.toggle('open');
-}
-
-function execQCmd(cmd, val) {
-  restoreCursorRange();
-  document.execCommand(cmd, false, val || null);
-  saveCursorRange();
-  saveQuestionBody();
-}
-
-function applyQuestionFontSize(pxVal) {
-  const ed = document.getElementById('questionEditor');
-  if (ed) { ed.style.fontSize = pxVal; saveQuestionBody(); }
-}
-
-function getActiveQuestionTable() {
-  if (selectedQuestionCells.length > 0) {
-    const tbl = selectedQuestionCells[0].closest('table');
-    if (tbl) return tbl;
-  }
-  const ed = document.getElementById('questionEditor');
-  const tables = ed ? ed.querySelectorAll('table') : [];
-  return tables.length ? tables[tables.length - 1] : null;
-}
-
-function insertQuestionGridBox() {
-  const rowsCount = Math.max(1, parseInt(toEnDigits(document.getElementById('qGridRows')?.value || '3'), 10) || 3);
-  const colsCount = Math.max(1, parseInt(toEnDigits(document.getElementById('qGridCols')?.value || '3'), 10) || 3);
-  const cellH = Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
-  const widthPct = Math.min(100, Math.max(20, parseInt(toEnDigits(document.getElementById('qGridWidth')?.value || '100'), 10) || 100));
-
-  const ed = document.getElementById('questionEditor');
-  if (!ed) return;
-  const range = restoreCursorRange();
-  if (!range) return;
-
-  let blockNode = range.startContainer;
-  if (blockNode.nodeType === Node.TEXT_NODE) blockNode = blockNode.parentElement;
-  while (blockNode && blockNode.parentElement && blockNode.parentElement !== ed) blockNode = blockNode.parentElement;
-
-  const tbl = document.createElement('table');
-  tbl.className = 'q-custom-grid';
-  tbl.dataset.cellHeight = String(cellH);
-  tbl.setAttribute('border', '1');
-  tbl.setAttribute('cellspacing', '0');
-  tbl.setAttribute('cellpadding', '5');
-  tbl.style.width = widthPct + '%';
-  tbl.style.maxWidth = '100%';
-  tbl.style.tableLayout = 'fixed';
-  tbl.style.borderCollapse = 'collapse';
-  tbl.style.border = '1px solid #000';
-  const tbody = document.createElement('tbody');
-  for (let r = 0; r < rowsCount; r++) {
-    const tr = document.createElement('tr');
-    tr.style.height = cellH + 'px';
-    for (let c = 0; c < colsCount; c++) {
-      const td = document.createElement('td');
-      td.style.height = cellH + 'px';
-      td.style.textAlign = 'center';
-      td.style.verticalAlign = 'middle';
-      td.style.whiteSpace = 'normal';
-      td.style.wordBreak = 'break-word';
-      td.style.overflowWrap = 'break-word';
-      td.style.overflow = 'hidden';
-      td.style.border = '1px solid #000';
-      td.style.background = '#fff';
-      td.innerHTML = '<br>';
-      tr.appendChild(td);
-    }
-    tbody.appendChild(tr);
-  }
-  tbl.appendChild(tbody);
-
-  const afterP = document.createElement('p');
-  afterP.innerHTML = '<br>';
-  if (blockNode && blockNode.parentElement === ed) {
-    blockNode.insertAdjacentElement('afterend', tbl);
-    tbl.insertAdjacentElement('afterend', afterP);
-  } else {
-    range.deleteContents();
-    range.insertNode(afterP);
-    range.insertNode(tbl);
-  }
-
-  const nextRng = document.createRange();
-  nextRng.setStart(afterP, 0);
-  nextRng.collapse(true);
-  const sel = window.getSelection();
-  sel.removeAllRanges();
-  sel.addRange(nextRng);
-  savedEditorRange = nextRng.cloneRange();
-  syncMergedCellVisuals();
-  saveQuestionBody();
-}
-
-function handleEditorCellClick(e) {
-  const cell = e.target.closest('td, th');
-  if (!cell) return;
-  const tbl = cell.closest('table');
-  if (!tbl) return;
-  tbl.classList.add('q-custom-grid');
-  syncMergedCellVisuals();
-
-  if (selectedQuestionCells.length > 0) {
-    const prevTbl = selectedQuestionCells[0].closest('table');
-    if (prevTbl && prevTbl !== tbl) {
-      selectedQuestionCells.forEach(c => c.classList.remove('q-selected-cell'));
-      selectedQuestionCells = [];
-    }
-  }
-
-  const alreadySelected = cell.classList.contains('q-selected-cell');
-  if (alreadySelected) {
-    cell.classList.remove('q-selected-cell');
-    selectedQuestionCells = selectedQuestionCells.filter(c => c !== cell);
-  } else {
-    cell.classList.add('q-selected-cell');
-    if (!selectedQuestionCells.includes(cell)) selectedQuestionCells.push(cell);
-  }
-}
-
-function clearSelectedQuestionCells() {
-  selectedQuestionCells.forEach(c => c.classList.remove('q-selected-cell'));
-  selectedQuestionCells = [];
-  saveQuestionBody();
-}
-
-function addQuestionTableRow() {
-  const tbl = getActiveQuestionTable();
-  if (!tbl) return;
-  tbl.classList.add('q-custom-grid');
-  let colCount = 0;
-  for (const c of tbl.rows[0]?.cells || []) colCount += (c.colSpan || 1);
-  colCount = Math.max(1, colCount);
-  const cellH = parseFloat(tbl.dataset.cellHeight) || Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
-  const tr = tbl.insertRow(-1);
-  tr.style.height = cellH + 'px';
-  for (let i = 0; i < colCount; i++) {
-    const td = tr.insertCell(-1);
-    td.style.height = cellH + 'px';
-    td.style.textAlign = 'center';
-    td.style.verticalAlign = 'middle';
-    td.style.whiteSpace = 'normal';
-    td.style.wordBreak = 'break-word';
-    td.style.overflowWrap = 'break-word';
-    td.style.overflow = 'hidden';
-    td.style.border = '1px solid #000';
-    td.style.background = '#fff';
-    td.innerHTML = '<br>';
-  }
-  syncMergedCellVisuals();
-  saveQuestionBody();
-}
-
-function removeQuestionTableRow() {
-  const tbl = getActiveQuestionTable();
-  if (!tbl || tbl.rows.length <= 1) return;
-  tbl.deleteRow(-1);
-  saveQuestionBody();
-}
-
-function addQuestionTableCol() {
-  const tbl = getActiveQuestionTable();
-  if (!tbl) return;
-  tbl.classList.add('q-custom-grid');
-  const cellH = parseFloat(tbl.dataset.cellHeight) || Math.max(20, parseInt(toEnDigits(document.getElementById('qGridHeight')?.value || '50'), 10) || 50);
-  for (let i = 0; i < tbl.rows.length; i++) {
-    const td = tbl.rows[i].insertCell(-1);
-    td.style.height = cellH + 'px';
-    td.style.textAlign = 'center';
-    td.style.verticalAlign = 'middle';
-    td.style.whiteSpace = 'normal';
-    td.style.wordBreak = 'break-word';
-    td.style.overflowWrap = 'break-word';
-    td.style.overflow = 'hidden';
-    td.style.border = '1px solid #000';
-    td.style.background = '#fff';
-    td.innerHTML = '<br>';
-  }
-  syncMergedCellVisuals();
-  saveQuestionBody();
-}
-
-function removeQuestionTableCol() {
-  const tbl = getActiveQuestionTable();
-  if (!tbl) return;
-  for (let i = 0; i < tbl.rows.length; i++) {
-    if (tbl.rows[i].cells.length > 1) tbl.rows[i].deleteCell(-1);
-  }
-  saveQuestionBody();
-}
-
-function mergeSelectedQuestionCells() {
-  if (selectedQuestionCells.length < 2) return;
-  const tbl = selectedQuestionCells[0].closest('table');
-  if (!tbl) return;
-  tbl.classList.add('q-custom-grid');
-
-  const validSet = new Set(selectedQuestionCells.filter(c => tbl.contains(c)));
-  if (validSet.size < 2) return;
-
-  const numRows = tbl.rows.length;
-  const gridMap = [];
-  for (let r = 0; r < numRows; r++) gridMap[r] = [];
-
-  const cellRects = new Map();
-  for (let r = 0; r < numRows; r++) {
-    let cCursor = 0;
-    for (let ci = 0; ci < tbl.rows[r].cells.length; ci++) {
-      while (gridMap[r][cCursor]) cCursor++;
-      const cell = tbl.rows[r].cells[ci];
-      const cs = cell.colSpan || 1;
-      const rs = cell.rowSpan || 1;
-      cellRects.set(cell, { rStart: r, rEnd: r + rs - 1, cStart: cCursor, cEnd: cCursor + cs - 1 });
-      for (let rr = r; rr < r + rs; rr++) {
-        for (let cc = cCursor; cc < cCursor + cs; cc++) {
-          if (gridMap[rr]) gridMap[rr][cc] = cell;
-        }
-      }
-      cCursor += cs;
-    }
-  }
-
-  let minR = Infinity, maxR = -1, minC = Infinity, maxC = -1;
-  validSet.forEach(cell => {
-    const rect = cellRects.get(cell);
-    if (!rect) return;
-    minR = Math.min(minR, rect.rStart);
-    maxR = Math.max(maxR, rect.rEnd);
-    minC = Math.min(minC, rect.cStart);
-    maxC = Math.max(maxC, rect.cEnd);
-  });
-
-  if (!isFinite(minR) || maxR < minR || maxC < minC) return;
-
-  let anchorCell = null;
-  const toRemove = [];
-  const mergedTexts = [];
-
-  for (let r = minR; r <= maxR; r++) {
-    for (let c = minC; c <= maxC; c++) {
-      const cell = gridMap[r] && gridMap[r][c];
-      if (!cell) continue;
-      if (!anchorCell) {
-        anchorCell = cell;
-      } else if (cell !== anchorCell && !toRemove.includes(cell)) {
-        toRemove.push(cell);
-        const h = (cell.innerHTML || '').replace(/<br\s*\/?>|&nbsp;/gi, '').trim();
-        if (h) mergedTexts.push(h);
-      }
-    }
-  }
-
-  if (!anchorCell) return;
-  toRemove.forEach(c => c.remove());
-
-  anchorCell.colSpan = (maxC - minC + 1);
-  anchorCell.rowSpan = (maxR - minR + 1);
-  anchorCell.style.background = '#fff';
-  anchorCell.style.border = '1px solid #000';
-
-  const baseH = (anchorCell.innerHTML || '').replace(/<br\s*\/?>|&nbsp;/gi, '').trim();
-  const combined = [baseH, ...mergedTexts].filter(Boolean).join(' ');
-  anchorCell.innerHTML = combined || '<br>';
-
-  syncMergedCellVisuals();
-  clearSelectedQuestionCells();
-  anchorCell.classList.add('q-selected-cell');
-  selectedQuestionCells = [anchorCell];
-  saveQuestionBody();
-}
-
-function unmergeSelectedQuestionCell() {
-  const cell = selectedQuestionCells[0];
-  if (!cell) return;
-  const tbl = cell.closest('table');
-  if (!tbl) return;
-  const cs = cell.colSpan || 1;
-  const rs = cell.rowSpan || 1;
-  if (cs <= 1 && rs <= 1) return;
-
-  const cellH = parseFloat(cell.style.height) || 45;
-  cell.colSpan = 1;
-  cell.rowSpan = 1;
-  cell.style.background = '#fff';
-  cell.style.border = '1px solid #000';
-
-  const rowIdx = cell.closest('tr').rowIndex;
-  for (let r = rowIdx; r < rowIdx + rs; r++) {
-    const tr = tbl.rows[r];
-    if (!tr) continue;
-    const extraCols = (r === rowIdx) ? (cs - 1) : cs;
-    const insertAfter = (r === rowIdx) ? cell.nextSibling : (tr.cells[cell.cellIndex] || null);
-    for (let k = 0; k < extraCols; k++) {
-      const newTd = document.createElement('td');
-      newTd.style.height = cellH + 'px';
-      newTd.style.background = '#fff';
-      newTd.style.border = '1px solid #000';
-      newTd.innerHTML = '<br>';
-      tr.insertBefore(newTd, insertAfter);
-    }
-  }
-
-  syncMergedCellVisuals();
-  clearSelectedQuestionCells();
-  saveQuestionBody();
-}
-
-function deleteSelectedQuestionTable() {
-  const tbl = getActiveQuestionTable();
-  if (tbl) { tbl.remove(); selectedQuestionCells = []; saveQuestionBody(); }
-}
-
-function saveQuestionBody() {
-  const ed = document.getElementById('questionEditor');
-  if (ed) {
-    const clone = ed.cloneNode(true);
-    clone.querySelectorAll('.q-selected-cell').forEach(el => {
-      el.classList.remove('q-selected-cell');
-      el.style.background = '#fff';
-    });
-    clone.querySelectorAll('table').forEach(tbl => {
-      tbl.classList.add('q-custom-grid');
-      tbl.setAttribute('border', '1');
-      tbl.setAttribute('cellspacing', '0');
-      tbl.setAttribute('cellpadding', '5');
-      if (!tbl.style.width) tbl.style.width = '100%';
-      tbl.style.maxWidth = '100%';
-      tbl.style.tableLayout = 'fixed';
-      tbl.style.borderCollapse = 'collapse';
-      tbl.style.border = '1px solid #000';
-      tbl.style.background = '#fff';
-    });
-    clone.querySelectorAll('td, th').forEach(cell => {
-      cell.style.border = '1px solid #000';
-      cell.style.background = '#fff';
-      cell.style.color = '#000';
-      cell.style.textAlign = 'center';
-      cell.style.verticalAlign = 'middle';
-      cell.style.whiteSpace = 'normal';
-      cell.style.wordBreak = 'break-word';
-      cell.style.overflowWrap = 'break-word';
-      cell.style.overflow = 'hidden';
-      if (!cell.innerHTML || cell.innerHTML.trim() === '') {
-        cell.innerHTML = '<br>';
-      }
-    });
-    appData.question.bodyHtml = clone.innerHTML;
-    saveData();
-  }
 }
 
 renderHomeFields();

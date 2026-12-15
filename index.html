@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.10</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.11</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -160,18 +160,22 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-grid-btn-wrap button{padding:5px 7px;font-size:12px;border:1px solid #777;background:#fff;border-radius:2px;cursor:pointer;font-weight:600;line-height:1.2;max-width:100%}
 .q-grid-btn-wrap button:hover{background:#f0f0f0}
 
-/* প্রশ্ন এডিটর টেবিল ও ঘর: পূর্ণ মার্জিন ও স্পষ্ট চারপাশের বর্ডার */
+/* প্রশ্ন এডিটর টেবিল ও ঘর */
 .question-editor{position:relative;background:#fff;border:1px solid #999;outline:0;min-height:240px;padding:10px;margin-top:10px;font-size:16px;line-height:1.4;border-radius:2px;z-index:1;text-align:left;max-width:100%;overflow-x:auto}
 .question-editor table.q-custom-grid,
 .question-editor table,
 #questionPrintableArea table.q-custom-grid,
 #questionPrintableArea table{
   table-layout:fixed;
-  border-collapse:collapse;
+  border-collapse:separate;
+  border-spacing:0;
   margin:10px 0;
   background:#fff;
   max-width:100%;
-  border:1.5px solid #000;
+  border-top:1.5px solid #000;
+  border-left:1.5px solid #000;
+  border-right:0;
+  border-bottom:0;
 }
 .question-editor table.q-custom-grid tr,
 .question-editor table tr,
@@ -187,7 +191,10 @@ h2{font-size:19px;margin:6px 0 8px}
 #questionPrintableArea table.q-custom-grid th,
 #questionPrintableArea table td,
 #questionPrintableArea table th{
-  border:1.5px solid #000;
+  border-top:0;
+  border-left:0;
+  border-right:1.5px solid #000;
+  border-bottom:1.5px solid #000;
   padding:4px 6px;
   text-align:center;
   vertical-align:middle;
@@ -249,7 +256,6 @@ textarea{resize:none}
   .q-meta-pair label{min-width:auto!important;font-size:12px!important}
   .q-meta-pair input,.q-meta-pair select{flex:0 1 auto!important;width:auto!important;max-width:160px!important;text-align:center!important;font-size:12px!important;padding:1px 4px!important;border:none!important}
 
-  /* প্রশ্ন প্রিন্টে মার্জিন ও ঘরগুলোর পূর্ণ বর্ডার নিশ্চিত করা হয়েছে */
   #questionPrintableArea,#questionPrintableArea > div,.question-editor{
     border:none!important;
     padding:4px 0!important;
@@ -264,10 +270,16 @@ textarea{resize:none}
     visibility:visible!important;
     opacity:1!important;
   }
+
+  /* প্রিন্টে প্রতিটি ঘরের চারপাশের বর্ডার নিশ্চিত করতে border-collapse: separate ও প্রতিটি সাইড আলাদাভাবে দেওয়া হয়েছে */
   #questionPrintableArea table,.question-editor table,#questionPrintableArea table.q-custom-grid,.question-editor table.q-custom-grid{
     table-layout:fixed!important;
-    border-collapse:collapse!important;
-    border:1.5px solid #000000!important;
+    border-collapse:separate!important;
+    border-spacing:0!important;
+    border-top:1.5px solid #000000!important;
+    border-left:1.5px solid #000000!important;
+    border-right:0!important;
+    border-bottom:0!important;
     max-width:100%!important;
     background:#ffffff!important;
     margin:8px 0!important;
@@ -281,11 +293,10 @@ textarea{resize:none}
     page-break-inside:avoid!important;
   }
   #questionPrintableArea td,#questionPrintableArea th,.question-editor td,.question-editor th{
-    border:1.5px solid #000000!important;
-    border-top:1.5px solid #000000!important;
+    border-top:0!important;
+    border-left:0!important;
     border-right:1.5px solid #000000!important;
     border-bottom:1.5px solid #000000!important;
-    border-left:1.5px solid #000000!important;
     background:#ffffff!important;
     color:#000000!important;
     padding:4px 6px!important;
@@ -382,7 +393,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.10)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল (v6.11)</p>
 </header>
 
 <main>
@@ -440,9 +451,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.10';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v610';
+const APP_VERSION = '6.11';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v611';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v610',
   'madrasa_multi_user_profiles_v69',
   'madrasa_multi_user_profiles_v68',
   'madrasa_multi_user_profiles_v67',
@@ -482,7 +494,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v610';
+const IDB_NAME = 'MadrasaMediaDB_v611';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 
@@ -2960,8 +2972,12 @@ function syncMergedCellVisuals() {
     tbl.setAttribute('cellspacing', '0');
     tbl.setAttribute('cellpadding', '4');
     tbl.style.tableLayout = 'fixed';
-    tbl.style.borderCollapse = 'collapse';
-    tbl.style.border = '1.5px solid #000';
+    tbl.style.borderCollapse = 'separate';
+    tbl.style.borderSpacing = '0';
+    tbl.style.borderTop = '1.5px solid #000';
+    tbl.style.borderLeft = '1.5px solid #000';
+    tbl.style.borderRight = '0';
+    tbl.style.borderBottom = '0';
     tbl.style.background = '#fff';
 
     tbl.querySelectorAll('tr').forEach(tr => {
@@ -2980,11 +2996,10 @@ function syncMergedCellVisuals() {
       cell.style.overflow = 'hidden';
       cell.style.lineHeight = '1.25';
       cell.style.height = (rowH * rs) + 'px';
-      cell.style.border = '1.5px solid #000';
-      cell.style.borderTop = '1.5px solid #000';
+      cell.style.borderTop = '0';
+      cell.style.borderLeft = '0';
       cell.style.borderRight = '1.5px solid #000';
       cell.style.borderBottom = '1.5px solid #000';
-      cell.style.borderLeft = '1.5px solid #000';
     });
   });
 }
@@ -3040,8 +3055,10 @@ function insertQuestionGridBox() {
   tbl.style.width = widthPct + '%';
   tbl.style.maxWidth = '100%';
   tbl.style.tableLayout = 'fixed';
-  tbl.style.borderCollapse = 'collapse';
-  tbl.style.border = '1.5px solid #000';
+  tbl.style.borderCollapse = 'separate';
+  tbl.style.borderSpacing = '0';
+  tbl.style.borderTop = '1.5px solid #000';
+  tbl.style.borderLeft = '1.5px solid #000';
   const tbody = document.createElement('tbody');
   for (let r = 0; r < rowsCount; r++) {
     const tr = document.createElement('tr');
@@ -3055,7 +3072,10 @@ function insertQuestionGridBox() {
       td.style.wordBreak = 'break-word';
       td.style.overflowWrap = 'break-word';
       td.style.overflow = 'hidden';
-      td.style.border = '1.5px solid #000';
+      td.style.borderTop = '0';
+      td.style.borderLeft = '0';
+      td.style.borderRight = '1.5px solid #000';
+      td.style.borderBottom = '1.5px solid #000';
       td.style.background = '#fff';
       td.innerHTML = '<br>';
       tr.appendChild(td);
@@ -3137,7 +3157,10 @@ function addQuestionTableRow() {
     td.style.wordBreak = 'break-word';
     td.style.overflowWrap = 'break-word';
     td.style.overflow = 'hidden';
-    td.style.border = '1.5px solid #000';
+    td.style.borderTop = '0';
+    td.style.borderLeft = '0';
+    td.style.borderRight = '1.5px solid #000';
+    td.style.borderBottom = '1.5px solid #000';
     td.style.background = '#fff';
     td.innerHTML = '<br>';
   }
@@ -3166,7 +3189,10 @@ function addQuestionTableCol() {
     td.style.wordBreak = 'break-word';
     td.style.overflowWrap = 'break-word';
     td.style.overflow = 'hidden';
-    td.style.border = '1.5px solid #000';
+    td.style.borderTop = '0';
+    td.style.borderLeft = '0';
+    td.style.borderRight = '1.5px solid #000';
+    td.style.borderBottom = '1.5px solid #000';
     td.style.background = '#fff';
     td.innerHTML = '<br>';
   }
@@ -3250,7 +3276,10 @@ function mergeSelectedQuestionCells() {
   anchorCell.colSpan = (maxC - minC + 1);
   anchorCell.rowSpan = (maxR - minR + 1);
   anchorCell.style.background = '#fff';
-  anchorCell.style.border = '1.5px solid #000';
+  anchorCell.style.borderTop = '0';
+  anchorCell.style.borderLeft = '0';
+  anchorCell.style.borderRight = '1.5px solid #000';
+  anchorCell.style.borderBottom = '1.5px solid #000';
 
   const baseH = (anchorCell.innerHTML || '').replace(/<br\s*\/?>|&nbsp;/gi, '').trim();
   const combined = [baseH, ...mergedTexts].filter(Boolean).join(' ');
@@ -3276,7 +3305,10 @@ function unmergeSelectedQuestionCell() {
   cell.colSpan = 1;
   cell.rowSpan = 1;
   cell.style.background = '#fff';
-  cell.style.border = '1.5px solid #000';
+  cell.style.borderTop = '0';
+  cell.style.borderLeft = '0';
+  cell.style.borderRight = '1.5px solid #000';
+  cell.style.borderBottom = '1.5px solid #000';
 
   const rowIdx = cell.closest('tr').rowIndex;
   for (let r = rowIdx; r < rowIdx + rs; r++) {
@@ -3288,7 +3320,10 @@ function unmergeSelectedQuestionCell() {
       const newTd = document.createElement('td');
       newTd.style.height = cellH + 'px';
       newTd.style.background = '#fff';
-      newTd.style.border = '1.5px solid #000';
+      newTd.style.borderTop = '0';
+      newTd.style.borderLeft = '0';
+      newTd.style.borderRight = '1.5px solid #000';
+      newTd.style.borderBottom = '1.5px solid #000';
       newTd.innerHTML = '<br>';
       tr.insertBefore(newTd, insertAfter);
     }
@@ -3318,12 +3353,17 @@ function saveQuestionBody() {
       tbl.setAttribute('cellspacing', '0');
       tbl.setAttribute('cellpadding', '4');
       tbl.style.tableLayout = 'fixed';
-      tbl.style.borderCollapse = 'collapse';
-      tbl.style.border = '1.5px solid #000';
+      tbl.style.borderCollapse = 'separate';
+      tbl.style.borderSpacing = '0';
+      tbl.style.borderTop = '1.5px solid #000';
+      tbl.style.borderLeft = '1.5px solid #000';
       tbl.style.background = '#fff';
     });
     clone.querySelectorAll('td, th').forEach(cell => {
-      cell.style.border = '1.5px solid #000';
+      cell.style.borderTop = '0';
+      cell.style.borderLeft = '0';
+      cell.style.borderRight = '1.5px solid #000';
+      cell.style.borderBottom = '1.5px solid #000';
       cell.style.background = '#fff';
       cell.style.color = '#000';
       cell.style.textAlign = 'center';

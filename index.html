@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.18</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.19</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -51,6 +51,20 @@ h2{font-size:19px;margin:6px 0 8px}
 .logo-box{margin:8px 0}
 .logo-box img{max-width:120px;max-height:120px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
 
+/* Duplicate Dakhila Alert Styles */
+.dup-dakhila-err{
+  color:#c62828!important;
+  font-size:11.5px;
+  font-weight:800;
+  line-height:1.25;
+  margin-top:3px;
+}
+.dup-dakhila-input-err{
+  color:#c62828!important;
+  font-weight:800!important;
+  background:#ffebee!important;
+}
+
 /* Question Maker Styles */
 .q-toolbar-card{background:#fff;border:1px solid #666;border-radius:4px;padding:8px;margin-bottom:10px}
 .q-tool-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;align-items:center}
@@ -73,35 +87,31 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-seg-center{display:inline-block;text-align:center;width:100%}
 .q-seg-right{display:inline-block;text-align:right;width:100%}
 
-.q-math-block{display:inline-block;border:1px dashed #666;background:#fafafa;padding:4px 10px;margin:4px 2px;border-radius:3px;vertical-align:middle;font-family:"Noto Sans Bengali",system-ui,sans-serif}
+.q-math-block{display:inline-block;border:1px solid #333;background:#fafafa;padding:4px 10px;margin:4px 2px;border-radius:3px;vertical-align:middle;font-family:"Noto Sans Bengali",system-ui,sans-serif}
 .q-math-line{display:flex;justify-content:flex-end;gap:10px;font-size:15px;font-weight:700;line-height:1.35}
 .q-math-op-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;border-bottom:1.5px solid #111;padding-bottom:2px;min-width:68px}
 .q-math-ans{display:flex;justify-content:flex-end;font-size:15px;font-weight:700;padding-top:2px;min-height:22px}
 
-.q-box-wrapper{display:block;margin:8px 0;position:relative;width:100%}
-.q-box-table{border-collapse:collapse;table-layout:fixed;width:100%;border:1.5px solid #111}
+.q-box-wrapper{display:block;margin:10px 0;position:relative;width:100%}
+.q-box-table{border-collapse:collapse;table-layout:fixed;width:100%;border:1.5px solid #111;background:#fff}
 .q-box-cell{border:1.5px solid #111;vertical-align:middle;padding:4px 6px;position:relative;background:#fff;touch-action:none}
 .q-box-cell.q-cell-selected{background:#bbf7d0!important;outline:2.5px solid #15803d;outline-offset:-2px}
 .q-cell-editor{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
+  display:block;
   width:100%;
-  height:100%;
-  min-height:24px;
+  min-height:28px;
   outline:none;
   white-space:pre-wrap;
   word-break:break-word;
   overflow-wrap:break-word;
   line-height:1.35;
   font-size:14.5px;
+  text-align:center;
   cursor:text;
 }
-.q-cell-editor.align-left{align-items:flex-start;text-align:left}
-.q-cell-editor.align-right{align-items:flex-end;text-align:right}
-.q-cell-editor.align-center{align-items:center;text-align:center}
+.q-cell-editor.align-left{text-align:left}
+.q-cell-editor.align-right{text-align:right}
+.q-cell-editor.align-center{text-align:center}
 
 .result-sub-header-th{width:54px;min-width:54px;max-width:54px;height:138px;vertical-align:bottom!important;padding:6px 2px!important;background:#eceff4!important}
 .result-rotated-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:126px;overflow:hidden}
@@ -205,7 +215,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .routine-del-cls-btn:hover{background:#b00020;color:#fff}
 .routine-table td.routine-cls-col textarea.routine-sub-textarea{display:block;width:100%;min-height:24px;line-height:1.25;padding:1px 2px;font-size:12px;white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word;overflow:hidden;resize:none}
 .routine-table td.routine-period-col,.routine-table th.routine-period-col{min-width:132px;width:132px}
-.student-master-table th,.student-master-table td{height:27px;padding:2px 4px;font-size:13px}
+.student-master-table th,.student-master-table td{height:auto;min-height:27px;padding:3px 4px;font-size:13px;vertical-align:top}
 .student-master-table th.col-mobile,.student-master-table td.col-mobile{width:124px;min-width:124px}
 .student-master-table th.col-num-owner,.student-master-table td.col-num-owner{width:0.78in;min-width:0.78in;max-width:0.78in}
 textarea{resize:none}
@@ -214,7 +224,7 @@ textarea{resize:none}
 @media print{
   html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   *{box-sizing:border-box!important;box-shadow:none!important}
-  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.dakhila-suggest-box,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn,.q-toolbar-card{display:none!important}
+  header,.back,.actions,.classes,#home,.no-print,.admit-controls,.dakhila-suggest-box,.screen-heading-print-hide,.routine-sub-heading-print-hide,.routine-del-cls-btn,.q-toolbar-card,.dup-dakhila-err{display:none!important}
   select,input{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:none!important;outline:none!important}
   input{border:none!important}
   input[type="date"]::-webkit-calendar-picker-indicator,input[type="date"]::-webkit-inner-spin-button,input[type="date"]::-webkit-clear-button{display:none!important;-webkit-appearance:none!important;opacity:0!important;width:0!important;height:0!important}
@@ -232,17 +242,50 @@ textarea{resize:none}
   .sheet input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
   .sheet textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
 
-  /* প্রশ্নপত্রের ঘরগুলো প্রিন্টে বাধ্যতামূলকভাবে স্পষ্ট ও দৃশ্যমান রাখার নিয়ম */
+  /* প্রশ্নপত্রের ঘরগুলো প্রিন্টে পূর্ণ বক্স ও স্পষ্ট বর্ডারসহ দেখানোর নিয়ম */
   .q-paper-sheet{display:block!important;border:none!important;padding:0!important;min-height:auto!important;width:100%!important;overflow:visible!important}
   .q-editor-canvas{display:block!important;min-height:auto!important;width:100%!important;overflow:visible!important}
-  .q-math-block{display:inline-block!important;border:1px solid #333!important;background:transparent!important;padding:2px 6px!important}
-  .q-box-wrapper{display:block!important;margin:8px 0!important;padding:0!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  .q-box-wrapper table.q-box-table{display:table!important;width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1.2px solid #000!important;background:#fff!important}
+  .q-math-block{display:inline-block!important;border:1.5px solid #000!important;background:#fff!important;padding:4px 8px!important;margin:4px!important}
+  .q-box-wrapper{display:block!important;margin:10px 0!important;padding:0!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .q-box-wrapper table.q-box-table{
+    display:table!important;
+    width:100%!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+    border:1.5px solid #000!important;
+    background:#fff!important;
+  }
   .q-box-wrapper table.q-box-table tbody{display:table-row-group!important}
-  .q-box-wrapper table.q-box-table tr{display:table-row!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  .q-box-wrapper table.q-box-table td.q-box-cell{display:table-cell!important;border:1.2px solid #000!important;background:#fff!important;outline:none!important;vertical-align:middle!important;padding:4px 6px!important;min-height:36px!important;overflow:visible!important}
-  .q-box-wrapper table.q-box-table td.q-box-cell.q-cell-selected{background:#fff!important;outline:none!important}
-  .q-box-wrapper table.q-box-table .q-cell-editor{display:flex!important;flex-direction:column!important;justify-content:center!important;width:100%!important;min-height:28px!important;height:auto!important;font-size:13px!important;line-height:1.3!important;color:#000!important;overflow:visible!important}
+  .q-box-wrapper table.q-box-table tr{
+    display:table-row!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  .q-box-wrapper table.q-box-table td.q-box-cell{
+    display:table-cell!important;
+    border:1.5px solid #000!important;
+    background:#fff!important;
+    outline:none!important;
+    vertical-align:middle!important;
+    padding:5px 7px!important;
+    min-height:42px!important;
+    height:42px!important;
+    overflow:visible!important;
+  }
+  .q-box-wrapper table.q-box-table td.q-box-cell.q-cell-selected{
+    background:#fff!important;
+    outline:none!important;
+  }
+  .q-box-wrapper table.q-box-table .q-cell-editor{
+    display:block!important;
+    width:100%!important;
+    min-height:30px!important;
+    font-size:13px!important;
+    line-height:1.35!important;
+    color:#000!important;
+    overflow:visible!important;
+  }
 
   .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
   .inst-header-logo{max-height:34px!important;max-width:34px!important;flex-shrink:0!important}
@@ -316,7 +359,7 @@ textarea{resize:none}
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.18)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.19)</p>
 </header>
 
 <main>
@@ -374,9 +417,10 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.18';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v618';
+const APP_VERSION = '6.19';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v619';
 const LEGACY_STORE_KEYS = [
+  'madrasa_multi_user_profiles_v618',
   'madrasa_multi_user_profiles_v617',
   'madrasa_multi_user_profiles_v616',
   'madrasa_multi_user_profiles_v615',
@@ -424,7 +468,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v618';
+const IDB_NAME = 'MadrasaMediaDB_v619';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 let currentActiveFileKey = '';
@@ -909,13 +953,33 @@ function getAllSavedStudentsWithClass() {
   const out = [];
   for (const cls of getAllClasses()) {
     const list = appData.studentsByClass[cls] || [];
-    list.forEach(st => {
+    list.forEach((st, idx) => {
       if ((st.name || '').trim() !== '' || normalizeDakhilaKey(st.dakhila) !== '') {
-        out.push(Object.assign({ className: cls }, st));
+        out.push(Object.assign({ className: cls, rowIndex: idx }, st));
       }
     });
   }
   return out;
+}
+
+/* =========================================================
+   DAKHILA UNIQUENESS & AUTO-SUGGESTION HELPERS
+   ========================================================= */
+function findExistingStudentOwnerByDakhila(dakhilaVal, excludeClass, excludeIdx) {
+  const targetKey = normalizeDakhilaKey(dakhilaVal);
+  if (!targetKey) return null;
+  for (const cls of getAllClasses()) {
+    const list = appData.studentsByClass[cls] || [];
+    for (let i = 0; i < list.length; i++) {
+      if (cls === excludeClass && i === excludeIdx) continue;
+      const st = list[i];
+      const stKey = normalizeDakhilaKey(st?.dakhila || '');
+      if (stKey && stKey === targetKey) {
+        return Object.assign({ className: cls, rowIndex: i }, st);
+      }
+    }
+  }
+  return null;
 }
 
 function findMatchingStudentsByDakhila(queryVal) {
@@ -1107,7 +1171,7 @@ function setTopBar(backHtml, showPrintPdf) {
 }
 
 /* =========================================================
-   QUESTION MAKER (প্রশ্ন তৈরি করুন) — v6.18
+   QUESTION MAKER (প্রশ্ন তৈরি করুন) — v6.19
    ========================================================= */
 let savedCaretRange = null;
 let selectedQuestionCells = [];
@@ -1466,7 +1530,7 @@ function qToggleBoxMargin() {
     ? selectedQuestionCells.map(c => c.closest('.q-box-wrapper')).filter(Boolean)
     : Array.from(document.querySelectorAll('#qEditorCanvas .q-box-wrapper'));
   targets.forEach(w => {
-    w.style.margin = boxMarginToggleState ? '8px 0' : '16px 0';
+    w.style.margin = boxMarginToggleState ? '10px 0' : '18px 0';
   });
   syncQuestionPaperStateFromDom();
   saveData();
@@ -1475,7 +1539,7 @@ function qToggleBoxMargin() {
 function buildQuestionGridTableHtml(rows, cols, cellHeight, widthPercent) {
   const rCount = Math.max(1, parseInt(rows, 10) || 2);
   const cCount = Math.max(1, parseInt(cols, 10) || 3);
-  const hPx = Math.max(20, parseInt(cellHeight, 10) || 50);
+  const hPx = Math.max(24, parseInt(cellHeight, 10) || 50);
   const wPct = Math.min(100, Math.max(20, parseInt(widthPercent, 10) || 100));
 
   let trHtml = '';
@@ -1492,7 +1556,7 @@ function buildQuestionGridTableHtml(rows, cols, cellHeight, widthPercent) {
   }
 
   return `
-    <div class="q-box-wrapper" contenteditable="false" data-cell-height="${hPx}" style="width:${wPct}%;margin:8px 0">
+    <div class="q-box-wrapper" contenteditable="false" data-cell-height="${hPx}" style="width:${wPct}%;margin:10px 0">
       <table class="q-box-table" style="width:100%">
         <tbody>${trHtml}</tbody>
       </table>
@@ -1507,7 +1571,7 @@ function insertQuestionBoxAtCaret() {
 
   const rCount = Math.max(1, parseInt(document.getElementById('qRowsInput')?.value || qp.rows || 2, 10));
   const cCount = Math.max(1, parseInt(document.getElementById('qColsInput')?.value || qp.cols || 3, 10));
-  const hPx = Math.max(20, parseInt(document.getElementById('qHeightInput')?.value || qp.cellHeight || 50, 10));
+  const hPx = Math.max(24, parseInt(document.getElementById('qHeightInput')?.value || qp.cellHeight || 50, 10));
   const wPct = Math.min(100, Math.max(20, parseInt(document.getElementById('qWidthPctInput')?.value || qp.widthPercent || 100, 10)));
 
   qp.rows = rCount;
@@ -1988,6 +2052,7 @@ function openStudentsHub(selectedClass, showClassGridOnly) {
       </div>
     </div>
   `;
+  refreshMasterDuplicateWarnings(activeCls);
 }
 
 function addNewClassFromStudents() {
@@ -2039,7 +2104,7 @@ function renderStudentMasterTable(cls) {
         <thead>
           <tr>
             <th style="width:44px">ক্রমিক</th>
-            <th style="width:64px">দাখিলা</th>
+            <th style="width:92px">দাখিলা</th>
             <th style="width:52px">রোল</th>
             <th style="width:120px">ছাত্র/ছাত্রীর নাম</th>
             <th style="width:110px">পিতার নাম</th>
@@ -2052,7 +2117,10 @@ function renderStudentMasterTable(cls) {
           ${list.map((st, i) => `
             <tr>
               <td class="center num-en">${i + 1}</td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'dakhila','dash')" onblur="commitMasterSingleField(this,'${qCls}',${i},'dakhila','dash')"></td>
+              <td style="position:relative">
+                <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterDakhilaEdit(this,'${qCls}',${i})" onblur="commitMasterDakhilaField(this,'${qCls}',${i})">
+                <div id="mst_dak_err_${i}" class="dup-dakhila-err"></div>
+              </td>
               <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'roll',true)" onblur="commitMasterSingleField(this,'${qCls}',${i},'roll',true)"></td>
               <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'name',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'name',false)"></td>
               <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'father',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'father',false)"></td>
@@ -2065,6 +2133,150 @@ function renderStudentMasterTable(cls) {
       </table>
     </div>
   `;
+}
+
+function applyExistingStudentIntoMasterRow(cls, idx, ownerSt) {
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt || !ownerSt) return;
+  const dakFormatted = formatEnglishWithDashEvery5(ownerSt.dakhila || '');
+  currentSt.dakhila = dakFormatted;
+  currentSt.roll = formatEnglishDigits(ownerSt.roll || '');
+  currentSt.name = ownerSt.name || '';
+  currentSt.father = ownerSt.father || '';
+  currentSt.village = ownerSt.village || '';
+  currentSt.mobile = formatMobile11WithSingleDash(ownerSt.mobile || '');
+  currentSt.numOwner = ownerSt.numOwner || '';
+
+  const dEl = document.getElementById(`mst_dak_${idx}`);
+  const rEl = document.getElementById(`mst_roll_${idx}`);
+  const nEl = document.getElementById(`mst_name_${idx}`);
+  const fEl = document.getElementById(`mst_fat_${idx}`);
+  const vEl = document.getElementById(`mst_vil_${idx}`);
+  const mEl = document.getElementById(`mst_mob_${idx}`);
+  const oEl = document.getElementById(`mst_own_${idx}`);
+  if (dEl) dEl.value = currentSt.dakhila;
+  if (rEl) rEl.value = currentSt.roll;
+  if (nEl) nEl.value = currentSt.name;
+  if (fEl) fEl.value = currentSt.father;
+  if (vEl) vEl.value = currentSt.village;
+  if (mEl) mEl.value = currentSt.mobile;
+  if (oEl) oEl.value = currentSt.numOwner;
+
+  refreshMasterCountLabel(cls);
+  refreshMasterDuplicateWarnings(cls);
+  saveData();
+}
+
+function setMasterRowDuplicateWarningUi(idx, ownerSt) {
+  const inp = document.getElementById(`mst_dak_${idx}`);
+  const errBox = document.getElementById(`mst_dak_err_${idx}`);
+  if (ownerSt) {
+    if (inp) inp.classList.add('dup-dakhila-input-err');
+    if (errBox) {
+      const ownerInfo = ownerSt.name ? ` (${ownerSt.name} — ${ownerSt.className || ''})` : ` (${ownerSt.className || ''})`;
+      errBox.textContent = `এই দাখিলায় পূর্বে একজন আছে${ownerInfo}। নতুন করে কাউকে এই দাখিলায় লেখা যাবে না।`;
+    }
+  } else {
+    if (inp) inp.classList.remove('dup-dakhila-input-err');
+    if (errBox) errBox.textContent = '';
+  }
+}
+
+function refreshMasterDuplicateWarnings(cls) {
+  const list = getStudents(cls);
+  list.forEach((st, idx) => {
+    const owner = findExistingStudentOwnerByDakhila(st.dakhila, cls, idx);
+    setMasterRowDuplicateWarningUi(idx, owner);
+  });
+}
+
+function onMasterDakhilaEdit(inputEl, cls, idx) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt) return;
+
+  hideAllDakhilaPopups();
+
+  if (!formatted.trim()) {
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, null);
+    refreshMasterCountLabel(cls);
+    saveData();
+    return;
+  }
+
+  const owner = findExistingStudentOwnerByDakhila(formatted, cls, idx);
+  if (owner) {
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, owner);
+
+    const popup = document.createElement('div');
+    popup.className = 'dakhila-suggest-box';
+    const item = document.createElement('div');
+    item.className = 'dakhila-suggest-item';
+    item.style.color = '#b71c1c';
+    item.textContent = `এই দাখিলায় পূর্বে একজন আছে: ${owner.name || 'নামহীন'} (${owner.className || ''}) — চাপ দিলে তথ্য আসবে`;
+    item.onclick = () => {
+      applyExistingStudentIntoMasterRow(cls, idx, owner);
+      hideAllDakhilaPopups();
+    };
+    popup.appendChild(item);
+    inputEl.parentElement.appendChild(popup);
+    return;
+  }
+
+  currentSt.dakhila = formatted;
+  setMasterRowDuplicateWarningUi(idx, null);
+  refreshMasterCountLabel(cls);
+  saveData();
+
+  const matches = findMatchingStudentsByDakhila(formatted);
+  if (matches.length > 0) {
+    const popup = document.createElement('div');
+    popup.className = 'dakhila-suggest-box';
+    matches.slice(0, 6).forEach(st => {
+      const item = document.createElement('div');
+      item.className = 'dakhila-suggest-item';
+      item.textContent = `${st.name || 'নামহীন'} (দাখিলা: ${st.dakhila || '-'} | ${st.className || ''})`;
+      item.onclick = () => {
+        applyExistingStudentIntoMasterRow(cls, idx, st);
+        hideAllDakhilaPopups();
+      };
+      popup.appendChild(item);
+    });
+    inputEl.parentElement.appendChild(popup);
+  }
+}
+
+function commitMasterDakhilaField(inputEl, cls, idx) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt) return;
+
+  if (!formatted.trim()) {
+    inputEl.value = '';
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, null);
+    saveData();
+    return;
+  }
+
+  const owner = findExistingStudentOwnerByDakhila(formatted, cls, idx);
+  if (owner) {
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, owner);
+    saveData();
+    return;
+  }
+
+  inputEl.value = formatted;
+  currentSt.dakhila = formatted;
+  setMasterRowDuplicateWarningUi(idx, null);
+  saveData();
 }
 
 function refreshMasterCountLabel(cls) {
@@ -2105,10 +2317,29 @@ function commitMasterSingleField(inputEl, cls, idx, field, fmtMode) {
 function commitAllMasterFields(cls) {
   const list = getStudents(cls);
   const mapIds = [
-    ['dak', 'dakhila', 'dash'], ['roll', 'roll', true], ['name', 'name', false],
+    ['roll', 'roll', true], ['name', 'name', false],
     ['fat', 'father', false], ['vil', 'village', false], ['mob', 'mobile', 'mobile11'], ['own', 'numOwner', false]
   ];
   list.forEach((st, i) => {
+    const dakEl = document.getElementById(`mst_dak_${i}`);
+    if (dakEl) {
+      const formattedDak = formatEnglishWithDashEvery5(dakEl.value);
+      if (!formattedDak.trim()) {
+        st.dakhila = '';
+        dakEl.value = '';
+        setMasterRowDuplicateWarningUi(i, null);
+      } else {
+        const owner = findExistingStudentOwnerByDakhila(formattedDak, cls, i);
+        if (owner) {
+          st.dakhila = '';
+          setMasterRowDuplicateWarningUi(i, owner);
+        } else {
+          st.dakhila = formattedDak;
+          dakEl.value = formattedDak;
+          setMasterRowDuplicateWarningUi(i, null);
+        }
+      }
+    }
     mapIds.forEach(([domKey, propKey, fmtMode]) => {
       const el = document.getElementById(`mst_${domKey}_${i}`);
       if (el) st[propKey] = formatMasterFieldVal(el.value, fmtMode);
@@ -2116,6 +2347,7 @@ function commitAllMasterFields(cls) {
   });
   refreshMasterCountLabel(cls);
   saveData();
+  alert('ছাত্র-ছাত্রীর তথ্য সেভ হয়েছে।');
 }
 
 function handleEnDigitsInput(inputEl, cb) {

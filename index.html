@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>মাদ্রাসা ব্যবস্থাপনা — v6.20</title>
+<title>মাদ্রাসা ব্যবস্থাপনা — v6.19</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:text;user-select:text}
 html,body{max-width:100%;overflow-x:hidden;-webkit-user-select:text;user-select:text}
@@ -52,8 +52,18 @@ h2{font-size:19px;margin:6px 0 8px}
 .logo-box img{max-width:120px;max-height:120px;border:1px solid #ccc;padding:3px;background:#fff;display:block}
 
 /* Duplicate Dakhila Alert Styles */
-.dup-dakhila-err{color:#c62828!important;font-size:11.5px;font-weight:800;line-height:1.25;margin-top:3px}
-.dup-dakhila-input-err{color:#c62828!important;font-weight:800!important;background:#ffebee!important}
+.dup-dakhila-err{
+  color:#c62828!important;
+  font-size:11.5px;
+  font-weight:800;
+  line-height:1.25;
+  margin-top:3px;
+}
+.dup-dakhila-input-err{
+  color:#c62828!important;
+  font-weight:800!important;
+  background:#ffebee!important;
+}
 
 /* Question Maker Styles */
 .q-toolbar-card{background:#fff;border:1px solid #666;border-radius:4px;padding:8px;margin-bottom:10px}
@@ -66,6 +76,7 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-grid-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .q-grid-cfg-item{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700}
 .q-grid-cfg-item input{width:76px;padding:5px 7px;border:1px solid #555;border-radius:3px;font-size:13.5px;font-weight:700;text-align:center}
+
 .q-paper-sheet{background:#fff;border:1.5px solid #222;border-radius:3px;padding:18px 20px;min-height:460px;position:relative}
 .q-paper-header{text-align:center;border-bottom:1.5px solid #222;padding-bottom:8px;margin-bottom:12px}
 .q-paper-inst-name{font-size:18px;font-weight:900;color:#0b2c59;line-height:1.25}
@@ -75,15 +86,29 @@ h2{font-size:19px;margin:6px 0 8px}
 .q-seg-left{display:inline-block;text-align:left;width:100%}
 .q-seg-center{display:inline-block;text-align:center;width:100%}
 .q-seg-right{display:inline-block;text-align:right;width:100%}
+
 .q-math-block{display:inline-block;border:1px solid #333;background:#fafafa;padding:4px 10px;margin:4px 2px;border-radius:3px;vertical-align:middle;font-family:"Noto Sans Bengali",system-ui,sans-serif}
 .q-math-line{display:flex;justify-content:flex-end;gap:10px;font-size:15px;font-weight:700;line-height:1.35}
 .q-math-op-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;border-bottom:1.5px solid #111;padding-bottom:2px;min-width:68px}
 .q-math-ans{display:flex;justify-content:flex-end;font-size:15px;font-weight:700;padding-top:2px;min-height:22px}
+
 .q-box-wrapper{display:block;margin:10px 0;position:relative;width:100%}
 .q-box-table{border-collapse:collapse;table-layout:fixed;width:100%;border:1.5px solid #111;background:#fff}
 .q-box-cell{border:1.5px solid #111;vertical-align:middle;padding:4px 6px;position:relative;background:#fff;touch-action:none}
 .q-box-cell.q-cell-selected{background:#bbf7d0!important;outline:2.5px solid #15803d;outline-offset:-2px}
-.q-cell-editor{display:block;width:100%;min-height:28px;outline:none;white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word;line-height:1.35;font-size:14.5px;text-align:center;cursor:text}
+.q-cell-editor{
+  display:block;
+  width:100%;
+  min-height:28px;
+  outline:none;
+  white-space:pre-wrap;
+  word-break:break-word;
+  overflow-wrap:break-word;
+  line-height:1.35;
+  font-size:14.5px;
+  text-align:center;
+  cursor:text;
+}
 .q-cell-editor.align-left{text-align:left}
 .q-cell-editor.align-right{text-align:right}
 .q-cell-editor.align-center{text-align:center}
@@ -118,17 +143,23 @@ h2{font-size:19px;margin:6px 0 8px}
 .mini-inst{font-size:11px;font-weight:900;color:#0b2c59;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-addr{font-size:8.5px;font-weight:700;color:#222;line-height:1.25;margin-top:3px}
 .mini-cls{font-size:10.5px;font-weight:400;color:#1b263b;line-height:1.25;margin-top:3px}
+
 .mini-exam-meta{text-align:center;line-height:1.25;margin-top:5px}
 .mini-exam{display:inline-block;background:transparent!important;color:#111!important;font-size:9.5px;font-weight:800;padding:1px 6px;border:none!important;border-radius:0;line-height:1.25}
+
 .mini-badge-row{text-align:center;margin-top:6px}
 .mini-badge{display:inline-block;background:linear-gradient(135deg,#0f5132 0%,#198754 55%,#0b3d26 100%)!important;color:#fff8e1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12.5px;font-weight:800;padding:3px 22px;border-radius:4px;border:1.5px solid #d4af37;box-shadow:0 2px 0 #8c6210;line-height:1.25;letter-spacing:0.3px}
+
 .mini-years-line{display:flex;justify-content:center;gap:28px;font-size:8.5px;font-weight:800;color:#111;margin-top:6px;padding-bottom:5px;border-bottom:1.2px solid #333}
+
 .mini-fields{display:grid;grid-template-columns:1.12fr 0.88fr;gap:8px 18px;font-size:8.5px;line-height:1.25;margin-top:10px;padding:0 2px}
 .mini-field-item{display:flex;align-items:baseline;gap:4px;border-bottom:1px solid #777;min-width:0;padding-bottom:2px}
 .mini-field-item strong{flex-shrink:0;font-size:8.5px;font-weight:800;color:#111}
 .mini-field-item input,.mini-field-item span{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:8.5px;font-weight:700;color:#111;padding:0;line-height:1.25}
+
 .mini-sigs{display:flex;justify-content:space-between;gap:20px;font-size:8px;font-weight:800;color:#111;padding:0 8px;margin-top:22px}
 .mini-sigs>div{width:44%;text-align:center;border-top:1px solid #444;padding-top:3px;line-height:1.2}
+
 .mini-foot-note{font-size:7.5px;font-weight:700;color:#222;text-align:left;margin-top:14px;line-height:1.2}
 
 .personal-result-sheet{position:relative;overflow:hidden;width:100%;max-width:860px;margin:10px auto;padding:12px 16px 14px;background:#fff;border:3px solid #153e75;border-radius:2px}
@@ -201,22 +232,134 @@ textarea{resize:none}
   .screen.active{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important}
   #viewContainer{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
   .print-only{display:block!important;text-align:center;margin-bottom:3px;width:100%!important}
+
   .sheet,.sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #333!important}
   .sheet th,.sheet td{height:auto!important;min-height:14px!important;padding:1.5px 2px!important;font-size:7px!important;line-height:1.15!important;border:1px solid #333!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+  .routine-table th.routine-period-col,.routine-table td.routine-period-col{width:15%!important;min-width:0!important;font-size:7px!important}
+  .routine-table th.routine-cls-col,.routine-table td.routine-cls-col{width:auto!important;min-width:0!important}
+  .exam-date-picker-input,.exam-day-auto{font-size:7px!important;line-height:1.12!important;height:auto!important;padding:0!important}
+  .fail-cell{background:#ffcdd2!important;color:#b71c1c!important;font-weight:800!important}
+  .sheet input{min-height:12px!important;height:12px!important;padding:0 1px!important;font-size:7px!important;border:none!important;background:transparent!important}
+  .sheet textarea{display:block!important;width:100%!important;height:auto!important;min-height:13px!important;padding:0 1px!important;font-size:7px!important;line-height:1.15!important;white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important;border:none!important;background:transparent!important}
+
+  /* প্রশ্নপত্রের ঘরগুলো প্রিন্টে পূর্ণ বক্স ও স্পষ্ট বর্ডারসহ দেখানোর নিয়ম */
   .q-paper-sheet{display:block!important;border:none!important;padding:0!important;min-height:auto!important;width:100%!important;overflow:visible!important}
   .q-editor-canvas{display:block!important;min-height:auto!important;width:100%!important;overflow:visible!important}
+  .q-math-block{display:inline-block!important;border:1.5px solid #000!important;background:#fff!important;padding:4px 8px!important;margin:4px!important}
   .q-box-wrapper{display:block!important;margin:10px 0!important;padding:0!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  .q-box-wrapper table.q-box-table{display:table!important;width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1.5px solid #000!important;background:#fff!important}
-  .q-box-wrapper table.q-box-table tr{display:table-row!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  .q-box-wrapper table.q-box-table td.q-box-cell{display:table-cell!important;border:1.5px solid #000!important;background:#fff!important;outline:none!important;vertical-align:middle!important;padding:5px 7px!important;min-height:42px!important;height:42px!important;overflow:visible!important}
-  .q-box-wrapper table.q-box-table .q-cell-editor{display:block!important;width:100%!important;min-height:30px!important;font-size:13px!important;line-height:1.35!important;color:#000!important;overflow:visible!important}
+  .q-box-wrapper table.q-box-table{
+    display:table!important;
+    width:100%!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+    border:1.5px solid #000!important;
+    background:#fff!important;
+  }
+  .q-box-wrapper table.q-box-table tbody{display:table-row-group!important}
+  .q-box-wrapper table.q-box-table tr{
+    display:table-row!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  .q-box-wrapper table.q-box-table td.q-box-cell{
+    display:table-cell!important;
+    border:1.5px solid #000!important;
+    background:#fff!important;
+    outline:none!important;
+    vertical-align:middle!important;
+    padding:5px 7px!important;
+    min-height:42px!important;
+    height:42px!important;
+    overflow:visible!important;
+  }
+  .q-box-wrapper table.q-box-table td.q-box-cell.q-cell-selected{
+    background:#fff!important;
+    outline:none!important;
+  }
+  .q-box-wrapper table.q-box-table .q-cell-editor{
+    display:block!important;
+    width:100%!important;
+    min-height:30px!important;
+    font-size:13px!important;
+    line-height:1.35!important;
+    color:#000!important;
+    overflow:visible!important;
+  }
+
+  .inst-header-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:0 0 4px 0!important;padding:0 0 3px 0!important;border-bottom:1px solid #333!important}
+  .inst-header-logo{max-height:34px!important;max-width:34px!important;flex-shrink:0!important}
+  .card{border:none!important;padding:0!important;margin:0 0 4px 0!important;width:100%!important;background:transparent!important}
+  .sheet-wrap{overflow:visible!important;border:none!important;width:100%!important;margin:0!important}
+
+  .class-result-top-bar{display:flex!important;justify-content:flex-end!important;align-items:flex-start!important;margin-bottom:6px!important}
+  .class-result-mark-dist{max-width:230px!important;margin-top:0!important}
+  .class-result-mark-dist .grade-scale-table{font-size:8.5px!important}
+  .class-result-mark-dist .grade-scale-table th,.class-result-mark-dist .grade-scale-table td{padding:1.5px 4px!important}
+  .class-result-sheet .sheet,.class-result-sheet .sheet.wide-sheet{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border:1px solid #222!important}
+  .class-result-sheet .sheet th,.class-result-sheet .sheet td{height:auto!important;min-height:18px!important;padding:2.5px 2px!important;font-size:8.5px!important;line-height:1.22!important;border:1px solid #222!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:break-word!important}
+  .class-result-sheet th.result-sub-header-th{height:110px!important;vertical-align:bottom!important;padding:4px 1px!important}
+  .class-result-sheet .result-rotated-wrap{height:102px!important}
+  .class-result-sheet .result-rotated-text{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font-size:8.5px!important;line-height:1.12!important;max-height:98px!important;max-width:38px!important}
+  .class-result-sheet .sheet input{min-height:14px!important;height:14px!important;padding:0 1px!important;font-size:8.5px!important;border:none!important;background:transparent!important}
+
+  .personal-result-sheet{max-width:100%!important;width:100%!important;margin:0 auto!important;padding:10px 14px 12px!important;border:2.5px solid #153e75!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .personal-result-sheet::before{inset:3.5px!important}
+  .pr-inst-name{font-size:17px!important;line-height:1.18!important}
+  .pr-inst-addr{font-size:11.5px!important;line-height:1.15!important}
+  .pr-left-logo-col{width:42px!important;padding-top:14px!important}
+  .pr-left-logo-col img{width:38px!important;height:38px!important}
+  .pr-exam-title{font-size:12px!important;margin-top:3px!important}
+  .pr-sheet-badge{font-size:14px!important;padding:2.5px 16px!important;margin:4px 0!important}
+  .pr-top-split{gap:10px!important;margin-top:6px!important}
+  .pr-info-table{font-size:11px!important}
+  .pr-info-table td{padding:2px 3px!important}
+  .pr-info-label{width:98px!important}
+  .pr-info-val{font-size:11px!important;padding:1px 2px!important;border:none!important}
+  .grade-scale-table{font-size:10px!important}
+  .grade-scale-table th,.grade-scale-table td{padding:2px 5px!important;line-height:1.15!important}
+  .pr-subj-table th,.pr-subj-table td{padding:2.5px 5px!important;font-size:10.5px!important;line-height:1.15!important}
+  .admit-ref-signatures{margin-top:30px!important;padding:0 8px 2px!important;font-size:11px!important}
+
+  .single-admit-stage{display:flex!important;justify-content:center!important;margin:0 auto!important;width:100%!important}
+  .single-admit-stage .admit-mini-card{width:112mm!important;max-width:112mm!important;min-height:0!important;margin:0 auto!important;padding:12px 14px 12px!important;border:2px solid #b58d28!important}
+  .single-admit-stage .mini-logo{width:34px!important;height:34px!important}
+  .single-admit-stage .mini-inst{font-size:10.5px!important;line-height:1.2!important;white-space:nowrap!important}
+  .single-admit-stage .mini-addr{font-size:8px!important;line-height:1.2!important;margin-top:2px!important}
+  .single-admit-stage .mini-cls{font-size:10px!important;font-weight:400!important;line-height:1.2!important;margin-top:2px!important}
+  .single-admit-stage .mini-exam{font-size:9px!important;font-weight:800!important;background:none!important;color:#111!important;border:none!important;padding:1px 4px!important}
+  .single-admit-stage .mini-badge{font-size:12px!important;padding:2.5px 20px!important;background:linear-gradient(135deg,#0f5132 0%,#198754 55%,#0b3d26 100%)!important;color:#fff8e1!important;border:1.5px solid #d4af37!important;border-radius:4px!important;box-shadow:0 2px 0 #8c6210!important}
+  .single-admit-stage .mini-years-line{font-size:8px!important;gap:24px!important;padding-bottom:5px!important}
+  .single-admit-stage .mini-fields{gap:6px 16px!important;font-size:8px!important;margin-top:8px!important}
+  .single-admit-stage .mini-field-item strong{font-size:8px!important}
+  .single-admit-stage .mini-field-item input,.single-admit-stage .mini-field-item span{font-size:8px!important}
+  .single-admit-stage .mini-sigs{gap:16px!important;font-size:7.5px!important;margin-top:18px!important;padding:0 6px!important}
+  .single-admit-stage .mini-foot-note{font-size:7px!important;margin-top:12px!important}
+
+  .multi-admit-pages{display:block!important;margin:0!important;width:100%!important}
+  .admit-a4-page{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin-bottom:8px!important;page-break-after:always!important;break-after:page!important;overflow:visible!important}
+  .admit-a4-page:last-child{page-break-after:auto!important;break-after:auto!important;margin-bottom:0!important}
+
+  .admit-a4-page .admit-mini-card{width:100%!important;max-width:100%!important;min-height:0!important;padding:8px 11px 8px!important;border:1.8px solid #b58d28!important}
+  .admit-a4-page .mini-logo{width:28px!important;height:28px!important}
+  .admit-a4-page .mini-inst{font-size:9.5px!important;line-height:1.18!important;white-space:nowrap!important}
+  .admit-a4-page .mini-addr{font-size:7.5px!important;line-height:1.15!important;margin-top:2px!important}
+  .admit-a4-page .mini-cls{font-size:9px!important;font-weight:400!important;line-height:1.15!important;margin-top:2px!important}
+  .admit-a4-page .mini-exam{font-size:8px!important;font-weight:800!important;background:none!important;color:#111!important;border:none!important;padding:1px 4px!important}
+  .admit-a4-page .mini-badge{font-size:10.5px!important;padding:2px 14px!important;background:linear-gradient(135deg,#0f5132 0%,#198754 55%,#0b3d26 100%)!important;color:#fff8e1!important;border:1.5px solid #d4af37!important;border-radius:4px!important;box-shadow:0 1.5px 0 #8c6210!important}
+  .admit-a4-page .mini-years-line{font-size:7.5px!important;gap:14px!important;padding-bottom:3px!important}
+  .admit-a4-page .mini-fields{gap:4px 10px!important;font-size:8px!important;margin-top:5px!important}
+  .admit-a4-page .mini-field-item strong{font-size:7.5px!important}
+  .admit-a4-page .mini-field-item input,.admit-a4-page .mini-field-item span{font-size:8px!important}
+  .admit-a4-page .mini-sigs{gap:10px!important;font-size:7.5px!important;margin-top:11px!important;padding:0 4px!important}
+  .admit-a4-page .mini-foot-note{font-size:6.8px!important;margin-top:6px!important}
 }
 </style>
 </head>
 <body>
 <header>
   <h1>মাদ্রাসা ব্যবস্থাপনা</h1>
-  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.20)</p>
+  <p id="statusText">বেতন • পরীক্ষার ফি • রুটিন • ফলাফল • প্রশ্ন তৈরি (v6.19)</p>
 </header>
 
 <main>
@@ -232,13 +375,15 @@ textarea{resize:none}
         <textarea id="instAddrInput" rows="2" oninput="onHomeTextChange('institutionAddress',this.value)"></textarea>
       </div>
       <div class="field-block">
-        <label>মাদ্রাসার লোগো</label>
+        <label>মাদ্রাসার লোগো (যেকোনো সাইজ, রিফ্রেশ দিলেও সেভ থাকবে)</label>
         <input type="file" accept="image/*" onchange="handleLogoUpload(this)">
         <div class="logo-box" id="logoPreviewBox"></div>
-        <div class="actions"><button type="button" class="action" onclick="removeLogo()">🗑️ লোগো সরান</button></div>
+        <div class="actions">
+          <button type="button" class="action" onclick="removeLogo()">🗑️ লোগো সরান</button>
+        </div>
       </div>
       <div class="field-block">
-        <label>জলছাপ ছবি</label>
+        <label>জলছাপ ছবি (যেকোনো সাইজ, রিফ্রেশ দিলেও সেভ থাকবে)</label>
         <input type="file" accept="image/*" onchange="handleWatermarkUpload(this)">
         <div class="logo-box" id="wmPreviewBox"></div>
         <div class="q-meta-pair" style="margin-top:8px">
@@ -272,10 +417,9 @@ textarea{resize:none}
 </main>
 
 <script>
-const APP_VERSION = '6.20';
-const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v620';
+const APP_VERSION = '6.19';
+const MULTI_STORE_KEY = 'madrasa_multi_user_profiles_v619';
 const LEGACY_STORE_KEYS = [
-  'madrasa_multi_user_profiles_v619',
   'madrasa_multi_user_profiles_v618',
   'madrasa_multi_user_profiles_v617',
   'madrasa_multi_user_profiles_v616',
@@ -324,7 +468,7 @@ const JAMAT_CLASSES = [
 ];
 const EXAM_TYPES_LIST = ['মাসিক পরীক্ষা','প্রথম সাময়িক পরীক্ষা','দ্বিতীয় সাময়িক পরীক্ষা','বার্ষিক পরীক্ষা'];
 
-const IDB_NAME = 'MadrasaMediaDB_v620';
+const IDB_NAME = 'MadrasaMediaDB_v619';
 const IDB_STORE = 'mediaStore';
 let idbInstance = null;
 let currentActiveFileKey = '';
@@ -332,8 +476,11 @@ let currentActiveFileKey = '';
 function setActiveHomeMenuHighlight(menuKey) {
   currentActiveFileKey = menuKey || '';
   document.querySelectorAll('#homeMenuGrid button[data-menu-key]').forEach(btn => {
-    if (menuKey && btn.dataset.menuKey === menuKey) btn.classList.add('active-file-opt');
-    else btn.classList.remove('active-file-opt');
+    if (menuKey && btn.dataset.menuKey === menuKey) {
+      btn.classList.add('active-file-opt');
+    } else {
+      btn.classList.remove('active-file-opt');
+    }
   });
 }
 
@@ -345,18 +492,27 @@ function openMediaDB() {
       const req = indexedDB.open(IDB_NAME, 1);
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
       };
-      req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
+      req.onsuccess = (e) => {
+        idbInstance = e.target.result;
+        resolve(idbInstance);
+      };
       req.onerror = () => resolve(null);
-    } catch (err) { resolve(null); }
+    } catch (err) {
+      resolve(null);
+    }
   });
 }
 
 function saveMediaToIDB(profileId, kind, dataUrl) {
   const val = dataUrl || '';
   if (val.length < 1800000) {
-    try { localStorage.setItem(`md_img_${profileId}_${kind}`, val); } catch (e) {}
+    try {
+      localStorage.setItem(`md_img_${profileId}_${kind}`, val);
+    } catch (e) {}
   } else {
     try { localStorage.removeItem(`md_img_${profileId}_${kind}`); } catch (e) {}
   }
@@ -364,7 +520,8 @@ function saveMediaToIDB(profileId, kind, dataUrl) {
     if (!db) return;
     try {
       const tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).put(val, `${profileId}__${kind}`);
+      const store = tx.objectStore(IDB_STORE);
+      store.put(val, `${profileId}__${kind}`);
     } catch (e) {}
   });
 }
@@ -375,14 +532,22 @@ async function loadMediaFromIDB(profileId, kind) {
     const idbVal = await new Promise((resolve) => {
       try {
         const tx = db.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).get(`${profileId}__${kind}`);
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.get(`${profileId}__${kind}`);
         req.onsuccess = () => resolve(req.result || '');
         req.onerror = () => resolve('');
-      } catch (e) { resolve(''); }
+      } catch (e) {
+        resolve('');
+      }
     });
     if (idbVal) return idbVal;
   }
-  try { return localStorage.getItem(`md_img_${profileId}_${kind}`) || ''; } catch (e) { return ''; }
+
+  try {
+    return localStorage.getItem(`md_img_${profileId}_${kind}`) || '';
+  } catch (e) {
+    return '';
+  }
 }
 
 function readUploadedImageExact(file) {
@@ -413,12 +578,16 @@ function toEnDigits(str) {
   return String(str ?? '').replace(/[০-৯]/g, d => bn[d]);
 }
 
-function formatEnglishDigits(val) { return toEnDigits(val).replace(/[^0-9]/g, ''); }
+function formatEnglishDigits(val) {
+  return toEnDigits(val).replace(/[^0-9]/g, '');
+}
 
 function formatEnglishWithDashEvery5(val) {
   const digits = formatEnglishDigits(val);
   const parts = [];
-  for (let i = 0; i < digits.length; i += 5) parts.push(digits.slice(i, i + 5));
+  for (let i = 0; i < digits.length; i += 5) {
+    parts.push(digits.slice(i, i + 5));
+  }
   return parts.join('-');
 }
 
@@ -428,14 +597,27 @@ function formatMobile11WithSingleDash(val) {
   return digits.slice(0, 5) + '-' + digits.slice(5);
 }
 
-function normalizeDakhilaKey(val) { return toEnDigits(val || '').replace(/[^0-9]/g, '').trim(); }
-function parseNum(val) { const n = parseFloat(toEnDigits(val).replace(/[^0-9.-]/g, '')); return isNaN(n) ? 0 : n; }
-function formatSmartNumber(n) { return Math.abs(n - Math.round(n)) < 1e-6 ? String(Math.round(n)) : Number(n.toFixed(2)).toString(); }
+function normalizeDakhilaKey(val) {
+  return toEnDigits(val || '').replace(/[^0-9]/g, '').trim();
+}
+
+function parseNum(val) {
+  const cleaned = toEnDigits(val).replace(/[^0-9.-]/g, '');
+  const n = parseFloat(cleaned);
+  return isNaN(n) ? 0 : n;
+}
+
+function formatSmartNumber(n) {
+  if (Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n));
+  return Number(n.toFixed(2)).toString();
+}
 
 function getYearPairs() {
   const nowYear = new Date().getFullYear();
+  const startYear = nowYear - 3;
+  const endYear = nowYear + 10;
   const pairs = [];
-  for (let y = nowYear - 3; y <= nowYear + 10; y++) {
+  for (let y = startYear; y <= endYear; y++) {
     const nextY = y + 1;
     const hijriStart = y - 579;
     pairs.push({
@@ -447,26 +629,36 @@ function getYearPairs() {
 }
 
 function getArabicYearForEnglish(enYear) {
-  const found = getYearPairs().find(p => p.en === enYear);
+  const pairs = getYearPairs();
+  const found = pairs.find(p => p.en === enYear);
   if (found) return found.ar;
   const m = toEnDigits(enYear || '').match(/(\d{4})/);
-  if (m) { const h = parseInt(m[1], 10) - 579; return `${toBnDigits(h)}-${toBnDigits(h + 1)} হিজরী`; }
-  return '১৪৪৭-১৪৪৮ হিজরী';
+  if (m) {
+    const h = parseInt(m[1], 10) - 579;
+    return `${toBnDigits(h)}-${toBnDigits(h + 1)} হিজরী`;
+  }
+  return pairs[3]?.ar || '১৪৪৭-১৪৪৮ হিজরী';
 }
 
 function getEnglishYearForArabic(arYear) {
-  const found = getYearPairs().find(p => p.ar === arYear);
+  const pairs = getYearPairs();
+  const found = pairs.find(p => p.ar === arYear);
   if (found) return found.en;
   const m = toEnDigits(arYear || '').match(/(\d{3,4})/);
-  if (m) { const g = parseInt(m[1], 10) + 579; return `${toBnDigits(g)}-${toBnDigits(g + 1)} ইংরেজি`; }
-  return '২০২৬-২০২৭ ইংরেজি';
+  if (m) {
+    const g = parseInt(m[1], 10) + 579;
+    return `${toBnDigits(g)}-${toBnDigits(g + 1)} ইংরেজি`;
+  }
+  return pairs[3]?.en || '২০২৬-২০২৭ ইংরেজি';
 }
 
 function isSubjectFailedMark(rawVal) {
-  const cleaned = toEnDigits(String(rawVal ?? '')).trim();
+  if (rawVal === undefined || rawVal === null) return false;
+  const cleaned = toEnDigits(String(rawVal)).trim();
   if (cleaned === '') return false;
   const num = parseFloat(cleaned);
-  return !isNaN(num) && num <= 32;
+  if (isNaN(num)) return false;
+  return num <= 32;
 }
 
 function getMeritByAverageMark(avgVal) {
@@ -489,12 +681,14 @@ function numberToBanglaWords(num) {
     if (n === 0) return '';
     if (n < 10) return units[n];
     if (n < 20) return teens[n - 10];
-    const t = Math.floor(n / 10), u = n % 10;
+    const t = Math.floor(n / 10);
+    const u = n % 10;
     return tens[t] + (u ? ' ' + units[u] : '');
   }
   function chunk(n) {
     let out = '';
-    const h = Math.floor(n / 100), rem = n % 100;
+    const h = Math.floor(n / 100);
+    const rem = n % 100;
     if (h > 0) out += units[h] + 'শ ';
     if (rem > 0) out += twoDigit(rem);
     return out.trim();
@@ -512,7 +706,10 @@ function numberToBanglaWords(num) {
 
 function getDynamicYears() {
   const pairs = getYearPairs();
-  return { englishList: pairs.map(p => p.en), arabicList: pairs.map(p => p.ar) };
+  return {
+    englishList: pairs.map(p => p.en),
+    arabicList: pairs.map(p => p.ar)
+  };
 }
 
 function defaultProfileData(profileLabel, isBlankFresh) {
@@ -521,37 +718,71 @@ function defaultProfileData(profileLabel, isBlankFresh) {
     profileLabel: profileLabel || 'মাদ্রাসা প্রোফাইল ১',
     institutionName: isBlankFresh ? '' : 'বাসগ্রাম সরকেলডাঙ্গা শামসুল উলুম হাসানিয়া কওমি মাদ্রাসা',
     institutionAddress: isBlankFresh ? '' : 'বাসগ্রাম নড়াইল',
-    logoData: '', watermarkData: '', watermarkOpacity: 0.12,
-    customClasses: [], studentsByClass: {}, sheets: {}, savedFiles: [],
-    questionPaper: { rows: 2, cols: 3, cellHeight: 50, widthPercent: 100, html: '<p>১। যেকোনো ৫টি প্রশ্নের উত্তর দাও:</p><p>(ক)</p>' },
+    logoData: '',
+    watermarkData: '',
+    watermarkOpacity: 0.12,
+    customClasses: [],
+    studentsByClass: {},
+    sheets: {},
+    savedFiles: [],
+    questionPaper: {
+      rows: 2,
+      cols: 3,
+      cellHeight: 50,
+      widthPercent: 100,
+      html: '<p>১। যেকোনো ৫টি প্রশ্নের উত্তর দাও:</p><p>(ক)</p>'
+    },
     routines: {
       exam: {
-        examType: 'মাসিক পরীক্ষা', arabicYear: years.arabicList[3] || '১৪৪৭-১৪৪৮ হিজরী', englishYear: years.englishList[3] || '২০২৬-২০২৭ ইংরেজি',
+        examType: 'মাসিক পরীক্ষা',
+        arabicYear: years.arabicList[3] || '১৪৪৭-১৪৪৮ হিজরী',
+        englishYear: years.englishList[3] || '২০২৬-২০২৭ ইংরেজি',
         periods: [{ date: '', day: '' },{ date: '', day: '' },{ date: '', day: '' },{ date: '', day: '' },{ date: '', day: '' }],
-        classNames: null, excludedClasses: [], grid: {}, rules: '১. পরীক্ষা শুরুর ১৫ মিনিট আগে হলে উপস্থিত হতে হবে।\n২. প্রবেশপত্র সাথে আনা বাধ্যতামূলক।'
+        classNames: null,
+        excludedClasses: [],
+        grid: {},
+        rules: '১. পরীক্ষা শুরুর ১৫ মিনিট আগে হলে উপস্থিত হতে হবে।\n২. প্রবেশপত্র সাথে আনা বাধ্যতামূলক।'
       },
       class: {
-        examType: 'দৈনিক ক্লাস রুটিন', arabicYear: years.arabicList[3] || '১৪৪৭-১৪৪৮ হিজরী', englishYear: years.englishList[3] || '২০২৬-২০২৭ ইংরেজি',
+        examType: 'দৈনিক ক্লাস রুটিন',
+        arabicYear: years.arabicList[3] || '১৪৪৭-১৪৪৮ হিজরী',
+        englishYear: years.englishList[3] || '২০২৬-২০২৭ ইংরেজি',
         periods: [
           { label: '১ম ঘণ্টা', time: '৯:০০ - ৯:৪৫', date: '' },
           { label: '২য় ঘণ্টা', time: '৯:৪৫ - ১০:৩০', date: '' },
           { label: '৩য় ঘণ্টা', time: '১০:৩০ - ১১:১৫', date: '' },
           { label: '৪র্থ ঘণ্টা', time: '১১:১৫ - ১২:০০', date: '' }
         ],
-        classNames: null, excludedClasses: [], grid: {}, rules: '১. সময়মতো ক্লাসে উপস্থিত থাকতে হবে।'
+        classNames: null,
+        excludedClasses: [],
+        grid: {},
+        rules: '১. সময়মতো ক্লাসে উপস্থিত থাকতে হবে।'
       }
     },
     admit: {
-      examType: 'মাসিক পরীক্ষা', arabicYear: '১৪৪৮-১৪৪৯ হিজরী', englishYear: '২০২৬-২০২৭ ইংরেজি',
-      className: 'সকল শ্রেণী', examDate: '', dakhilaNo: '', studentName: '', fatherName: '', village: '', rollNo: '', seatNo: '',
-      note: 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।', selectedIds: [], bulkSlots: []
+      examType: 'মাসিক পরীক্ষা',
+      arabicYear: '১৪৪৮-১৪৪৯ হিজরী',
+      englishYear: '২০২৬-২০২৭ ইংরেজি',
+      className: 'সকল শ্রেণী',
+      examDate: '',
+      dakhilaNo: '',
+      studentName: '',
+      fatherName: '',
+      village: '',
+      rollNo: '',
+      seatNo: '',
+      note: 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।',
+      selectedIds: [],
+      bulkSlots: []
     }
   };
 }
 
 function hydrateProfileObject(parsed, fallbackLabel, isBlankFresh) {
   const base = defaultProfileData(fallbackLabel, isBlankFresh);
-  const cleanedCustomClasses = Array.isArray(parsed?.customClasses) ? parsed.customClasses.filter(c => String(c || '').trim() !== 'খত') : [];
+  const cleanedCustomClasses = Array.isArray(parsed?.customClasses)
+    ? parsed.customClasses.filter(c => String(c || '').trim() !== 'খত')
+    : [];
   const merged = Object.assign(base, parsed || {}, {
     institutionName: typeof parsed?.institutionName === 'string' ? parsed.institutionName : base.institutionName,
     institutionAddress: typeof parsed?.institutionAddress === 'string' ? parsed.institutionAddress : base.institutionAddress,
@@ -590,18 +821,22 @@ function initMultiStore() {
       const parsedMulti = JSON.parse(rawMulti);
       if (parsedMulti && typeof parsedMulti.profiles === 'object' && Object.keys(parsedMulti.profiles).length > 0) {
         multiStore.activeProfileId = parsedMulti.activeProfileId || Object.keys(parsedMulti.profiles)[0];
-        multiStore.profiles = {};
+        if (!multiStore.profiles || typeof multiStore.profiles !== 'object') multiStore.profiles = {};
         for (const [pid, pObj] of Object.entries(parsedMulti.profiles)) {
           multiStore.profiles[pid] = hydrateProfileObject(pObj, pObj?.profileLabel || pid, false);
         }
-        if (!multiStore.profiles[multiStore.activeProfileId]) multiStore.activeProfileId = Object.keys(multiStore.profiles)[0];
+        if (!multiStore.profiles[multiStore.activeProfileId]) {
+          multiStore.activeProfileId = Object.keys(multiStore.profiles)[0];
+        }
         appData = multiStore.profiles[multiStore.activeProfileId];
         return;
       }
     }
   } catch (e) {}
   multiStore.activeProfileId = 'prof_1';
-  multiStore.profiles = { 'prof_1': defaultProfileData('মাদ্রাসা প্রোফাইল ১', false) };
+  multiStore.profiles = {
+    'prof_1': defaultProfileData('মাদ্রাসা প্রোফাইল ১', false)
+  };
   appData = multiStore.profiles['prof_1'];
   persistMultiStore();
 }
@@ -611,16 +846,27 @@ function persistMultiStore() {
   multiStore.profiles[multiStore.activeProfileId] = appData;
   saveMediaToIDB(multiStore.activeProfileId, 'logo', appData.logoData || '');
   saveMediaToIDB(multiStore.activeProfileId, 'watermark', appData.watermarkData || '');
+
   const liteProfiles = {};
-  for (const [pid, pObj] of Object.entries(multiStore.profiles)) liteProfiles[pid] = Object.assign({}, pObj, { logoData: '', watermarkData: '' });
-  try { localStorage.setItem(MULTI_STORE_KEY, JSON.stringify({ activeProfileId: multiStore.activeProfileId, profiles: liteProfiles })); } catch (e2) {}
+  for (const [pid, pObj] of Object.entries(multiStore.profiles)) {
+    liteProfiles[pid] = Object.assign({}, pObj, { logoData: '', watermarkData: '' });
+  }
+  try {
+    localStorage.setItem(MULTI_STORE_KEY, JSON.stringify({
+      activeProfileId: multiStore.activeProfileId,
+      profiles: liteProfiles
+    }));
+  } catch (e2) {}
 }
 
 async function restoreMediaFromIDBOnStart() {
   const pid = multiStore.activeProfileId;
   if (!pid || !appData) return;
   try {
-    const [idbLogo, idbWm] = await Promise.all([loadMediaFromIDB(pid, 'logo'), loadMediaFromIDB(pid, 'watermark')]);
+    const [idbLogo, idbWm] = await Promise.all([
+      loadMediaFromIDB(pid, 'logo'),
+      loadMediaFromIDB(pid, 'watermark')
+    ]);
     if (idbLogo) appData.logoData = idbLogo;
     if (idbWm) appData.watermarkData = idbWm;
     multiStore.profiles[pid] = appData;
@@ -635,15 +881,23 @@ function normalizeRoutineData(r, key) {
   if (!r || typeof r !== 'object') return;
   if (!Array.isArray(r.periods)) r.periods = [];
   if (key === 'exam') {
-    if (r.periods.length < 5 && !r._userAdjustedExamPeriods) while (r.periods.length < 5) r.periods.push({ date: '', day: '' });
+    if (r.periods.length < 5 && !r._userAdjustedExamPeriods) {
+      while (r.periods.length < 5) r.periods.push({ date: '', day: '' });
+    }
     r.periods = r.periods.map(p => {
       const dateStr = typeof p === 'string' ? p : (p?.date || '');
-      return { date: dateStr, day: getBanglaDayFromIsoDate(dateStr) || (typeof p === 'object' ? (p?.day || '') : '') };
+      const autoDay = getBanglaDayFromIsoDate(dateStr);
+      return { date: dateStr, day: autoDay || (typeof p === 'object' ? (p?.day || '') : '') };
     });
   } else {
-    r.periods = r.periods.map((p, idx) => typeof p === 'string' ? { label: p, time: '', date: '' } : { label: p?.label || `${toBnDigits(idx + 1)}ম ঘণ্টা`, time: p?.time || '', date: '' });
+    r.periods = r.periods.map((p, idx) => {
+      if (typeof p === 'string') return { label: p, time: '', date: '' };
+      return { label: p?.label || `${toBnDigits(idx + 1)}ম ঘণ্টা`, time: p?.time || '', date: '' };
+    });
   }
-  if (!Array.isArray(r.classNames)) r.classNames = [...BASIC_CLASSES, ...JAMAT_CLASSES, ...(appData?.customClasses || [])];
+  if (!Array.isArray(r.classNames)) {
+    r.classNames = [...BASIC_CLASSES, ...JAMAT_CLASSES, ...(appData?.customClasses || [])];
+  }
   if (!r.grid || typeof r.grid !== 'object') r.grid = {};
 }
 
@@ -662,28 +916,45 @@ function syncQuestionHeaderFromHome() {
   if (addrEl) addrEl.textContent = appData.institutionAddress || '';
 }
 
-function onHomeTextChange(field, val) { appData[field] = val; syncQuestionHeaderFromHome(); saveData(); }
-function onWatermarkOpacityChange(val) { appData.watermarkOpacity = parseFloat(val); saveData(); }
+function onHomeTextChange(field, val) {
+  appData[field] = val;
+  syncQuestionHeaderFromHome();
+  saveData();
+}
+
+function onWatermarkOpacityChange(val) {
+  appData.watermarkOpacity = parseFloat(val);
+  saveData();
+}
 
 function saveHomeSettingsNow() {
-  const n = document.getElementById('instNameInput'), a = document.getElementById('instAddrInput'), r = document.getElementById('wmOpacityRange');
+  const n = document.getElementById('instNameInput');
+  const a = document.getElementById('instAddrInput');
+  const r = document.getElementById('wmOpacityRange');
   if (n) appData.institutionName = n.value;
   if (a) appData.institutionAddress = a.value;
   if (r) appData.watermarkOpacity = parseFloat(r.value);
-  syncQuestionHeaderFromHome(); saveData(); renderHomeFields();
+  syncQuestionHeaderFromHome();
+  saveData();
+  renderHomeFields();
   alert('মাদ্রাসার তথ্য, লোগো ও জলছাপ সেভ হয়েছে।');
 }
 
-function getAllClasses() { return [...BASIC_CLASSES, ...JAMAT_CLASSES, ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত')]; }
-function getSavedStudentCountForClass(cls) { return (appData.studentsByClass[cls] || []).filter(st => (st.name || '').trim() !== '').length; }
+function getAllClasses() {
+  return [...BASIC_CLASSES, ...JAMAT_CLASSES, ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত')];
+}
 
-/* মূল ফিক্স: নাম থাকলেই কেবল সেটি সেভ করা শিক্ষার্থী হিসেবে গণ্য হবে */
+function getSavedStudentCountForClass(cls) {
+  const list = appData.studentsByClass[cls] || [];
+  return list.filter(st => (st.name || '').trim() !== '').length;
+}
+
 function getAllSavedStudentsWithClass() {
   const out = [];
   for (const cls of getAllClasses()) {
     const list = appData.studentsByClass[cls] || [];
     list.forEach((st, idx) => {
-      if ((st.name || '').trim() !== '') {
+      if ((st.name || '').trim() !== '' || normalizeDakhilaKey(st.dakhila) !== '') {
         out.push(Object.assign({ className: cls, rowIndex: idx }, st));
       }
     });
@@ -699,8 +970,8 @@ function findExistingStudentOwnerByDakhila(dakhilaVal, excludeClass, excludeIdx)
     for (let i = 0; i < list.length; i++) {
       if (cls === excludeClass && i === excludeIdx) continue;
       const st = list[i];
-      if ((st?.name || '').trim() === '') continue;
-      if (normalizeDakhilaKey(st?.dakhila || '') === targetKey) {
+      const stKey = normalizeDakhilaKey(st?.dakhila || '');
+      if (stKey && stKey === targetKey) {
         return Object.assign({ className: cls, rowIndex: i }, st);
       }
     }
@@ -711,16 +982,23 @@ function findExistingStudentOwnerByDakhila(dakhilaVal, excludeClass, excludeIdx)
 function findMatchingStudentsByDakhila(queryVal) {
   const q = normalizeDakhilaKey(queryVal);
   if (!q) return [];
-  const seenKeys = new Set(), matches = [];
+  const seenKeys = new Set();
+  const matches = [];
   for (const st of getAllSavedStudentsWithClass()) {
     const dakKey = normalizeDakhilaKey(st.dakhila || '');
     if (!dakKey) continue;
-    if ((dakKey === q || dakKey.startsWith(q)) && !seenKeys.has(dakKey)) {
-      seenKeys.add(dakKey);
-      matches.push(st);
+    if (dakKey === q || dakKey.startsWith(q)) {
+      if (!seenKeys.has(dakKey)) {
+        seenKeys.add(dakKey);
+        matches.push(st);
+      }
     }
   }
-  matches.sort((a, b) => (normalizeDakhilaKey(a.dakhila) === q ? 0 : 1) - (normalizeDakhilaKey(b.dakhila) === q ? 0 : 1));
+  matches.sort((a, b) => {
+    const aExact = normalizeDakhilaKey(a.dakhila) === q ? 0 : 1;
+    const bExact = normalizeDakhilaKey(b.dakhila) === q ? 0 : 1;
+    return aExact - bExact;
+  });
   return matches;
 }
 
@@ -741,10 +1019,15 @@ function findSavedResultMarksByDakhila(dakhilaVal) {
     if (!Array.isArray(rows)) continue;
     for (let idx = 0; idx < rows.length; idx++) {
       const r = rows[idx];
-      if ((r.name || '').trim() !== '' && normalizeDakhilaKey(r.dakhila) === key) {
+      if (normalizeDakhilaKey(r.dakhila) === key) {
         return {
-          className: cls, examRoll: formatEnglishDigits(r.roll || '') || String(idx + 1),
-          dakhila: r.dakhila || '', roll: r.roll || '', name: r.name || '', father: r.father || '', village: r.village || '',
+          className: cls,
+          examRoll: formatEnglishDigits(r.roll || '') || String(idx + 1),
+          dakhila: r.dakhila || '',
+          roll: r.roll || '',
+          name: r.name || '',
+          father: r.father || '',
+          village: r.village || '',
           subjects: Array.isArray(r.subjects) ? r.subjects : [r.colA || '', r.colB || '']
         };
       }
@@ -754,21 +1037,52 @@ function findSavedResultMarksByDakhila(dakhilaVal) {
 }
 
 function renderHomeFields() {
-  const n = document.getElementById('instNameInput'), a = document.getElementById('instAddrInput'), r = document.getElementById('wmOpacityRange');
+  const n = document.getElementById('instNameInput');
+  const a = document.getElementById('instAddrInput');
+  const r = document.getElementById('wmOpacityRange');
   if (n && document.activeElement !== n) n.value = appData.institutionName || '';
   if (a && document.activeElement !== a) a.value = appData.institutionAddress || '';
   if (r && document.activeElement !== r) r.value = appData.watermarkOpacity ?? 0.12;
   const logoBox = document.getElementById('logoPreviewBox');
-  if (logoBox) logoBox.innerHTML = appData.logoData ? `<img src="${appData.logoData}" alt="লোগো">` : '<div class="sub">কোনো লোগো যুক্ত করা হয়নি</div>';
+  if (logoBox) {
+    logoBox.innerHTML = appData.logoData ? `<img src="${appData.logoData}" alt="লোগো">` : '<div class="sub">কোনো লোগো যুক্ত করা হয়নি</div>';
+  }
   const wmBox = document.getElementById('wmPreviewBox');
-  if (wmBox) wmBox.innerHTML = appData.watermarkData ? `<img src="${appData.watermarkData}" alt="জলছাপ">` : '<div class="sub">কোনো জলছাপ ছবি যুক্ত করা হয়নি</div>';
+  if (wmBox) {
+    wmBox.innerHTML = appData.watermarkData ? `<img src="${appData.watermarkData}" alt="জলছাপ">` : '<div class="sub">কোনো জলছাপ ছবি যুক্ত করা হয়নি</div>';
+  }
   syncQuestionHeaderFromHome();
 }
 
-async function handleLogoUpload(input) { const f = input.files?.[0]; if (!f) return; appData.logoData = await readUploadedImageExact(f); saveData(); renderHomeFields(); }
-function removeLogo() { appData.logoData = ''; saveData(); renderHomeFields(); }
-async function handleWatermarkUpload(input) { const f = input.files?.[0]; if (!f) return; appData.watermarkData = await readUploadedImageExact(f); saveData(); renderHomeFields(); }
-function removeWatermark() { appData.watermarkData = ''; saveData(); renderHomeFields(); }
+async function handleLogoUpload(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const rawImg = await readUploadedImageExact(file);
+  appData.logoData = rawImg;
+  saveData();
+  renderHomeFields();
+}
+
+function removeLogo() {
+  appData.logoData = '';
+  saveData();
+  renderHomeFields();
+}
+
+async function handleWatermarkUpload(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const rawImg = await readUploadedImageExact(file);
+  appData.watermarkData = rawImg;
+  saveData();
+  renderHomeFields();
+}
+
+function removeWatermark() {
+  appData.watermarkData = '';
+  saveData();
+  renderHomeFields();
+}
 
 function renderWatermarkHtml() {
   if (!appData.watermarkData) return '';
@@ -777,7 +1091,12 @@ function renderWatermarkHtml() {
 }
 
 function renderAdmitCornersHtml() {
-  return `<span class="admit-corner-tl"></span><span class="admit-corner-tr"></span><span class="admit-corner-bl"></span><span class="admit-corner-br"></span>`;
+  return `
+    <span class="admit-corner-tl"></span>
+    <span class="admit-corner-tr"></span>
+    <span class="admit-corner-bl"></span>
+    <span class="admit-corner-br"></span>
+  `;
 }
 
 function renderInstHeaderHtml(showLogo) {
@@ -808,60 +1127,133 @@ function renderMarkDistributionTableHtml() {
   `;
 }
 
-function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id)?.classList.add('active'); window.scrollTo(0, 0); }
-function goHome() { setActiveHomeMenuHighlight(''); renderHomeFields(); showScreen('home'); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  setActiveHomeMenuHighlight('');
+  renderHomeFields();
+  showScreen('home');
+}
 
 function triggerPrintAction() {
   autoResizeAllRoutineTextareas();
   hideAllDakhilaPopups();
-  if (document.getElementById('qEditorCanvas')) { syncQuestionPaperStateFromDom(); saveData(); }
-  if (document.getElementById('bulkFourAdmitSheet')) refreshBulkAdmitPreviewDom();
-  if (document.activeElement?.blur) document.activeElement.blur();
-  setTimeout(() => window.print(), 60);
+  if (document.getElementById('qEditorCanvas')) {
+    syncQuestionPaperStateFromDom();
+    saveData();
+  }
+  if (document.getElementById('bulkFourAdmitSheet')) {
+    refreshBulkAdmitPreviewDom();
+  }
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
+  setTimeout(() => {
+    window.print();
+  }, 60);
 }
 
 function setTopBar(backHtml, showPrintPdf) {
   const bar = document.getElementById('topBarControls');
-  if (bar) bar.innerHTML = `${backHtml}${showPrintPdf ? `<button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>` : ''}`;
+  if (!bar) return;
+  const printPdfHtml = showPrintPdf
+    ? `<button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>`
+    : '';
+  bar.innerHTML = `${backHtml}${printPdfHtml}`;
 }
 
-/* Question Maker */
-let savedCaretRange = null, selectedQuestionCells = [], boxMarginToggleState = true, multiSelectToggleMode = false, isDraggingGridCells = false, dragStartCell = null;
+/* =========================================================
+   QUESTION MAKER (প্রশ্ন তৈরি করুন) — v6.19
+   ========================================================= */
+let savedCaretRange = null;
+let selectedQuestionCells = [];
+let boxMarginToggleState = true;
+let multiSelectToggleMode = false;
+let isDraggingGridCells = false;
+let dragStartCell = null;
+
 function ensureQuestionPaperData() {
-  if (!appData.questionPaper) appData.questionPaper = { rows: 2, cols: 3, cellHeight: 50, widthPercent: 100, html: '<p>১। যেকোনো ৫টি প্রশ্নের উত্তর দাও:</p><p>(ক)</p>' };
+  if (!appData.questionPaper) {
+    appData.questionPaper = {
+      rows: 2,
+      cols: 3,
+      cellHeight: 50,
+      widthPercent: 100,
+      html: '<p>১। যেকোনো ৫টি প্রশ্নের উত্তর দাও:</p><p>(ক)</p>'
+    };
+  }
   return appData.questionPaper;
 }
+
 function captureCaretPositionInQuestionCanvas() {
-  const canvas = document.getElementById('qEditorCanvas'), sel = window.getSelection();
-  if (canvas && sel?.rangeCount && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) savedCaretRange = sel.getRangeAt(0).cloneRange();
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  if (canvas.contains(range.commonAncestorContainer)) {
+    savedCaretRange = range.cloneRange();
+  }
 }
+
 function restoreCaretPositionInQuestionCanvas() {
   const canvas = document.getElementById('qEditorCanvas');
   if (!canvas) return false;
   canvas.focus();
-  if (savedCaretRange) { try { const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(savedCaretRange); return true; } catch (e) {} }
+  if (savedCaretRange) {
+    try {
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedCaretRange);
+      return true;
+    } catch (e) {}
+  }
   return false;
 }
+
 function syncQuestionPaperStateFromDom() {
-  const qp = ensureQuestionPaperData(), canvas = document.getElementById('qEditorCanvas');
+  const qp = ensureQuestionPaperData();
+  const canvas = document.getElementById('qEditorCanvas');
   if (!canvas) return;
   const clone = canvas.cloneNode(true);
   clone.querySelectorAll('.q-cell-selected').forEach(el => el.classList.remove('q-cell-selected'));
   qp.html = clone.innerHTML;
 }
+
 function saveQuestionPaperNow() {
-  syncQuestionPaperStateFromDom(); saveData();
-  const entry = { kind: 'question_paper', title: 'প্রশ্নপত্র', fileName: 'question-paper.html', savedAt: new Date().toLocaleString('bn-BD'), html: document.getElementById('qPaperPrintable')?.innerHTML || '' };
-  const idx = appData.savedFiles.findIndex(f => f.kind === 'question_paper');
-  if (idx >= 0) appData.savedFiles[idx] = entry; else appData.savedFiles.unshift(entry);
-  saveData(); alert('প্রশ্নপত্র সেভ হয়েছে।');
+  syncQuestionPaperStateFromDom();
+  saveData();
+  const existingArchiveIdx = appData.savedFiles.findIndex(f => f.kind === 'question_paper');
+  const paperHtml = document.getElementById('qPaperPrintable')?.innerHTML || '';
+  const entry = {
+    kind: 'question_paper',
+    title: 'প্রশ্নপত্র',
+    fileName: 'question-paper.html',
+    savedAt: new Date().toLocaleString('bn-BD'),
+    html: paperHtml
+  };
+  if (existingArchiveIdx >= 0) appData.savedFiles[existingArchiveIdx] = entry;
+  else appData.savedFiles.unshift(entry);
+  saveData();
+  alert('প্রশ্নপত্র সেভ হয়েছে।');
 }
+
 function openQuestionMaker() {
-  setActiveHomeMenuHighlight('question'); showScreen('content');
+  setActiveHomeMenuHighlight('question');
+  showScreen('content');
   setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
-  const qp = ensureQuestionPaperData(); selectedQuestionCells = []; multiSelectToggleMode = false;
+  const qp = ensureQuestionPaperData();
+  selectedQuestionCells = [];
+  multiSelectToggleMode = false;
+
   document.getElementById('viewContainer').innerHTML = `
     <h2 class="screen-heading-print-hide">📝 প্রশ্ন তৈরি করুন</h2>
+
     <div class="q-toolbar-card no-print">
       <div class="q-tool-row">
         <button type="button" class="q-tool-btn" onclick="qFormatExec('bold')"><strong>B</strong></button>
@@ -871,117 +1263,834 @@ function openQuestionMaker() {
         <button type="button" class="q-tool-btn" onclick="qSetAlign('center')">মাঝ</button>
         <button type="button" class="q-tool-btn" onclick="qSetAlign('left')">বাম</button>
       </div>
+
+      <div class="q-tool-row">
+        <select class="q-tool-select" onchange="qChangeFontFamily(this.value)">
+          <option value='system-ui, "Noto Sans Bengali", Arial, sans-serif'>Noto Sans Bengali</option>
+          <option value='Arial, sans-serif'>Arial</option>
+          <option value='Georgia, serif'>Georgia</option>
+        </select>
+        <select class="q-tool-select" onchange="qChangeFontSize(this.value)">
+          <option value="3">সাইজ: স্বাভাবিক</option>
+          <option value="4">সাইজ: বড়</option>
+          <option value="5">সাইজ: আরও বড়</option>
+          <option value="2">সাইজ: ছোট</option>
+        </select>
+      </div>
+
+      <div class="q-tool-row">
+        <button type="button" class="q-tool-btn" onclick="qFormatExec('insertUnorderedList')">• তালিকা</button>
+        <button type="button" class="q-tool-btn" onclick="qFormatExec('insertOrderedList')">১. তালিকা</button>
+        <button type="button" class="q-tool-btn" onclick="qClearFormatting()">ফরমেট মুছুন</button>
+      </div>
+
+      <div class="q-tool-row">
+        <button type="button" class="q-tool-btn" id="qToggleMarginBtn" onclick="qToggleBoxMargin()">⊞ ঘর/মার্জিন আঁকুন</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('+')">+ যোগ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('-')">− বিয়োগ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('×')">× গুণ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('÷')">÷ ভাগ</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathSymbol('=')">= সমান</button>
+        <button type="button" class="q-tool-btn" onclick="qInsertMathProblemBlock()">🧮 অংক ব্লক বসান</button>
+      </div>
+    </div>
+
+    <div class="q-toolbar-card no-print">
+      <div class="q-grid-config-grid">
+        <div class="q-grid-cfg-item">
+          <span>সারি:</span>
+          <input type="number" min="1" max="30" id="qRowsInput" value="${qp.rows}" oninput="ensureQuestionPaperData().rows=Math.max(1,parseInt(this.value||1,10));saveData()">
+        </div>
+        <div class="q-grid-cfg-item">
+          <span>কলাম:</span>
+          <input type="number" min="1" max="15" id="qColsInput" value="${qp.cols}" oninput="ensureQuestionPaperData().cols=Math.max(1,parseInt(this.value||1,10));saveData()">
+        </div>
+        <div class="q-grid-cfg-item">
+          <span>ঘরের উচ্চতা:</span>
+          <input type="number" min="20" max="400" id="qHeightInput" value="${qp.cellHeight}" oninput="ensureQuestionPaperData().cellHeight=Math.max(20,parseInt(this.value||50,10));saveData()">
+        </div>
+        <div class="q-grid-cfg-item">
+          <span>ঘরের প্রশ্ন %:</span>
+          <input type="number" min="20" max="100" id="qWidthPctInput" value="${qp.widthPercent}" oninput="ensureQuestionPaperData().widthPercent=Math.min(100,Math.max(20,parseInt(this.value||100,10)));saveData()">
+        </div>
+      </div>
+
       <div class="q-tool-row">
         <button type="button" class="q-tool-btn" onclick="insertQuestionBoxAtCaret()">প্রশ্নে ঘর বসান</button>
         <button type="button" class="q-tool-btn" id="qMultiSelectBtn" onclick="toggleMultiCellSelectMode()">☑️ একাধিক ঘর নির্বাচন</button>
+        <button type="button" class="q-tool-btn" onclick="adjustSelectedBoxRows(1)">+ সারি যোগ করুন</button>
+        <button type="button" class="q-tool-btn" onclick="adjustSelectedBoxRows(-1)">- সারি কমান</button>
+      </div>
+
+      <div class="q-tool-row">
+        <button type="button" class="q-tool-btn" onclick="adjustSelectedBoxCols(1)">+ কলাম যোগ করুন</button>
+        <button type="button" class="q-tool-btn" onclick="adjustSelectedBoxCols(-1)">- কলাম কমান</button>
+      </div>
+
+      <div class="q-tool-row">
         <button type="button" class="q-tool-btn" onclick="mergeSelectedQuestionCells()">নির্বাচিত ঘর জোড়া লাগান</button>
         <button type="button" class="q-tool-btn" onclick="splitSelectedQuestionCells()">জোড়া ঘর ভাঙুন</button>
       </div>
+
+      <div class="q-tool-row">
+        <button type="button" class="q-tool-btn" onclick="deleteSelectedQuestionBox()">নির্বাচিত বক্স পুরো বাদ দিন</button>
+        <button type="button" class="q-tool-btn" onclick="clearQuestionSelection()">নির্বাচন মুছুন</button>
+      </div>
     </div>
+
+    <div class="actions no-print">
+      <button type="button" class="action" onclick="saveQuestionPaperNow()">💾 সেভ করুন</button>
+      <button type="button" class="action" onclick="triggerPrintAction()">🖨️ প্রিন্ট</button>
+    </div>
+
     <div class="q-paper-sheet" id="qPaperPrintable">
       <div class="q-paper-header">
         <div class="q-paper-inst-name" id="qPaperInstName">${esc(appData.institutionName || '')}</div>
         <div class="q-paper-inst-addr" id="qPaperInstAddr">${esc(appData.institutionAddress || '')}</div>
       </div>
-      <div id="qEditorCanvas" class="q-editor-canvas" contenteditable="true" onkeyup="captureCaretPositionInQuestionCanvas()" onclick="onQuestionCanvasClick(event)" oninput="syncQuestionPaperStateFromDom();saveData()">${qp.html}</div>
+      <div
+        id="qEditorCanvas"
+        class="q-editor-canvas"
+        contenteditable="true"
+        onkeyup="captureCaretPositionInQuestionCanvas()"
+        onclick="onQuestionCanvasClick(event)"
+        oninput="syncQuestionPaperStateFromDom();saveData()"
+      >${qp.html}</div>
     </div>
   `;
+
   bindAllQuestionBoxEvents();
-}
-function toggleMultiCellSelectMode() { multiSelectToggleMode = !multiSelectToggleMode; document.getElementById('qMultiSelectBtn')?.classList.toggle('active-mode', multiSelectToggleMode); }
-function qFormatExec(cmd) { restoreCaretPositionInQuestionCanvas(); document.execCommand(cmd, false, null); syncQuestionPaperStateFromDom(); saveData(); }
-function qSetAlign(dir) {
-  if (selectedQuestionCells.length > 0) {
-    selectedQuestionCells.forEach(c => { const ed = c.querySelector('.q-cell-editor'); if (ed) { ed.classList.remove('align-left','align-center','align-right'); ed.classList.add('align-'+dir); } });
-    syncQuestionPaperStateFromDom(); saveData(); return;
+  const canvas = document.getElementById('qEditorCanvas');
+  if (canvas) {
+    const range = document.createRange();
+    range.selectNodeContents(canvas);
+    range.collapse(false);
+    savedCaretRange = range;
   }
-  restoreCaretPositionInQuestionCanvas();
-  document.execCommand(dir === 'center' ? 'justifyCenter' : dir === 'right' ? 'justifyRight' : 'justifyLeft', false, null);
-  syncQuestionPaperStateFromDom(); saveData();
 }
-function insertQuestionBoxAtCaret() {
-  const qp = ensureQuestionPaperData(), canvas = document.getElementById('qEditorCanvas');
+
+function toggleMultiCellSelectMode() {
+  multiSelectToggleMode = !multiSelectToggleMode;
+  const btn = document.getElementById('qMultiSelectBtn');
+  if (btn) {
+    if (multiSelectToggleMode) btn.classList.add('active-mode');
+    else btn.classList.remove('active-mode');
+  }
+}
+
+function qFormatExec(cmd) {
+  restoreCaretPositionInQuestionCanvas();
+  document.execCommand(cmd, false, null);
+  captureCaretPositionInQuestionCanvas();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qChangeFontFamily(fontVal) {
+  restoreCaretPositionInQuestionCanvas();
+  document.execCommand('fontName', false, fontVal);
+  captureCaretPositionInQuestionCanvas();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qChangeFontSize(sizeVal) {
+  restoreCaretPositionInQuestionCanvas();
+  document.execCommand('fontSize', false, sizeVal);
+  captureCaretPositionInQuestionCanvas();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qInsertMathSymbol(sym) {
+  const canvas = document.getElementById('qEditorCanvas');
   if (!canvas) return;
+  restoreCaretPositionInQuestionCanvas();
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0 && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    const range = sel.getRangeAt(0);
+    range.deleteContents();
+    const txtNode = document.createTextNode(` ${sym} `);
+    range.insertNode(txtNode);
+    range.setStartAfter(txtNode);
+    range.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    savedCaretRange = range.cloneRange();
+  } else {
+    canvas.insertAdjacentHTML('beforeend', `<p> ${esc(sym)} </p>`);
+  }
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qInsertMathProblemBlock() {
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+  const mathHtml = `
+    <div class="q-math-block" contenteditable="false">
+      <div class="q-math-line"><span contenteditable="true">২৫</span></div>
+      <div class="q-math-op-row"><span contenteditable="true">+</span><span contenteditable="true">১৪</span></div>
+      <div class="q-math-ans"><span contenteditable="true"></span></div>
+    </div>
+  `;
+  const temp = document.createElement('div');
+  temp.innerHTML = mathHtml;
+  const blockNode = temp.firstElementChild;
+  const spacer = document.createElement('span');
+  spacer.innerHTML = '&nbsp;';
+
+  restoreCaretPositionInQuestionCanvas();
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0 && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    const range = sel.getRangeAt(0);
+    range.deleteContents();
+    range.insertNode(spacer);
+    range.insertNode(blockNode);
+    range.setStartAfter(spacer);
+    range.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    savedCaretRange = range.cloneRange();
+  } else {
+    canvas.appendChild(blockNode);
+    canvas.appendChild(spacer);
+  }
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qSetAlign(alignDir) {
+  const activeCellEditor = selectedQuestionCells.length > 0
+    ? selectedQuestionCells[0].querySelector('.q-cell-editor')
+    : null;
+
+  if (activeCellEditor && selectedQuestionCells.length > 0) {
+    selectedQuestionCells.forEach(cell => {
+      const ed = cell.querySelector('.q-cell-editor');
+      if (!ed) return;
+      ed.classList.remove('align-left', 'align-center', 'align-right');
+      ed.classList.add('align-' + alignDir);
+    });
+    syncQuestionPaperStateFromDom();
+    saveData();
+    return;
+  }
+
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+  const sel = window.getSelection();
+
+  if (sel && sel.rangeCount > 0 && !sel.isCollapsed && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    const range = sel.getRangeAt(0);
+    const span = document.createElement('span');
+    span.className = 'q-seg-' + alignDir;
+    try {
+      const extracted = range.extractContents();
+      span.appendChild(extracted);
+      range.insertNode(span);
+      const pAfter = document.createElement('p');
+      pAfter.innerHTML = '<br>';
+      span.parentNode.insertBefore(pAfter, span.nextSibling);
+      const nextRange = document.createRange();
+      nextRange.setStart(pAfter, 0);
+      nextRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(nextRange);
+      savedCaretRange = nextRange.cloneRange();
+      syncQuestionPaperStateFromDom();
+      saveData();
+      return;
+    } catch (e) {}
+  }
+
+  restoreCaretPositionInQuestionCanvas();
+  if (alignDir === 'center') document.execCommand('justifyCenter', false, null);
+  else if (alignDir === 'right') document.execCommand('justifyRight', false, null);
+  else document.execCommand('justifyLeft', false, null);
+  captureCaretPositionInQuestionCanvas();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qClearFormatting() {
+  restoreCaretPositionInQuestionCanvas();
+  document.execCommand('removeFormat', false, null);
+  captureCaretPositionInQuestionCanvas();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function qToggleBoxMargin() {
+  boxMarginToggleState = !boxMarginToggleState;
+  const targets = selectedQuestionCells.length > 0
+    ? selectedQuestionCells.map(c => c.closest('.q-box-wrapper')).filter(Boolean)
+    : Array.from(document.querySelectorAll('#qEditorCanvas .q-box-wrapper'));
+  targets.forEach(w => {
+    w.style.margin = boxMarginToggleState ? '10px 0' : '18px 0';
+  });
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function buildQuestionGridTableHtml(rows, cols, cellHeight, widthPercent) {
+  const rCount = Math.max(1, parseInt(rows, 10) || 2);
+  const cCount = Math.max(1, parseInt(cols, 10) || 3);
+  const hPx = Math.max(24, parseInt(cellHeight, 10) || 50);
+  const wPct = Math.min(100, Math.max(20, parseInt(widthPercent, 10) || 100));
+
   let trHtml = '';
-  for (let r = 0; r < qp.rows; r++) {
+  for (let r = 0; r < rCount; r++) {
     let tdHtml = '';
-    for (let c = 0; c < qp.cols; c++) tdHtml += `<td class="q-box-cell" style="height:${qp.cellHeight}px"><div class="q-cell-editor align-center" contenteditable="true"></div></td>`;
+    for (let c = 0; c < cCount; c++) {
+      tdHtml += `
+        <td class="q-box-cell" style="height:${hPx}px">
+          <div class="q-cell-editor align-center" contenteditable="true"></div>
+        </td>
+      `;
+    }
     trHtml += `<tr>${tdHtml}</tr>`;
   }
-  canvas.insertAdjacentHTML('beforeend', `<div class="q-box-wrapper" contenteditable="false"><table class="q-box-table"><tbody>${trHtml}</tbody></table></div><p><br></p>`);
-  bindAllQuestionBoxEvents(); syncQuestionPaperStateFromDom(); saveData();
+
+  return `
+    <div class="q-box-wrapper" contenteditable="false" data-cell-height="${hPx}" style="width:${wPct}%;margin:10px 0">
+      <table class="q-box-table" style="width:100%">
+        <tbody>${trHtml}</tbody>
+      </table>
+    </div>
+  `;
 }
+
+function insertQuestionBoxAtCaret() {
+  const qp = ensureQuestionPaperData();
+  const canvas = document.getElementById('qEditorCanvas');
+  if (!canvas) return;
+
+  const rCount = Math.max(1, parseInt(document.getElementById('qRowsInput')?.value || qp.rows || 2, 10));
+  const cCount = Math.max(1, parseInt(document.getElementById('qColsInput')?.value || qp.cols || 3, 10));
+  const hPx = Math.max(24, parseInt(document.getElementById('qHeightInput')?.value || qp.cellHeight || 50, 10));
+  const wPct = Math.min(100, Math.max(20, parseInt(document.getElementById('qWidthPctInput')?.value || qp.widthPercent || 100, 10)));
+
+  qp.rows = rCount;
+  qp.cols = cCount;
+  qp.cellHeight = hPx;
+  qp.widthPercent = wPct;
+
+  const boxHtml = buildQuestionGridTableHtml(rCount, cCount, hPx, wPct);
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = boxHtml;
+  const wrapperNode = tempDiv.firstElementChild;
+  const afterParagraph = document.createElement('p');
+  afterParagraph.innerHTML = '<br>';
+
+  canvas.focus();
+  let range = null;
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0 && canvas.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    range = sel.getRangeAt(0);
+  } else if (savedCaretRange && canvas.contains(savedCaretRange.commonAncestorContainer)) {
+    range = savedCaretRange.cloneRange();
+  }
+
+  if (range) {
+    range.deleteContents();
+    let anchorBlock = range.startContainer;
+    if (anchorBlock.nodeType === Node.TEXT_NODE) anchorBlock = anchorBlock.parentElement;
+    while (anchorBlock && anchorBlock.parentElement !== canvas && anchorBlock !== canvas) {
+      anchorBlock = anchorBlock.parentElement;
+    }
+
+    if (anchorBlock && anchorBlock !== canvas && anchorBlock.parentElement === canvas) {
+      const beforeRange = document.createRange();
+      beforeRange.selectNodeContents(anchorBlock);
+      beforeRange.setEnd(range.startContainer, range.startOffset);
+      const beforeFrag = beforeRange.extractContents();
+
+      const afterRange = document.createRange();
+      afterRange.selectNodeContents(anchorBlock);
+      afterRange.setStart(range.startContainer, range.startOffset);
+      const afterFrag = afterRange.extractContents();
+
+      const beforeHasContent = (beforeFrag.textContent || '').trim() !== '' || beforeFrag.querySelector('img,table,.q-box-wrapper,.q-math-block') !== null;
+      const afterHasContent = (afterFrag.textContent || '').trim() !== '' || afterFrag.querySelector('img,table,.q-box-wrapper,.q-math-block') !== null;
+
+      const insertRef = anchorBlock.nextSibling;
+      if (!beforeHasContent && !afterHasContent) {
+        canvas.insertBefore(wrapperNode, anchorBlock);
+        canvas.insertBefore(afterParagraph, anchorBlock.nextSibling);
+        anchorBlock.remove();
+      } else if (beforeHasContent && !afterHasContent) {
+        canvas.insertBefore(wrapperNode, insertRef);
+        canvas.insertBefore(afterParagraph, wrapperNode.nextSibling);
+      } else if (!beforeHasContent && afterHasContent) {
+        const rightBlock = document.createElement(anchorBlock.tagName || 'p');
+        rightBlock.appendChild(afterFrag);
+        canvas.insertBefore(wrapperNode, anchorBlock);
+        canvas.insertBefore(rightBlock, wrapperNode.nextSibling);
+        anchorBlock.remove();
+      } else {
+        const rightBlock = document.createElement(anchorBlock.tagName || 'p');
+        rightBlock.appendChild(afterFrag);
+        canvas.insertBefore(wrapperNode, insertRef);
+        canvas.insertBefore(rightBlock, wrapperNode.nextSibling);
+      }
+    } else {
+      range.insertNode(afterParagraph);
+      range.insertNode(wrapperNode);
+    }
+  } else {
+    canvas.appendChild(wrapperNode);
+    canvas.appendChild(afterParagraph);
+  }
+
+  bindAllQuestionBoxEvents();
+  clearQuestionSelection();
+  const firstCell = wrapperNode.querySelector('.q-box-cell');
+  if (firstCell) {
+    selectedQuestionCells = [firstCell];
+    firstCell.classList.add('q-cell-selected');
+  }
+
+  const newRange = document.createRange();
+  newRange.setStart(afterParagraph, 0);
+  newRange.collapse(true);
+  savedCaretRange = newRange;
+  if (sel) {
+    sel.removeAllRanges();
+    sel.addRange(newRange);
+  }
+
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function selectRectangularRangeInTable(table, cellA, cellB) {
+  if (!table || !cellA || !cellB) return;
+  const r1 = Math.min(cellA.parentElement.rowIndex, cellB.parentElement.rowIndex);
+  const r2 = Math.max(cellA.parentElement.rowIndex, cellB.parentElement.rowIndex);
+  const c1 = Math.min(cellA.cellIndex, cellB.cellIndex);
+  const c2 = Math.max(cellA.cellIndex, cellB.cellIndex);
+
+  clearQuestionSelection();
+  for (let r = r1; r <= r2; r++) {
+    const tr = table.rows[r];
+    if (!tr) continue;
+    for (let c = c1; c <= c2; c++) {
+      const td = tr.cells[c];
+      if (td && td.classList.contains('q-box-cell')) {
+        td.classList.add('q-cell-selected');
+        selectedQuestionCells.push(td);
+      }
+    }
+  }
+}
+
 function onQuestionCanvasClick(e) {
   captureCaretPositionInQuestionCanvas();
   const cell = e.target.closest('.q-box-cell');
   if (!cell) return;
-  if (!multiSelectToggleMode) clearQuestionSelection();
-  cell.classList.add('q-cell-selected');
-  if (!selectedQuestionCells.includes(cell)) selectedQuestionCells.push(cell);
+
+  if (multiSelectToggleMode || e.shiftKey || e.ctrlKey || e.metaKey) {
+    const idx = selectedQuestionCells.indexOf(cell);
+    if (idx >= 0) {
+      cell.classList.remove('q-cell-selected');
+      selectedQuestionCells.splice(idx, 1);
+    } else {
+      cell.classList.add('q-cell-selected');
+      selectedQuestionCells.push(cell);
+    }
+  } else {
+    clearQuestionSelection();
+    cell.classList.add('q-cell-selected');
+    selectedQuestionCells = [cell];
+  }
 }
-function clearQuestionSelection() { document.querySelectorAll('#qEditorCanvas .q-cell-selected').forEach(el => el.classList.remove('q-cell-selected')); selectedQuestionCells = []; }
+
 function bindAllQuestionBoxEvents() {
-  document.querySelectorAll('#qEditorCanvas .q-cell-editor').forEach(ed => { ed.setAttribute('contenteditable','true'); ed.oninput = () => { syncQuestionPaperStateFromDom(); saveData(); }; });
-}
-function mergeSelectedQuestionCells() {
-  if (selectedQuestionCells.length < 2) return;
-  const first = selectedQuestionCells[0];
-  first.colSpan = selectedQuestionCells.length;
-  selectedQuestionCells.slice(1).forEach(c => c.remove());
-  clearQuestionSelection(); syncQuestionPaperStateFromDom(); saveData();
-}
-function splitSelectedQuestionCells() {
-  selectedQuestionCells.forEach(c => {
-    const span = c.colSpan || 1; c.colSpan = 1;
-    for (let i = 1; i < span; i++) c.insertAdjacentHTML('afterend', `<td class="q-box-cell"><div class="q-cell-editor align-center" contenteditable="true"></div></td>`);
+  document.querySelectorAll('#qEditorCanvas .q-box-cell').forEach(cell => {
+    cell.onmousedown = function(ev) {
+      const table = cell.closest('.q-box-table');
+      if (!table) return;
+      if (!multiSelectToggleMode && !ev.shiftKey && !ev.ctrlKey && !ev.metaKey) {
+        isDraggingGridCells = true;
+        dragStartCell = cell;
+        clearQuestionSelection();
+        cell.classList.add('q-cell-selected');
+        selectedQuestionCells = [cell];
+      }
+    };
+    cell.onmouseenter = function() {
+      if (isDraggingGridCells && dragStartCell && cell.closest('.q-box-table') === dragStartCell.closest('.q-box-table')) {
+        selectRectangularRangeInTable(dragStartCell.closest('.q-box-table'), dragStartCell, cell);
+      }
+    };
+    cell.ontouchstart = function(ev) {
+      const table = cell.closest('.q-box-table');
+      if (!table || !ev.touches || ev.touches.length === 0) return;
+      if (!multiSelectToggleMode) {
+        isDraggingGridCells = true;
+        dragStartCell = cell;
+        clearQuestionSelection();
+        cell.classList.add('q-cell-selected');
+        selectedQuestionCells = [cell];
+      }
+    };
+    cell.ontouchmove = function(ev) {
+      if (!isDraggingGridCells || !dragStartCell || !ev.touches || ev.touches.length === 0) return;
+      const touch = ev.touches[0];
+      const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+      const hoverCell = targetEl ? targetEl.closest('.q-box-cell') : null;
+      if (hoverCell && hoverCell.closest('.q-box-table') === dragStartCell.closest('.q-box-table')) {
+        ev.preventDefault();
+        selectRectangularRangeInTable(dragStartCell.closest('.q-box-table'), dragStartCell, hoverCell);
+      }
+    };
+    const ed = cell.querySelector('.q-cell-editor');
+    if (ed) {
+      ed.setAttribute('contenteditable', 'true');
+      ed.oninput = function() {
+        syncQuestionPaperStateFromDom();
+        saveData();
+      };
+    }
   });
-  clearQuestionSelection(); bindAllQuestionBoxEvents(); syncQuestionPaperStateFromDom(); saveData();
 }
 
-/* Saved Files */
+document.addEventListener('mouseup', function() {
+  isDraggingGridCells = false;
+  dragStartCell = null;
+});
+
+document.addEventListener('touchend', function() {
+  isDraggingGridCells = false;
+  dragStartCell = null;
+});
+
+function clearQuestionSelection() {
+  document.querySelectorAll('#qEditorCanvas .q-cell-selected').forEach(el => {
+    el.classList.remove('q-cell-selected');
+  });
+  selectedQuestionCells = [];
+}
+
+function getTargetQuestionTable() {
+  if (selectedQuestionCells.length > 0) {
+    const t = selectedQuestionCells[0].closest('.q-box-table');
+    if (t) return t;
+  }
+  return document.querySelector('#qEditorCanvas .q-box-table');
+}
+
+function adjustSelectedBoxRows(delta) {
+  const table = getTargetQuestionTable();
+  if (!table) return;
+  const tbody = table.querySelector('tbody');
+  if (!tbody) return;
+  const wrapper = table.closest('.q-box-wrapper');
+  const hPx = parseInt(wrapper?.dataset.cellHeight || document.getElementById('qHeightInput')?.value || 50, 10) || 50;
+
+  if (delta > 0) {
+    const firstRow = tbody.rows[0];
+    const colCount = firstRow ? firstRow.cells.length : 3;
+    const newTr = document.createElement('tr');
+    for (let c = 0; c < colCount; c++) {
+      const td = document.createElement('td');
+      td.className = 'q-box-cell';
+      td.style.height = hPx + 'px';
+      td.innerHTML = `<div class="q-cell-editor align-center" contenteditable="true"></div>`;
+      newTr.appendChild(td);
+    }
+    tbody.appendChild(newTr);
+  } else if (delta < 0 && tbody.rows.length > 1) {
+    tbody.deleteRow(tbody.rows.length - 1);
+  }
+  bindAllQuestionBoxEvents();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function adjustSelectedBoxCols(delta) {
+  const table = getTargetQuestionTable();
+  if (!table) return;
+  const tbody = table.querySelector('tbody');
+  if (!tbody || tbody.rows.length === 0) return;
+  const wrapper = table.closest('.q-box-wrapper');
+  const hPx = parseInt(wrapper?.dataset.cellHeight || document.getElementById('qHeightInput')?.value || 50, 10) || 50;
+
+  if (delta > 0) {
+    Array.from(tbody.rows).forEach(tr => {
+      const td = document.createElement('td');
+      td.className = 'q-box-cell';
+      td.style.height = hPx + 'px';
+      td.innerHTML = `<div class="q-cell-editor align-center" contenteditable="true"></div>`;
+      tr.appendChild(td);
+    });
+  } else if (delta < 0 && tbody.rows[0].cells.length > 1) {
+    Array.from(tbody.rows).forEach(tr => {
+      if (tr.cells.length > 1) tr.deleteCell(tr.cells.length - 1);
+    });
+  }
+  bindAllQuestionBoxEvents();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function mergeSelectedQuestionCells() {
+  if (selectedQuestionCells.length < 2) {
+    alert('জোড়া লাগানোর জন্য "একাধিক ঘর নির্বাচন" চালু করে ঘরগুলো ট্যাপ করুন অথবা মাউস/আঙুল টেনে অন্তত ২টি ঘর নির্বাচন করুন।');
+    return;
+  }
+  const firstTable = selectedQuestionCells[0].closest('.q-box-table');
+  const cellsInSameTable = selectedQuestionCells.filter(c => c.closest('.q-box-table') === firstTable);
+  if (cellsInSameTable.length < 2) return;
+
+  cellsInSameTable.sort((a, b) => {
+    const ra = a.parentElement.rowIndex;
+    const rb = b.parentElement.rowIndex;
+    if (ra !== rb) return ra - rb;
+    return a.cellIndex - b.cellIndex;
+  });
+
+  const primaryCell = cellsInSameTable[0];
+  const primaryEditor = primaryCell.querySelector('.q-cell-editor');
+  const combinedTexts = [];
+  const baseHeight = parseInt(primaryCell.style.height, 10) || 50;
+
+  const sameRowCells = cellsInSameTable.filter(c => c.parentElement.rowIndex === primaryCell.parentElement.rowIndex);
+  const distinctRows = new Set(cellsInSameTable.map(c => c.parentElement.rowIndex));
+
+  cellsInSameTable.forEach((cell, idx) => {
+    const ed = cell.querySelector('.q-cell-editor');
+    const txt = (ed ? ed.innerText : '').trim();
+    if (txt) combinedTexts.push(txt);
+    if (idx > 0) {
+      cell.remove();
+    }
+  });
+
+  if (sameRowCells.length > 1) {
+    primaryCell.colSpan = (primaryCell.colSpan || 1) + (sameRowCells.length - 1);
+  }
+  if (distinctRows.size > 1) {
+    primaryCell.rowSpan = (primaryCell.rowSpan || 1) + (distinctRows.size - 1);
+    primaryCell.style.height = (baseHeight * distinctRows.size) + 'px';
+  }
+
+  if (primaryEditor) {
+    primaryEditor.innerText = combinedTexts.join(' ');
+  }
+
+  clearQuestionSelection();
+  primaryCell.classList.add('q-cell-selected');
+  selectedQuestionCells = [primaryCell];
+  bindAllQuestionBoxEvents();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function splitSelectedQuestionCells() {
+  const targets = selectedQuestionCells.length > 0
+    ? selectedQuestionCells
+    : Array.from(document.querySelectorAll('#qEditorCanvas .q-box-cell'));
+
+  targets.forEach(cell => {
+    const cSpan = cell.colSpan || 1;
+    const rSpan = cell.rowSpan || 1;
+    if (cSpan <= 1 && rSpan <= 1) return;
+    const tr = cell.parentElement;
+    const hPx = Math.max(24, Math.round((parseInt(cell.style.height, 10) || 50) / rSpan));
+    cell.colSpan = 1;
+    cell.rowSpan = 1;
+    cell.style.height = hPx + 'px';
+
+    for (let k = 1; k < cSpan; k++) {
+      const newTd = document.createElement('td');
+      newTd.className = 'q-box-cell';
+      newTd.style.height = hPx + 'px';
+      newTd.innerHTML = `<div class="q-cell-editor align-center" contenteditable="true"></div>`;
+      tr.insertBefore(newTd, cell.nextSibling);
+    }
+  });
+
+  clearQuestionSelection();
+  bindAllQuestionBoxEvents();
+  syncQuestionPaperStateFromDom();
+  saveData();
+}
+
+function deleteSelectedQuestionBox() {
+  if (selectedQuestionCells.length > 0) {
+    const wrappers = new Set(selectedQuestionCells.map(c => c.closest('.q-box-wrapper')).filter(Boolean));
+    wrappers.forEach(w => w.remove());
+    clearQuestionSelection();
+    syncQuestionPaperStateFromDom();
+    saveData();
+    return;
+  }
+  const firstWrapper = document.querySelector('#qEditorCanvas .q-box-wrapper');
+  if (firstWrapper) {
+    firstWrapper.remove();
+    syncQuestionPaperStateFromDom();
+    saveData();
+  }
+}
+
 function openSavedFilesHub() {
-  setActiveHomeMenuHighlight('saved'); showScreen('content');
+  setActiveHomeMenuHighlight('saved');
+  showScreen('content');
   setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
-  document.getElementById('viewContainer').innerHTML = `<h2 class="screen-heading-print-hide">📁 সেভ করা ফাইল</h2>` + (appData.savedFiles.length === 0 ? `<div class="card">এখনো কোনো ফাইল সংরক্ষণ করা হয়নি।</div>` : appData.savedFiles.map((f, idx) => `<div class="card"><div style="font-weight:800">📄 ${esc(f.title)}</div><div class="sub">${esc(f.savedAt)}</div><button type="button" class="action" onclick="deleteSavedArchiveItem(${idx})">🗑️ মুছুন</button></div>`).join(''));
+  const container = document.getElementById('viewContainer');
+  container.innerHTML = `
+    <h2 class="screen-heading-print-hide">📁 সেভ করা ফাইল</h2>
+    <div id="savedFilesViewArea">
+      ${appData.savedFiles.length === 0 ? `<div class="card">এখনো কোনো ফাইল সংরক্ষণ করা হয়নি।</div>` : appData.savedFiles.map((f, idx) => `
+        <div class="card">
+          <div style="font-weight:800;font-size:15.5px">📄 ${esc(f.title)} (${esc(f.fileName)})</div>
+          <div class="sub" style="margin-top:4px">সংরক্ষণের সময়: ${esc(f.savedAt)}</div>
+          <div class="actions" style="margin-bottom:0">
+            <button type="button" class="action" onclick="previewSavedArchiveItem(${idx})">👁️ দেখুন</button>
+            <button type="button" class="action" onclick="deleteSavedArchiveItem(${idx})">🗑️ মুছুন</button>
+          </div>
+        </div>
+      `).join('')}
+      <div id="savedArchivePreviewBox"></div>
+    </div>
+  `;
 }
-function deleteSavedArchiveItem(idx) { appData.savedFiles.splice(idx, 1); saveData(); openSavedFilesHub(); }
 
-function esc(str) { return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function jsStr(str) { return String(str ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
-function hideAllDakhilaPopups() { document.querySelectorAll('.dakhila-suggest-box').forEach(b => b.remove()); }
-document.addEventListener('click', (e) => { if (!e.target.closest('.dakhila-suggest-box') && !e.target.dataset.dakhilaInput) hideAllDakhilaPopups(); });
+function previewSavedArchiveItem(idx) {
+  const item = appData.savedFiles[idx];
+  if (!item) return;
+  document.getElementById('savedArchivePreviewBox').innerHTML = `<div class="card" style="margin-top:12px">${item.html}</div>`;
+}
 
-/* Students Hub */
+function deleteSavedArchiveItem(idx) {
+  appData.savedFiles.splice(idx, 1);
+  saveData();
+  openSavedFilesHub();
+}
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function jsStr(str) {
+  return String(str ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'");
+}
+
+function hideAllDakhilaPopups() {
+  document.querySelectorAll('.dakhila-suggest-box').forEach(b => b.remove());
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.dakhila-suggest-box') && !e.target.dataset.dakhilaInput) {
+    hideAllDakhilaPopups();
+  }
+});
+
 let pendingNewClassName = '';
+
 function openStudentsHub(selectedClass, showClassGridOnly) {
-  setActiveHomeMenuHighlight('students'); showScreen('content');
+  setActiveHomeMenuHighlight('students');
+  showScreen('content');
   const isGridView = showClassGridOnly !== false && !selectedClass;
   const activeCls = selectedClass || '';
-  setTopBar(isGridView ? `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>` : `<button type="button" class="back" onclick="openStudentsHub(null,true)">← শ্রেণী নির্বাচন</button>`, !isGridView);
+
+  setTopBar(
+    isGridView
+      ? `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`
+      : `<button type="button" class="back" onclick="openStudentsHub(null,true)">← শ্রেণী নির্বাচন</button>`,
+    !isGridView
+  );
+
   if (isGridView) {
-    const gridItems = getAllClasses();
+    pendingNewClassName = '';
+    const gridItems = [
+      ...BASIC_CLASSES,
+      ...JAMAT_CLASSES,
+      ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত')
+    ];
     document.getElementById('viewContainer').innerHTML = `
       <h2 class="screen-heading-print-hide">সকল ছাত্র-ছাত্রীর তথ্য — শ্রেণী নির্বাচন</h2>
+      <div class="card no-print">
+        <div class="q-meta-pair">
+          <label>নতুন ক্লাস যোগ করুন:</label>
+          <input id="newClassNameInput" value="" placeholder="নতুন ক্লাসের নাম লিখুন" oninput="pendingNewClassName=this.value">
+          <button type="button" class="action" style="margin:0" onclick="addNewClassFromStudents()">➕ নতুন ক্লাস যোগ করুন</button>
+        </div>
+      </div>
       <div class="classes">
         ${gridItems.map(cls => {
           const cnt = getSavedStudentCountForClass(cls);
-          return `<button type="button" onclick="openStudentsHub('${jsStr(cls)}',false)"><span>${esc(cls)}</span>${cnt > 0 ? `<span class="cls-count-badge num-en">মোট: ${toBnDigits(cnt)} জন</span>` : ''}</button>`;
+          const badgeHtml = cnt > 0 ? `<span class="cls-count-badge num-en">মোট: ${toBnDigits(cnt)} জন</span>` : '';
+          return `
+            <button type="button" onclick="openStudentsHub('${jsStr(cls)}',false)">
+              <span>${esc(cls)}</span>
+              ${badgeHtml}
+            </button>
+          `;
         }).join('')}
       </div>
     `;
     return;
   }
-  document.getElementById('viewContainer').innerHTML = `<div id="studentsPrintableArea"><div class="print-only">${renderInstHeaderHtml(false)}</div>${renderStudentMasterTable(activeCls)}</div>`;
+
+  document.getElementById('viewContainer').innerHTML = `
+    <div id="studentsPrintableArea" style="position:relative">
+      <div style="position:relative;z-index:1">
+        <div class="print-only">${renderInstHeaderHtml(false)}</div>
+        ${renderStudentMasterTable(activeCls)}
+      </div>
+    </div>
+  `;
   refreshMasterDuplicateWarnings(activeCls);
 }
 
-function createEmptyStudent() { return { id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), dakhila: '', roll: '', name: '', father: '', mother: '', village: '', mobile: '', numOwner: '' }; }
-function getStudents(cls) { if (!appData.studentsByClass[cls]) appData.studentsByClass[cls] = Array.from({ length: 10 }, createEmptyStudent); return appData.studentsByClass[cls]; }
+function addNewClassFromStudents() {
+  const inp = document.getElementById('newClassNameInput');
+  const clsName = ((inp ? inp.value : pendingNewClassName) || '').trim();
+  if (!clsName || clsName === 'খত') return;
+  if (!getAllClasses().includes(clsName)) {
+    appData.customClasses.push(clsName);
+    if (!appData.studentsByClass[clsName]) {
+      appData.studentsByClass[clsName] = Array.from({ length: 10 }, (_, i) => createEmptyStudent(i + 1));
+    }
+    saveData();
+  }
+  pendingNewClassName = '';
+  openStudentsHub(null, true);
+}
+
+function createEmptyStudent(idx) {
+  return {
+    id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    dakhila: '', roll: '', name: '', father: '', mother: '', village: '', mobile: '', numOwner: ''
+  };
+}
+
+function getStudents(cls) {
+  if (!appData.studentsByClass[cls]) {
+    appData.studentsByClass[cls] = Array.from({ length: 10 }, (_, i) => createEmptyStudent(i + 1));
+  }
+  return appData.studentsByClass[cls];
+}
 
 function renderStudentMasterTable(cls) {
-  const list = getStudents(cls), savedCount = getSavedStudentCountForClass(cls), qCls = jsStr(cls);
+  const list = getStudents(cls);
+  const savedCount = getSavedStudentCountForClass(cls);
+  const countHeadingPart = savedCount > 0
+    ? ` (মোট: <span id="clsTotalSavedCount" class="num-en">${toBnDigits(savedCount)}</span> জন)`
+    : `<span id="clsTotalSavedCount" class="num-en"></span>`;
+  const qCls = jsStr(cls);
+
   return `
-    <h2 class="screen-heading-print-hide" style="text-align:center">শিক্ষার্থী তালিকা — ${esc(cls)}${savedCount > 0 ? ` (মোট: <span id="clsTotalSavedCount" class="num-en">${toBnDigits(savedCount)}</span> জন)` : `<span id="clsTotalSavedCount" class="num-en"></span>`}</h2>
+    <h2 class="screen-heading-print-hide" style="text-align:center">শিক্ষার্থী তালিকা — ${esc(cls)}${countHeadingPart}</h2>
     <div class="actions no-print">
       <button type="button" class="action" onclick="commitAllMasterFields('${qCls}')">💾 সেভ করুন</button>
       <button type="button" class="action" onclick="addStudentMasterRow('${qCls}')">➕ ছাত্র যোগ করুন</button>
@@ -990,7 +2099,16 @@ function renderStudentMasterTable(cls) {
     <div class="sheet-wrap">
       <table class="sheet wide-sheet student-master-table">
         <thead>
-          <tr><th>ক্রমিক</th><th>দাখিলা</th><th>রোল</th><th>ছাত্র/ছাত্রীর নাম</th><th>পিতার নাম</th><th>গ্রাম / ঠিকানা</th><th class="col-mobile">মোবাইল</th><th class="col-num-owner">কার নাম্বার</th></tr>
+          <tr>
+            <th style="width:44px">ক্রমিক</th>
+            <th style="width:92px">দাখিলা</th>
+            <th style="width:52px">রোল</th>
+            <th style="width:120px">ছাত্র/ছাত্রীর নাম</th>
+            <th style="width:110px">পিতার নাম</th>
+            <th style="width:92px">গ্রাম / ঠিকানা</th>
+            <th class="col-mobile">মোবাইল</th>
+            <th class="col-num-owner">কার নাম্বার</th>
+          </tr>
         </thead>
         <tbody>
           ${list.map((st, i) => `
@@ -1000,12 +2118,12 @@ function renderStudentMasterTable(cls) {
                 <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="mst_dak_${i}" value="${esc(st.dakhila)}" oninput="onMasterDakhilaEdit(this,'${qCls}',${i})" onblur="commitMasterDakhilaField(this,'${qCls}',${i})">
                 <div id="mst_dak_err_${i}" class="dup-dakhila-err"></div>
               </td>
-              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'roll',true)"></td>
-              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'name',false)"></td>
-              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'father',false)"></td>
-              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'village',false)"></td>
-              <td class="col-mobile"><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(formatMobile11WithSingleDash(st.mobile))}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'mobile','mobile11')"></td>
-              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'numOwner',false)"></td>
+              <td><input type="text" inputmode="numeric" class="num-en" id="mst_roll_${i}" value="${esc(st.roll)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'roll',true)" onblur="commitMasterSingleField(this,'${qCls}',${i},'roll',true)"></td>
+              <td><input id="mst_name_${i}" value="${esc(st.name)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'name',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'name',false)"></td>
+              <td><input id="mst_fat_${i}" value="${esc(st.father)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'father',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'father',false)"></td>
+              <td><input id="mst_vil_${i}" value="${esc(st.village)}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'village',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'village',false)"></td>
+              <td class="col-mobile"><input type="text" inputmode="numeric" class="num-en" id="mst_mob_${i}" value="${esc(formatMobile11WithSingleDash(st.mobile))}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'mobile','mobile11')" onblur="commitMasterSingleField(this,'${qCls}',${i},'mobile','mobile11')"></td>
+              <td class="col-num-owner"><input id="mst_own_${i}" placeholder="মা-বাবা" value="${esc(st.numOwner || '')}" oninput="onMasterSingleFieldEdit(this,'${qCls}',${i},'numOwner',false)" onblur="commitMasterSingleField(this,'${qCls}',${i},'numOwner',false)"></td>
             </tr>
           `).join('')}
         </tbody>
@@ -1015,63 +2133,93 @@ function renderStudentMasterTable(cls) {
 }
 
 function applyExistingStudentIntoMasterRow(cls, idx, ownerSt) {
-  const currentSt = getStudents(cls)[idx];
+  const list = getStudents(cls);
+  const currentSt = list[idx];
   if (!currentSt || !ownerSt) return;
-  currentSt.dakhila = formatEnglishWithDashEvery5(ownerSt.dakhila || '');
+  const dakFormatted = formatEnglishWithDashEvery5(ownerSt.dakhila || '');
+  currentSt.dakhila = dakFormatted;
   currentSt.roll = formatEnglishDigits(ownerSt.roll || '');
   currentSt.name = ownerSt.name || '';
   currentSt.father = ownerSt.father || '';
   currentSt.village = ownerSt.village || '';
   currentSt.mobile = formatMobile11WithSingleDash(ownerSt.mobile || '');
   currentSt.numOwner = ownerSt.numOwner || '';
-  ['dak','roll','name','fat','vil','mob','own'].forEach(k => {
-    const el = document.getElementById(`mst_${k}_${idx}`);
-    const map = { dak:'dakhila', roll:'roll', name:'name', fat:'father', vil:'village', mob:'mobile', own:'numOwner' };
-    if (el) el.value = currentSt[map[k]];
-  });
-  refreshMasterCountLabel(cls); refreshMasterDuplicateWarnings(cls); saveData();
+
+  const dEl = document.getElementById(`mst_dak_${idx}`);
+  const rEl = document.getElementById(`mst_roll_${idx}`);
+  const nEl = document.getElementById(`mst_name_${idx}`);
+  const fEl = document.getElementById(`mst_fat_${idx}`);
+  const vEl = document.getElementById(`mst_vil_${idx}`);
+  const mEl = document.getElementById(`mst_mob_${idx}`);
+  const oEl = document.getElementById(`mst_own_${idx}`);
+  if (dEl) dEl.value = currentSt.dakhila;
+  if (rEl) rEl.value = currentSt.roll;
+  if (nEl) nEl.value = currentSt.name;
+  if (fEl) fEl.value = currentSt.father;
+  if (vEl) vEl.value = currentSt.village;
+  if (mEl) mEl.value = currentSt.mobile;
+  if (oEl) oEl.value = currentSt.numOwner;
+
+  refreshMasterCountLabel(cls);
+  refreshMasterDuplicateWarnings(cls);
+  saveData();
 }
 
 function setMasterRowDuplicateWarningUi(idx, ownerSt) {
-  const inp = document.getElementById(`mst_dak_${idx}`), errBox = document.getElementById(`mst_dak_err_${idx}`);
+  const inp = document.getElementById(`mst_dak_${idx}`);
+  const errBox = document.getElementById(`mst_dak_err_${idx}`);
   if (ownerSt) {
-    inp?.classList.add('dup-dakhila-input-err');
-    if (errBox) errBox.textContent = `এই দাখিলায় পূর্বে একজন আছে (${ownerSt.name} — ${ownerSt.className || ''})। নতুন করে কাউকে এই দাখিলায় লেখা যাবে না।`;
+    if (inp) inp.classList.add('dup-dakhila-input-err');
+    if (errBox) {
+      const ownerInfo = ownerSt.name ? ` (${ownerSt.name} — ${ownerSt.className || ''})` : ` (${ownerSt.className || ''})`;
+      errBox.textContent = `এই দাখিলায় পূর্বে একজন আছে${ownerInfo}। নতুন করে কাউকে এই দাখিলায় লেখা যাবে না।`;
+    }
   } else {
-    inp?.classList.remove('dup-dakhila-input-err');
+    if (inp) inp.classList.remove('dup-dakhila-input-err');
     if (errBox) errBox.textContent = '';
   }
 }
 
 function refreshMasterDuplicateWarnings(cls) {
-  getStudents(cls).forEach((st, idx) => {
-    if ((st.name || '').trim() === '') { setMasterRowDuplicateWarningUi(idx, null); return; }
-    setMasterRowDuplicateWarningUi(idx, findExistingStudentOwnerByDakhila(st.dakhila, cls, idx));
+  const list = getStudents(cls);
+  list.forEach((st, idx) => {
+    const owner = findExistingStudentOwnerByDakhila(st.dakhila, cls, idx);
+    setMasterRowDuplicateWarningUi(idx, owner);
   });
 }
 
 function onMasterDakhilaEdit(inputEl, cls, idx) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
   if (inputEl.value !== formatted) inputEl.value = formatted;
-  const currentSt = getStudents(cls)[idx];
+  const list = getStudents(cls);
+  const currentSt = list[idx];
   if (!currentSt) return;
+
   hideAllDakhilaPopups();
 
   if (!formatted.trim()) {
-    currentSt.dakhila = ''; setMasterRowDuplicateWarningUi(idx, null); refreshMasterCountLabel(cls); saveData(); return;
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, null);
+    refreshMasterCountLabel(cls);
+    saveData();
+    return;
   }
 
   const owner = findExistingStudentOwnerByDakhila(formatted, cls, idx);
   if (owner) {
     currentSt.dakhila = '';
     setMasterRowDuplicateWarningUi(idx, owner);
+
     const popup = document.createElement('div');
     popup.className = 'dakhila-suggest-box';
     const item = document.createElement('div');
     item.className = 'dakhila-suggest-item';
     item.style.color = '#b71c1c';
-    item.textContent = `এই দাখিলায় পূর্বে একজন আছে: ${owner.name} (${owner.className || ''}) — চাপ দিলে তথ্য আসবে`;
-    item.onclick = () => { applyExistingStudentIntoMasterRow(cls, idx, owner); hideAllDakhilaPopups(); };
+    item.textContent = `এই দাখিলায় পূর্বে একজন আছে: ${owner.name || 'নামহীন'} (${owner.className || ''}) — চাপ দিলে তথ্য আসবে`;
+    item.onclick = () => {
+      applyExistingStudentIntoMasterRow(cls, idx, owner);
+      hideAllDakhilaPopups();
+    };
     popup.appendChild(item);
     inputEl.parentElement.appendChild(popup);
     return;
@@ -1082,16 +2230,18 @@ function onMasterDakhilaEdit(inputEl, cls, idx) {
   refreshMasterCountLabel(cls);
   saveData();
 
-  /* নাম থাকা শিক্ষার্থীরাই কেবল সাজেশনে আসবে */
-  const matches = findMatchingStudentsByDakhila(formatted).filter(st => (st.name || '').trim() !== '');
+  const matches = findMatchingStudentsByDakhila(formatted);
   if (matches.length > 0) {
     const popup = document.createElement('div');
     popup.className = 'dakhila-suggest-box';
     matches.slice(0, 6).forEach(st => {
       const item = document.createElement('div');
       item.className = 'dakhila-suggest-item';
-      item.textContent = `${st.name} (দাখিলা: ${st.dakhila} | ${st.className || ''})`;
-      item.onclick = () => { applyExistingStudentIntoMasterRow(cls, idx, st); hideAllDakhilaPopups(); };
+      item.textContent = `${st.name || 'নামহীন'} (দাখিলা: ${st.dakhila || '-'} | ${st.className || ''})`;
+      item.onclick = () => {
+        applyExistingStudentIntoMasterRow(cls, idx, st);
+        hideAllDakhilaPopups();
+      };
       popup.appendChild(item);
     });
     inputEl.parentElement.appendChild(popup);
@@ -1100,12 +2250,30 @@ function onMasterDakhilaEdit(inputEl, cls, idx) {
 
 function commitMasterDakhilaField(inputEl, cls, idx) {
   const formatted = formatEnglishWithDashEvery5(inputEl.value);
-  const currentSt = getStudents(cls)[idx];
+  const list = getStudents(cls);
+  const currentSt = list[idx];
   if (!currentSt) return;
-  if (!formatted.trim()) { inputEl.value = ''; currentSt.dakhila = ''; setMasterRowDuplicateWarningUi(idx, null); saveData(); return; }
+
+  if (!formatted.trim()) {
+    inputEl.value = '';
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, null);
+    saveData();
+    return;
+  }
+
   const owner = findExistingStudentOwnerByDakhila(formatted, cls, idx);
-  if (owner) { currentSt.dakhila = ''; setMasterRowDuplicateWarningUi(idx, owner); saveData(); return; }
-  inputEl.value = formatted; currentSt.dakhila = formatted; setMasterRowDuplicateWarningUi(idx, null); saveData();
+  if (owner) {
+    currentSt.dakhila = '';
+    setMasterRowDuplicateWarningUi(idx, owner);
+    saveData();
+    return;
+  }
+
+  inputEl.value = formatted;
+  currentSt.dakhila = formatted;
+  setMasterRowDuplicateWarningUi(idx, null);
+  saveData();
 }
 
 function refreshMasterCountLabel(cls) {
@@ -1118,50 +2286,1458 @@ function refreshMasterCountLabel(cls) {
 function formatMasterFieldVal(rawVal, fmtMode) {
   if (fmtMode === true) return formatEnglishDigits(rawVal);
   if (fmtMode === 'mobile11') return formatMobile11WithSingleDash(rawVal);
+  if (fmtMode === 'dash') return formatEnglishWithDashEvery5(rawVal);
   return rawVal;
 }
 
 function onMasterSingleFieldEdit(inputEl, cls, idx, field, fmtMode) {
-  const currentSt = getStudents(cls)[idx];
+  const list = getStudents(cls);
+  const currentSt = list[idx];
   if (!currentSt) return;
   const formatted = formatMasterFieldVal(inputEl.value, fmtMode);
   if (inputEl.value !== formatted) inputEl.value = formatted;
   currentSt[field] = formatted;
   refreshMasterCountLabel(cls);
-  refreshMasterDuplicateWarnings(cls);
+}
+
+function commitMasterSingleField(inputEl, cls, idx, field, fmtMode) {
+  const list = getStudents(cls);
+  const currentSt = list[idx];
+  if (!currentSt) return;
+  const formatted = formatMasterFieldVal(inputEl.value, fmtMode);
+  inputEl.value = formatted;
+  currentSt[field] = formatted;
+  refreshMasterCountLabel(cls);
   saveData();
 }
 
 function commitAllMasterFields(cls) {
   const list = getStudents(cls);
+  const mapIds = [
+    ['roll', 'roll', true], ['name', 'name', false],
+    ['fat', 'father', false], ['vil', 'village', false], ['mob', 'mobile', 'mobile11'], ['own', 'numOwner', false]
+  ];
   list.forEach((st, i) => {
     const dakEl = document.getElementById(`mst_dak_${i}`);
     if (dakEl) {
-      const fDak = formatEnglishWithDashEvery5(dakEl.value);
-      const owner = fDak ? findExistingStudentOwnerByDakhila(fDak, cls, i) : null;
-      if (owner) { st.dakhila = ''; setMasterRowDuplicateWarningUi(i, owner); }
-      else { st.dakhila = fDak; dakEl.value = fDak; setMasterRowDuplicateWarningUi(i, null); }
+      const formattedDak = formatEnglishWithDashEvery5(dakEl.value);
+      if (!formattedDak.trim()) {
+        st.dakhila = '';
+        dakEl.value = '';
+        setMasterRowDuplicateWarningUi(i, null);
+      } else {
+        const owner = findExistingStudentOwnerByDakhila(formattedDak, cls, i);
+        if (owner) {
+          st.dakhila = '';
+          setMasterRowDuplicateWarningUi(i, owner);
+        } else {
+          st.dakhila = formattedDak;
+          dakEl.value = formattedDak;
+          setMasterRowDuplicateWarningUi(i, null);
+        }
+      }
     }
-    [['roll','roll',true],['name','name',false],['fat','father',false],['vil','village',false],['mob','mobile','mobile11'],['own','numOwner',false]].forEach(([k,p,m]) => {
-      const el = document.getElementById(`mst_${k}_${i}`);
-      if (el) st[p] = formatMasterFieldVal(el.value, m);
+    mapIds.forEach(([domKey, propKey, fmtMode]) => {
+      const el = document.getElementById(`mst_${domKey}_${i}`);
+      if (el) st[propKey] = formatMasterFieldVal(el.value, fmtMode);
     });
   });
-  refreshMasterCountLabel(cls); saveData();
+  refreshMasterCountLabel(cls);
+  saveData();
   alert('ছাত্র-ছাত্রীর তথ্য সেভ হয়েছে।');
 }
 
-function handleEnDigitsInput(inputEl, cb) { const f = formatEnglishDigits(inputEl.value); if (inputEl.value !== f) inputEl.value = f; cb(f); }
-function addStudentMasterRow(cls) { getStudents(cls).push(createEmptyStudent()); saveData(); openStudentsHub(cls, false); }
-function removeStudentMasterRow(cls) { const l = getStudents(cls); if (l.length > 1) { l.pop(); saveData(); openStudentsHub(cls, false); } }
+function handleEnDigitsInput(inputEl, cb) {
+  const formatted = formatEnglishDigits(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  cb(formatted);
+}
 
-/* Stubs for other menu actions */
-function openSheet(type, title) { setActiveHomeMenuHighlight(type); showScreen('content'); setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false); document.getElementById('viewContainer').innerHTML = `<h2>${esc(title)}</h2><div class="card">এই মডিউলের মূল কাঠামো সক্রিয় আছে।</div>`; }
-function openRoutine(key, title) { setActiveHomeMenuHighlight(key === 'exam' ? 'exam_routine' : 'class_routine'); showScreen('content'); setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true); document.getElementById('viewContainer').innerHTML = `<h2>${esc(title)}</h2><div class="card">রুটিন ভিউ সক্রিয় আছে।</div>`; }
-function openAdmitModeSelect() { openSheet('admit', 'প্রবেশপত্র তৈরি করুন'); }
-function openResultModeSelect() { openSheet('result', 'পরীক্ষার ফলাফল'); }
-function autoResizeAllRoutineTextareas() {}
-function refreshBulkAdmitPreviewDom() {}
+function addStudentMasterRow(cls) {
+  const list = getStudents(cls);
+  list.push(createEmptyStudent(list.length + 1));
+  saveData();
+  openStudentsHub(cls, false);
+}
+
+function removeStudentMasterRow(cls) {
+  const list = getStudents(cls);
+  if (list.length > 1) {
+    list.pop();
+    saveData();
+    openStudentsHub(cls, false);
+  }
+}
+
+function openSheet(type, title, selectedClass, inJamatMode) {
+  setActiveHomeMenuHighlight(type);
+  showScreen('content');
+  const activeCls = selectedClass || '';
+  const showClassPicker = !activeCls && !inJamatMode;
+  const showJamatPicker = Boolean(inJamatMode && !activeCls);
+  const isInsideClassSheet = Boolean(activeCls);
+  const qType = jsStr(type);
+  const qTitle = jsStr(title);
+
+  const backTarget = type === 'result'
+    ? `<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`
+    : `<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`;
+
+  setTopBar(
+    showClassPicker ? backTarget : `<button type="button" class="back" onclick="openSheet('${qType}','${qTitle}',null,false)">← শ্রেণী নির্বাচন</button>`,
+    isInsideClassSheet
+  );
+
+  if (showClassPicker) {
+    const mainGrid = [...BASIC_CLASSES, ...(appData.customClasses || []).filter(c => String(c || '').trim() !== 'খত'), 'জামাত বিভাগ'];
+    document.getElementById('viewContainer').innerHTML = `
+      <h2 class="screen-heading-print-hide">${esc(title)} — শ্রেণী নির্বাচন</h2>
+      <div class="classes">
+        ${mainGrid.map(b => `<button type="button" onclick="handleSheetClassButton('${qType}','${qTitle}','${jsStr(b)}')">${esc(b)}</button>`).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  if (showJamatPicker) {
+    document.getElementById('viewContainer').innerHTML = `
+      <h2 class="screen-heading-print-hide">${esc(title)} — জামাত বিভাগ</h2>
+      <div class="classes">
+        ${JAMAT_CLASSES.map(j => `<button type="button" onclick="selectSheetClass('${qType}','${qTitle}','${jsStr(j)}',true)">${esc(j)}</button>`).join('')}
+        <button type="button" onclick="openSheet('${qType}','${qTitle}',null,false)">← আগের তালিকায় ফিরে যান</button>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('viewContainer').innerHTML = `<div id="sheetPrintableArea" style="position:relative"><div id="sheetBody" style="position:relative;z-index:1"></div></div>`;
+  renderSheetContent(type, title, activeCls);
+}
+
+function handleSheetClassButton(type, title, btnLabel) {
+  if (btnLabel === 'জামাত বিভাগ') openSheet(type, title, null, true);
+  else selectSheetClass(type, title, btnLabel, false);
+}
+
+function selectSheetClass(type, title, cls, inJamatMode) {
+  if (!appData.sheets[type]) appData.sheets[type] = { activeClass: cls, rowsByClass: {}, subjectNames: ['বিষয়-১', 'বিষয়-২'] };
+  appData.sheets[type].activeClass = cls;
+
+  if (type === 'result') {
+    const savedStudents = (appData.studentsByClass[cls] || []).filter(st => (st.name || '').trim() !== '' || normalizeDakhilaKey(st.dakhila) !== '');
+    if (savedStudents.length > 0) {
+      const subLen = (appData.sheets.result.subjectNames || ['বিষয়-১', 'বিষয়-২']).length;
+      const existingRows = appData.sheets.result.rowsByClass[cls] || [];
+      const existingByDakhila = {};
+      const existingByName = {};
+      existingRows.forEach(r => {
+        const dk = normalizeDakhilaKey(r.dakhila);
+        if (dk) existingByDakhila[dk] = r;
+        if ((r.name || '').trim()) existingByName[(r.name || '').trim()] = r;
+      });
+      appData.sheets.result.rowsByClass[cls] = savedStudents.map((st, idx) => {
+        const dk = normalizeDakhilaKey(st.dakhila);
+        const prev = (dk && existingByDakhila[dk]) || existingByName[(st.name || '').trim()] || null;
+        return {
+          dakhila: formatEnglishWithDashEvery5(st.dakhila || (prev && prev.dakhila) || ''),
+          roll: formatEnglishDigits((prev && prev.roll) || st.roll || String(idx + 1)),
+          name: st.name || (prev && prev.name) || '',
+          father: st.father || (prev && prev.father) || '',
+          village: st.village || (prev && prev.village) || '',
+          months: (prev && Array.isArray(prev.months)) ? prev.months : Array(12).fill(''),
+          colA: (prev && prev.colA) || '',
+          colB: (prev && prev.colB) || '',
+          subjects: (prev && Array.isArray(prev.subjects)) ? prev.subjects.slice(0, subLen) : Array(subLen).fill('')
+        };
+      });
+    }
+  }
+  saveData();
+  openSheet(type, title, cls, inJamatMode);
+}
+
+function ensureResultSubjectCount(sheetObj, targetCount) {
+  if (!Array.isArray(sheetObj.subjectNames)) sheetObj.subjectNames = ['বিষয়-১', 'বিষয়-২'];
+  while (sheetObj.subjectNames.length < targetCount) {
+    sheetObj.subjectNames.push(`বিষয়-${toBnDigits(sheetObj.subjectNames.length + 1)}`);
+  }
+  for (const clsKey of Object.keys(sheetObj.rowsByClass || {})) {
+    (sheetObj.rowsByClass[clsKey] || []).forEach(r => {
+      if (!Array.isArray(r.subjects)) r.subjects = [r.colA || '', r.colB || ''];
+      while (r.subjects.length < sheetObj.subjectNames.length) r.subjects.push('');
+    });
+  }
+}
+
+function getSheetRows(type, cls) {
+  if (!appData.sheets[type]) appData.sheets[type] = { activeClass: cls, rowsByClass: {}, subjectNames: ['বিষয়-১', 'বিষয়-২'] };
+  if (!Array.isArray(appData.sheets[type].subjectNames) || appData.sheets[type].subjectNames.length === 0) {
+    appData.sheets[type].subjectNames = ['বিষয়-১', 'বিষয়-২'];
+  }
+  const subLen = appData.sheets[type].subjectNames.length;
+  if (!appData.sheets[type].rowsByClass[cls]) {
+    appData.sheets[type].rowsByClass[cls] = Array.from({ length: 10 }, () => ({
+      dakhila: '', roll: '', name: '', father: '', village: '',
+      months: Array(12).fill(''), colA: '', colB: '', subjects: Array(subLen).fill('')
+    }));
+  } else {
+    appData.sheets[type].rowsByClass[cls].forEach(r => {
+      if (!Array.isArray(r.subjects)) r.subjects = [r.colA || '', r.colB || ''];
+      while (r.subjects.length < subLen) r.subjects.push('');
+    });
+  }
+  return appData.sheets[type].rowsByClass[cls];
+}
+
+function hasAnyMarkInRow(sVals) {
+  return Array.isArray(sVals) && sVals.some(v => toEnDigits(String(v ?? '')).trim() !== '');
+}
+
+function renderSheetContent(type, title, cls) {
+  const rows = getSheetRows(type, cls);
+  const bodyEl = document.getElementById('sheetBody');
+  if (!bodyEl) return;
+  const qCls = jsStr(cls);
+  const qTitle = jsStr(title);
+
+  if (type === 'salary') {
+    let grandTotal = 0;
+    const rowHtml = rows.map((r, i) => {
+      const mArr = Array.isArray(r.months) ? r.months : Array(12).fill('');
+      const rowSum = mArr.reduce((acc, v) => acc + parseNum(v), 0);
+      grandTotal += rowSum;
+      return `
+        <tr>
+          <td class="center num-en" style="width:36px">${i + 1}</td>
+          <td style="position:relative;width:58px"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sal_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this,'salary','${qCls}',${i})"></td>
+          <td class="center" style="width:44px"><input type="text" inputmode="numeric" class="num-en" id="sal_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this,v=>updateSheetField('salary','${qCls}',${i},'roll',v))"></td>
+          <td style="width:115px"><input id="sal_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this,'salary','${qCls}',${i})"></td>
+          <td style="width:98px"><input id="sal_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('salary','${qCls}',${i},'father',this.value)"></td>
+          <td style="width:82px"><input id="sal_vil_${i}" value="${esc(r.village)}" oninput="updateSheetField('salary','${qCls}',${i},'village',this.value)"></td>
+          ${MONTHS_BN.map((_, mIdx) => `<td style="width:48px"><input type="text" inputmode="numeric" class="num-en" value="${esc(mArr[mIdx] || '')}" oninput="handleEnDigitsInput(this,v=>updateSalaryMonth('${qCls}',${i},${mIdx},v))"></td>`).join('')}
+          <td class="center num-en" style="width:58px;font-weight:700" id="sal_row_sum_${i}">${rowSum}</td>
+        </tr>
+      `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="print-only">${renderInstHeaderHtml(false)}</div>
+      <h2 class="screen-heading-print-hide">${esc(title)} — ${esc(cls)}</h2>
+      <div class="actions no-print">
+        <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
+        <button type="button" class="action" onclick="addSheetRow('salary','${qTitle}','${qCls}')">➕ ছাত্র যোগ করুন</button>
+        <button type="button" class="action" onclick="removeSheetRow('salary','${qTitle}','${qCls}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet wide-sheet">
+          <thead>
+            <tr>
+              <th>ক্রমিক</th><th>দাখিলা</th><th>রোল</th><th>ছাত্র/ছাত্রীর নাম</th><th>পিতার নাম</th><th>গ্রাম</th>
+              ${MONTHS_BN.map(m => `<th>${m}</th>`).join('')}
+              <th>মোট</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowHtml}
+            <tr class="totalrow">
+              <td colspan="18" class="center">সকল ছাত্রের মোট</td>
+              <td class="center num-en" id="sal_grand_total">${grandTotal}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="words-box" id="sal_words_box">কথায়: ${numberToBanglaWords(grandTotal)}</div>
+    `;
+  } else if (type === 'examfee') {
+    let sumA = 0, sumB = 0;
+    const rowHtml = rows.map((r, i) => {
+      const aVal = parseNum(r.colA);
+      const bVal = parseNum(r.colB);
+      sumA += aVal; sumB += bVal;
+      return `
+        <tr>
+          <td class="center num-en" style="width:8%">${i + 1}</td>
+          <td style="width:14%;position:relative"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="sh_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this,'examfee','${qCls}',${i})"></td>
+          <td class="center" style="width:11%"><input type="text" inputmode="numeric" class="num-en" id="sh_roll_${i}" value="${esc(r.roll)}" oninput="handleEnDigitsInput(this,v=>updateSheetField('examfee','${qCls}',${i},'roll',v))"></td>
+          <td style="width:22%"><input id="sh_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this,'examfee','${qCls}',${i})"></td>
+          <td style="width:15%"><input id="sh_fat_${i}" value="${esc(r.father)}" oninput="updateSheetField('examfee','${qCls}',${i},'father',this.value)"></td>
+          <td style="width:11%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colA)}" oninput="handleEnDigitsInput(this,v=>updateColAB('examfee','${qCls}',${i},'colA',v))"></td>
+          <td style="width:9%"><input type="text" inputmode="numeric" class="num-en" value="${esc(r.colB)}" oninput="handleEnDigitsInput(this,v=>updateColAB('examfee','${qCls}',${i},'colB',v))"></td>
+          <td class="center num-en" style="width:9%;font-weight:700" id="sh_row_tot_${i}">${aVal - bVal}</td>
+        </tr>
+      `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="print-only">${renderInstHeaderHtml(false)}</div>
+      <h2 class="screen-heading-print-hide">${esc(title)} — ${esc(cls)}</h2>
+      <div class="actions no-print">
+        <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
+        <button type="button" class="action" onclick="addSheetRow('examfee','${qTitle}','${qCls}')">➕ ছাত্র যোগ করুন</button>
+        <button type="button" class="action" onclick="removeSheetRow('examfee','${qTitle}','${qCls}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet wide-sheet">
+          <thead>
+            <tr>
+              <th style="width:42px">ক্রমিক নং</th><th style="width:65px">দাখিলা</th><th style="width:52px">রোল নাম্বার</th>
+              <th style="width:135px">ছাত্র/ছাত্রীর নাম</th><th style="width:115px">পিতার নাম</th><th style="width:68px">পরীক্ষার ফি</th>
+              <th style="width:62px">জমা</th><th style="width:74px">বকেয়া / মোট</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowHtml}
+            <tr class="totalrow">
+              <td colspan="5" class="center">সকল ছাত্রের মোট</td>
+              <td class="center num-en" id="sh_sum_a">${sumA}</td>
+              <td class="center num-en" id="sh_sum_b">${sumB}</td>
+              <td class="center num-en" id="sh_sum_tot">${sumA - sumB}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="words-box" id="sh_words_box">কথায় (মোট জমা): ${numberToBanglaWords(sumB)}</div>
+    `;
+  } else if (type === 'result') {
+    const subNames = appData.sheets.result.subjectNames || ['বিষয়-১', 'বিষয়-২'];
+
+    const rowHtml = rows.map((r, i) => {
+      const sVals = Array.isArray(r.subjects) ? r.subjects : Array(subNames.length).fill('');
+      const rowHasMark = hasAnyMarkInRow(sVals);
+      let rSum = 0;
+      sVals.forEach(v => { rSum += parseNum(v); });
+      const rAvgNum = subNames.length > 0 ? (rSum / subNames.length) : 0;
+      const rAvgText = rowHasMark ? formatSmartNumber(rAvgNum) : '';
+      const rSumText = rowHasMark ? String(rSum) : '';
+      const meritText = rowHasMark ? getMeritByAverageMark(rAvgNum) : '';
+      const isAvgFail = rowHasMark && rAvgNum <= 32;
+
+      return `
+        <tr>
+          <td class="center num-en">${i + 1}</td>
+          <td style="position:relative"><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="res_dak_${i}" value="${esc(r.dakhila)}" oninput="onDakhilaTyping(this,'result','${qCls}',${i})"></td>
+          <td><input id="res_name_${i}" value="${esc(r.name)}" oninput="onSheetNameTyping(this,'result','${qCls}',${i})"></td>
+          ${subNames.map((_, sIdx) => {
+            const cellVal = sVals[sIdx] || '';
+            const failCls = isSubjectFailedMark(cellVal) ? 'fail-cell' : '';
+            return `<td id="res_cell_${i}_${sIdx}" class="result-mark-col ${failCls}"><input type="text" inputmode="numeric" class="num-en center" value="${esc(cellVal)}" oninput="handleEnDigitsInput(this,v=>updateResultSubjectMark('${qCls}',${i},${sIdx},v))"></td>`;
+          }).join('')}
+          <td class="center num-en" style="font-weight:700" id="res_row_tot_${i}">${rSumText}</td>
+          <td class="center num-en" style="font-weight:700" id="res_row_avg_${i}">${rAvgText}</td>
+          <td class="center ${isAvgFail ? 'fail-cell' : ''}" style="font-weight:700" id="res_row_merit_${i}">${esc(meritText)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="class-result-sheet">
+        <div class="print-only">${renderInstHeaderHtml(true)}</div>
+        <h2 class="screen-heading-print-hide">${esc(title)} — ${esc(cls)}</h2>
+        <div class="actions no-print">
+          <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
+          <button type="button" class="action" onclick="addSheetRow('result','${qTitle}','${qCls}')">➕ ছাত্র যোগ করুন</button>
+          <button type="button" class="action" onclick="removeSheetRow('result','${qTitle}','${qCls}')">➖ ছাত্র-ছাত্রী বাদ দিন</button>
+          <button type="button" class="action" onclick="addResultSubjectColumn('${qTitle}','${qCls}')">➕ বিষয় যোগ করুন</button>
+          <button type="button" class="action" onclick="removeResultSubjectColumn('${qTitle}','${qCls}')">➖ বিষয় কমান</button>
+        </div>
+
+        <div class="class-result-top-bar">
+          <div class="class-result-mark-dist">
+            <div style="font-weight:800;font-size:11px;margin-bottom:3px;text-align:right">মার্ক বণ্টন</div>
+            ${renderMarkDistributionTableHtml()}
+          </div>
+        </div>
+
+        <div class="card no-print" style="margin-bottom:8px">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px">বিষয় / কিতাবের নাম লিখুন বা পরিবর্তন করুন (সাথে সাথে টেবিলে আপডেট হবে):</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${subNames.map((sName, sIdx) => `
+              <div class="q-meta-pair">
+                <label>বিষয় ${toBnDigits(sIdx + 1)}:</label>
+                <input value="${esc(sName)}" oninput="updateResultSubjectHeader(${sIdx},this.value)" style="max-width:160px;text-align:left">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="sheet-wrap">
+          <table class="sheet wide-sheet">
+            <thead>
+              <tr>
+                <th style="width:36px">ক্রমিক</th><th style="width:60px">দাখিলা</th><th style="width:110px">নাম</th>
+                ${subNames.map((sName, sIdx) => `
+                  <th class="result-sub-header-th">
+                    <div class="result-rotated-wrap">
+                      <span class="result-rotated-text" id="res_sub_rot_${sIdx}">${esc(sName)}</span>
+                    </div>
+                  </th>
+                `).join('')}
+                <th style="width:52px">মোট</th><th style="width:52px">গড়</th><th style="width:78px">মেধার স্তর</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowHtml}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function updateResultSubjectHeader(sIdx, val) {
+  if (!appData.sheets.result) return;
+  if (!Array.isArray(appData.sheets.result.subjectNames)) appData.sheets.result.subjectNames = [];
+  appData.sheets.result.subjectNames[sIdx] = val;
+  const rotEl = document.getElementById(`res_sub_rot_${sIdx}`);
+  if (rotEl) rotEl.textContent = val;
+  saveData();
+}
+
+function addResultSubjectColumn(title, cls) {
+  if (!appData.sheets.result) appData.sheets.result = { activeClass: cls, rowsByClass: {}, subjectNames: ['বিষয়-১', 'বিষয়-২'] };
+  const sNames = appData.sheets.result.subjectNames;
+  sNames.push(`বিষয়-${toBnDigits(sNames.length + 1)}`);
+  ensureResultSubjectCount(appData.sheets.result, sNames.length);
+  saveData();
+  renderSheetContent('result', title, cls);
+}
+
+function removeResultSubjectColumn(title, cls) {
+  const resObj = appData.sheets.result;
+  if (!resObj || !Array.isArray(resObj.subjectNames) || resObj.subjectNames.length <= 1) return;
+  resObj.subjectNames.pop();
+  for (const clsKey of Object.keys(resObj.rowsByClass || {})) {
+    (resObj.rowsByClass[clsKey] || []).forEach(r => {
+      if (Array.isArray(r.subjects) && r.subjects.length > resObj.subjectNames.length) r.subjects.length = resObj.subjectNames.length;
+    });
+  }
+  saveData();
+  renderSheetContent('result', title, cls);
+}
+
+function updateResultSubjectMark(cls, rIdx, sIdx, val) {
+  const rows = getSheetRows('result', cls);
+  const row = rows[rIdx];
+  if (!row) return;
+  if (!Array.isArray(row.subjects)) row.subjects = [];
+  row.subjects[sIdx] = val;
+  row.colA = row.subjects[0] || '';
+  row.colB = row.subjects[1] || '';
+  if (!row.roll) row.roll = String(rIdx + 1);
+  saveData();
+
+  const cellEl = document.getElementById(`res_cell_${rIdx}_${sIdx}`);
+  if (cellEl) {
+    if (isSubjectFailedMark(val)) cellEl.classList.add('fail-cell');
+    else cellEl.classList.remove('fail-cell');
+  }
+
+  const subNames = appData.sheets.result.subjectNames || ['বিষয়-১', 'বিষয়-২'];
+  const rowHasMark = hasAnyMarkInRow(row.subjects);
+  let rSum = 0;
+  row.subjects.forEach(v => { rSum += parseNum(v); });
+  const rAvgNum = subNames.length > 0 ? (rSum / subNames.length) : 0;
+  const isAvgFail = rowHasMark && rAvgNum <= 32;
+
+  const rTotEl = document.getElementById(`res_row_tot_${rIdx}`);
+  const rAvgEl = document.getElementById(`res_row_avg_${rIdx}`);
+  const rMeritEl = document.getElementById(`res_row_merit_${rIdx}`);
+  if (rTotEl) rTotEl.textContent = rowHasMark ? String(rSum) : '';
+  if (rAvgEl) rAvgEl.textContent = rowHasMark ? formatSmartNumber(rAvgNum) : '';
+  if (rMeritEl) {
+    rMeritEl.textContent = rowHasMark ? getMeritByAverageMark(rAvgNum) : '';
+    if (isAvgFail) rMeritEl.classList.add('fail-cell');
+    else rMeritEl.classList.remove('fail-cell');
+  }
+}
+
+function onSheetNameTyping(inputEl, type, cls, idx) {
+  const rows = getSheetRows(type, cls);
+  if (!rows[idx]) return;
+  rows[idx].name = inputEl.value;
+  saveData();
+}
+
+function onDakhilaTyping(inputEl, type, cls, idx) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  const rows = getSheetRows(type, cls);
+  if (!rows[idx]) return;
+  rows[idx].dakhila = formatted;
+  const prefix = type === 'salary' ? 'sal' : (type === 'result' ? 'res' : 'sh');
+
+  if (!formatted.trim()) {
+    rows[idx].roll = ''; rows[idx].name = ''; rows[idx].father = ''; rows[idx].village = '';
+    ['roll','name','fat','vil'].forEach(f => { const el = document.getElementById(`${prefix}_${f}_${idx}`); if (el) el.value = ''; });
+    saveData(); hideAllDakhilaPopups(); return;
+  }
+
+  saveData(); hideAllDakhilaPopups();
+  const matches = findMatchingStudentsByDakhila(formatted);
+  if (!matches.length) return;
+
+  const popup = document.createElement('div');
+  popup.className = 'dakhila-suggest-box';
+  matches.slice(0, 6).forEach(st => {
+    const item = document.createElement('div');
+    item.className = 'dakhila-suggest-item';
+    item.textContent = `${st.name || 'নামহীন'} (দাখিলা: ${st.dakhila || '-'} | ${st.className || ''})`;
+    item.onclick = () => { applyStudentToSheetRow(type, cls, idx, st); hideAllDakhilaPopups(); };
+    popup.appendChild(item);
+  });
+  inputEl.parentElement.appendChild(popup);
+}
+
+function applyStudentToSheetRow(type, cls, idx, st) {
+  const rows = getSheetRows(type, cls);
+  if (!rows[idx]) return;
+  rows[idx].dakhila = formatEnglishWithDashEvery5(st.dakhila || rows[idx].dakhila);
+  rows[idx].roll = formatEnglishDigits(st.roll || rows[idx].roll || String(idx + 1));
+  rows[idx].name = st.name || '';
+  rows[idx].father = st.father || '';
+  rows[idx].village = st.village || '';
+  const prefix = type === 'salary' ? 'sal' : (type === 'result' ? 'res' : 'sh');
+  const dEl = document.getElementById(`${prefix}_dak_${idx}`);
+  const rEl = document.getElementById(`${prefix}_roll_${idx}`);
+  const nEl = document.getElementById(`${prefix}_name_${idx}`);
+  const fEl = document.getElementById(`${prefix}_fat_${idx}`);
+  const vEl = document.getElementById(`${prefix}_vil_${idx}`);
+  if (dEl) dEl.value = rows[idx].dakhila;
+  if (rEl) rEl.value = rows[idx].roll;
+  if (nEl) nEl.value = rows[idx].name;
+  if (fEl) fEl.value = rows[idx].father;
+  if (vEl) vEl.value = rows[idx].village;
+  saveData();
+}
+
+function updateSheetField(type, cls, idx, field, val) {
+  const rows = getSheetRows(type, cls);
+  if (!rows[idx]) return;
+  rows[idx][field] = val;
+  saveData();
+}
+
+function updateSalaryMonth(cls, idx, mIdx, val) {
+  const rows = getSheetRows('salary', cls);
+  if (!rows[idx]) return;
+  if (!Array.isArray(rows[idx].months)) rows[idx].months = Array(12).fill('');
+  rows[idx].months[mIdx] = val;
+  saveData();
+  const rowSum = rows[idx].months.reduce((acc, v) => acc + parseNum(v), 0);
+  const rowEl = document.getElementById(`sal_row_sum_${idx}`);
+  if (rowEl) rowEl.textContent = rowSum;
+  let grand = 0;
+  rows.forEach(r => { (r.months || []).forEach(v => { grand += parseNum(v); }); });
+  const gEl = document.getElementById('sal_grand_total');
+  const wEl = document.getElementById('sal_words_box');
+  if (gEl) gEl.textContent = grand;
+  if (wEl) wEl.textContent = 'কথায়: ' + numberToBanglaWords(grand);
+}
+
+function updateColAB(type, cls, idx, field, val) {
+  const rows = getSheetRows(type, cls);
+  if (!rows[idx]) return;
+  rows[idx][field] = val;
+  saveData();
+  const aVal = parseNum(rows[idx].colA), bVal = parseNum(rows[idx].colB);
+  const rEl = document.getElementById(`sh_row_tot_${idx}`);
+  if (rEl) rEl.textContent = aVal - bVal;
+  let sumA = 0, sumB = 0;
+  rows.forEach(r => { sumA += parseNum(r.colA); sumB += parseNum(r.colB); });
+  const aEl = document.getElementById('sh_sum_a'), bEl = document.getElementById('sh_sum_b'), tEl = document.getElementById('sh_sum_tot'), wEl = document.getElementById('sh_words_box');
+  if (aEl) aEl.textContent = sumA;
+  if (bEl) bEl.textContent = sumB;
+  if (tEl) tEl.textContent = sumA - sumB;
+  if (wEl) wEl.textContent = 'কথায় (মোট জমা): ' + numberToBanglaWords(sumB);
+}
+
+function addSheetRow(type, title, cls) {
+  const rows = getSheetRows(type, cls);
+  const subLen = (appData.sheets[type]?.subjectNames || []).length || 2;
+  rows.push({ dakhila: '', roll: String(rows.length + 1), name: '', father: '', village: '', months: Array(12).fill(''), colA: '', colB: '', subjects: Array(subLen).fill('') });
+  saveData();
+  renderSheetContent(type, title, cls);
+}
+
+function removeSheetRow(type, title, cls) {
+  const rows = getSheetRows(type, cls);
+  if (rows.length > 1) { rows.pop(); saveData(); renderSheetContent(type, title, cls); }
+}
+
+function autoResizeTextarea(ta) {
+  if (!ta) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(24, ta.scrollHeight) + 'px';
+}
+
+function autoResizeAllRoutineTextareas() {
+  document.querySelectorAll('textarea.routine-sub-textarea').forEach(ta => autoResizeTextarea(ta));
+}
+
+function onExamDatePicked(pi, isoDateVal) {
+  const r = appData.routines.exam;
+  normalizeRoutineData(r, 'exam');
+  const dayName = getBanglaDayFromIsoDate(isoDateVal);
+  r.periods[pi].date = isoDateVal || '';
+  r.periods[pi].day = dayName;
+  const dayEl = document.getElementById(`exam_auto_day_${pi}`);
+  if (dayEl) dayEl.textContent = dayName;
+  saveData();
+}
+
+function renderRoutineGridOnly(key, title) {
+  const prevScrollX = window.scrollX, prevScrollY = window.scrollY;
+  const wrapEl = document.querySelector('#routineTableHolder .sheet-wrap');
+  const prevWrapScrollLeft = wrapEl ? wrapEl.scrollLeft : 0;
+  const tableHolder = document.getElementById('routineTableHolder');
+  if (!tableHolder) return;
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const visibleClasses = r.classNames.filter(c => !(r.excludedClasses || []).includes(c) && String(c || '').trim() !== 'খত');
+  const qKey = jsStr(key);
+  const qTitle = jsStr(title);
+
+  tableHolder.innerHTML = `
+    <div class="sheet-wrap">
+      <table class="sheet wide-sheet routine-table">
+        <thead>
+          <tr>
+            <th style="width:40px">ক্রমিক</th>
+            <th class="routine-period-col">${key === 'exam' ? 'তারিখ ও বার' : 'ঘণ্টা ও সময়'}</th>
+            ${visibleClasses.map(c => {
+              const qC = jsStr(c);
+              return `
+                <th class="routine-cls-col">
+                  <input class="routine-cls-edit" value="${esc(c)}" oninput="renameRoutineClass('${qKey}','${qC}',this.value)">
+                  <button type="button" class="routine-del-cls-btn" onclick="excludeRoutineClass('${qKey}','${qTitle}','${qC}')">✕ বাদ দিন</button>
+                </th>
+              `;
+            }).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${r.periods.map((p, pi) => {
+            if (key === 'exam') {
+              const autoDay = p.day || getBanglaDayFromIsoDate(p.date || '');
+              return `
+                <tr>
+                  <td class="center num-en">${pi + 1}</td>
+                  <td class="routine-period-col" style="padding:2px;height:auto">
+                    <input type="date" class="exam-date-picker-input num-en" value="${esc(p.date || '')}" onchange="onExamDatePicked(${pi},this.value)" oninput="onExamDatePicked(${pi},this.value)">
+                    <div class="exam-day-auto" id="exam_auto_day_${pi}">${esc(autoDay)}</div>
+                  </td>
+                  ${visibleClasses.map(c => {
+                    const cellKey = pi + '_' + c;
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${qKey}'].grid['${jsStr(cellKey)}']=this.value;saveData()">${esc(r.grid[cellKey] || '')}</textarea></td>`;
+                  }).join('')}
+                </tr>
+              `;
+            } else {
+              return `
+                <tr>
+                  <td class="center num-en">${pi + 1}</td>
+                  <td class="routine-period-col" style="padding:2px;height:auto">
+                    <input placeholder="ঘণ্টা" value="${esc(p.label)}" oninput="appData.routines.class.periods[${pi}].label=this.value;saveData()" style="font-weight:700">
+                    <input placeholder="সময়" value="${esc(p.time)}" oninput="appData.routines.class.periods[${pi}].time=this.value;saveData()" style="font-size:12px;color:#333">
+                  </td>
+                  ${visibleClasses.map(c => {
+                    const cellKey = pi + '_' + c;
+                    return `<td class="routine-cls-col" style="height:auto"><textarea rows="1" class="routine-sub-textarea" oninput="autoResizeTextarea(this);appData.routines['${qKey}'].grid['${jsStr(cellKey)}']=this.value;saveData()">${esc(r.grid[cellKey] || '')}</textarea></td>`;
+                  }).join('')}
+                </tr>
+              `;
+            }
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const nextWrapEl = document.querySelector('#routineTableHolder .sheet-wrap');
+  if (nextWrapEl && prevWrapScrollLeft > 0) nextWrapEl.scrollLeft = prevWrapScrollLeft;
+  window.scrollTo(prevScrollX, prevScrollY);
+  requestAnimationFrame(() => {
+    window.scrollTo(prevScrollX, prevScrollY);
+    if (nextWrapEl && prevWrapScrollLeft > 0) nextWrapEl.scrollLeft = prevWrapScrollLeft;
+    autoResizeAllRoutineTextareas();
+  });
+}
+
+function openRoutine(key, title) {
+  setActiveHomeMenuHighlight(key === 'exam' ? 'exam_routine' : 'class_routine');
+  showScreen('content');
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const years = getDynamicYears();
+  const examOptions = [...EXAM_TYPES_LIST];
+  if (r.examType && !examOptions.includes(r.examType)) examOptions.unshift(r.examType);
+  const qKey = jsStr(key);
+  const qTitle = jsStr(title);
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, true);
+
+  document.getElementById('viewContainer').innerHTML = `
+    <h2 class="screen-heading-print-hide">${esc(title)}</h2>
+    <div class="actions no-print">
+      <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
+      <button type="button" class="action" onclick="addRoutinePeriod('${qKey}','${qTitle}')">+ ${key === 'exam' ? 'তারিখ যোগ করুন' : 'ঘণ্টা যোগ করুন'}</button>
+      <button type="button" class="action" onclick="removeRoutinePeriod('${qKey}','${qTitle}')">- ${key === 'exam' ? 'তারিখ কমান' : 'ঘণ্টা কমান'}</button>
+      <button type="button" class="action" onclick="restoreExcludedRoutineClasses('${qKey}','${qTitle}')">+ শ্রেণী যোগ করুন</button>
+      <button type="button" class="action" onclick="excludeLastRoutineClass('${qKey}','${qTitle}')">- শেষ শ্রেণী বাদ দিন</button>
+    </div>
+    ${renderInstHeaderHtml(false)}
+    <div class="card no-print" style="margin-bottom:8px">
+      <div class="q-meta-row-center" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px">
+        <div class="q-meta-pair">
+          <label>${key === 'exam' ? 'পরীক্ষা:' : 'ধরন:'}</label>
+          ${key === 'exam'
+            ? `<select onchange="appData.routines['${qKey}'].examType=this.value;document.getElementById('rtExamLabel').textContent=this.value;saveData()">${examOptions.map(ex => `<option value="${esc(ex)}" ${ex === r.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>`
+            : `<input value="${esc(r.examType)}" oninput="appData.routines['${qKey}'].examType=this.value;saveData()">`
+          }
+        </div>
+        <div class="q-meta-pair">
+          <label>হিজরী সন:</label>
+          <select id="rtArSelect" onchange="onRoutineYearChange('${qKey}','ar',this.value)">${years.arabicList.map(y => `<option value="${esc(y)}" ${y === r.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>ইংরেজি সন:</label>
+          <select id="rtEnSelect" onchange="onRoutineYearChange('${qKey}','en',this.value)">${years.englishList.map(y => `<option value="${esc(y)}" ${y === r.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin:4px 0 6px;font-weight:800">
+      <div style="font-size:14px"><span id="rtExamLabel">${key === 'exam' ? esc(r.examType) : esc(title)}</span></div>
+      <div style="font-size:12px"><span id="rtArLabel">${esc(r.arabicYear)}</span> / <span id="rtEnLabel">${esc(r.englishYear)}</span></div>
+    </div>
+    <div id="routinePrintableArea" class="card" style="position:relative">
+      <div style="position:relative;z-index:1">
+        <div id="routineTableHolder"></div>
+        <div style="margin-top:8px">
+          <label style="font-weight:700;display:block;margin-bottom:4px;font-size:13px">নির্দেশনা / নিয়মাবলি:</label>
+          <textarea style="width:100%;min-height:60px;padding:6px;border:1px solid #333;background:transparent;font-size:12.5px" oninput="appData.routines['${qKey}'].rules=this.value;saveData()">${esc(r.rules)}</textarea>
+        </div>
+      </div>
+    </div>
+  `;
+  renderRoutineGridOnly(key, title);
+}
+
+function onRoutineYearChange(key, kind, val) {
+  const r = appData.routines[key];
+  if (!r) return;
+  if (kind === 'en') {
+    r.englishYear = val;
+    r.arabicYear = getArabicYearForEnglish(val);
+  } else {
+    r.arabicYear = val;
+    r.englishYear = getEnglishYearForArabic(val);
+  }
+  const arSel = document.getElementById('rtArSelect');
+  const enSel = document.getElementById('rtEnSelect');
+  const arLbl = document.getElementById('rtArLabel');
+  const enLbl = document.getElementById('rtEnLabel');
+  if (arSel) arSel.value = r.arabicYear;
+  if (enSel) enSel.value = r.englishYear;
+  if (arLbl) arLbl.textContent = r.arabicYear;
+  if (enLbl) enLbl.textContent = r.englishYear;
+  saveData();
+}
+
+function renameRoutineClass(key, oldName, newName) {
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const idx = r.classNames.indexOf(oldName);
+  if (idx === -1) return;
+  const trimmed = newName || oldName;
+  r.classNames[idx] = trimmed;
+  const newGrid = {};
+  for (const [k, v] of Object.entries(r.grid || {})) {
+    const parts = k.split('_');
+    const clsPart = parts.slice(1).join('_');
+    newGrid[clsPart === oldName ? `${parts[0]}_${trimmed}` : k] = v;
+  }
+  r.grid = newGrid;
+  saveData();
+}
+
+function addRoutinePeriod(key, title) {
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  if (key === 'exam') { r._userAdjustedExamPeriods = true; r.periods.push({ date: '', day: '' }); }
+  else r.periods.push({ label: toBnDigits(r.periods.length + 1) + 'ম ঘণ্টা', time: '', date: '' });
+  saveData(); renderRoutineGridOnly(key, title);
+}
+
+function removeRoutinePeriod(key, title) {
+  const r = appData.routines[key];
+  if (r.periods.length > 1) { if (key === 'exam') r._userAdjustedExamPeriods = true; r.periods.pop(); saveData(); renderRoutineGridOnly(key, title); }
+}
+
+function excludeRoutineClass(key, title, cls) {
+  const r = appData.routines[key];
+  if (!Array.isArray(r.excludedClasses)) r.excludedClasses = [];
+  if (!r.excludedClasses.includes(cls)) r.excludedClasses.push(cls);
+  saveData(); renderRoutineGridOnly(key, title);
+}
+
+function restoreExcludedRoutineClasses(key, title) {
+  const exc = appData.routines[key].excludedClasses || [];
+  if (exc.length > 0) exc.pop();
+  saveData(); renderRoutineGridOnly(key, title);
+}
+
+function excludeLastRoutineClass(key, title) {
+  const r = appData.routines[key];
+  normalizeRoutineData(r, key);
+  const visible = r.classNames.filter(c => !(r.excludedClasses || []).includes(c));
+  if (visible.length > 1) {
+    if (!Array.isArray(r.excludedClasses)) r.excludedClasses = [];
+    r.excludedClasses.push(visible[visible.length - 1]);
+    saveData(); renderRoutineGridOnly(key, title);
+  }
+}
+
+function openResultModeSelect() {
+  setActiveHomeMenuHighlight('result');
+  showScreen('content');
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
+  document.getElementById('viewContainer').innerHTML = `
+    <div id="resultModeCard">
+      <h2 class="screen-heading-print-hide">পরীক্ষার ফলাফল</h2>
+      <div class="menu">
+        <button type="button" onclick="openSheet('result','ক্লাস ভিত্তিক ফলাফল',null,false)">📊 ১. ক্লাস ভিত্তিক ফলাফল</button>
+        <button type="button" onclick="openPersonalResult()">🎓 ২. ব্যক্তিগত ফলাফল</button>
+      </div>
+    </div>
+  `;
+}
+
+function openPersonalResult() {
+  setActiveHomeMenuHighlight('result');
+  showScreen('content');
+  if (!appData.personalResult) {
+    const years = getDynamicYears();
+    appData.personalResult = {
+      examType: 'মাসিক পরীক্ষা',
+      arabicYear: years.arabicList[3] || '১৪৪৭-১৪৪৮ হিজরী',
+      englishYear: years.englishList[3] || '২০২৬-২০২৭ ইংরেজি',
+      className: '', dakhilaNo: '', rollNo: '', rankNo: '', studentName: '', fatherName: '', village: '',
+      subjects: []
+    };
+  }
+  const pr = appData.personalResult;
+  const years = getDynamicYears();
+  setTopBar(`<button type="button" class="back" onclick="openResultModeSelect()">← ফলাফল মেনু</button>`, true);
+
+  const anyMarkEntered = Array.isArray(pr.subjects) && pr.subjects.some(s => toEnDigits(String(s.obtained ?? '')).trim() !== '');
+  let totalObt = 0;
+  (pr.subjects || []).forEach(s => { totalObt += parseNum(s.obtained); });
+  const avgNum = (pr.subjects && pr.subjects.length > 0) ? (totalObt / pr.subjects.length) : 0;
+  const avgText = anyMarkEntered ? formatSmartNumber(avgNum) : '';
+  const meritLabel = anyMarkEntered ? getMeritByAverageMark(avgNum) : '';
+  const isAvgFail = anyMarkEntered && avgNum <= 32;
+
+  document.getElementById('viewContainer').innerHTML = `
+    <h2 class="screen-heading-print-hide">ব্যক্তিগত ফলাফল</h2>
+    <div class="admit-controls no-print">
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px">
+        <div class="q-meta-pair">
+          <label>পরীক্ষা:</label>
+          <select onchange="appData.personalResult.examType=this.value;document.getElementById('prExamShow').textContent=this.value;saveData()">${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === pr.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>আরবি সন:</label>
+          <select id="prArSelect" onchange="onPersonalYearChange('ar',this.value)">${years.arabicList.map(y => `<option value="${esc(y)}" ${y === pr.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>ইংরেজি সন:</label>
+          <select id="prEnSelect" onchange="onPersonalYearChange('en',this.value)">${years.englishList.map(y => `<option value="${esc(y)}" ${y === pr.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair" style="position:relative">
+          <label>দাখিলা নং:</label>
+          <input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="pr_top_dak_search" placeholder="দাখিলা লিখুন" value="${esc(pr.dakhilaNo)}" oninput="onPersonalResultDakhilaInput(this)">
+        </div>
+      </div>
+      <div class="actions" style="justify-content:center;margin-bottom:0">
+        <button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button>
+      </div>
+    </div>
+
+    <div class="personal-result-sheet" id="personalResultCard">
+      ${renderWatermarkHtml()}
+      <div class="pr-top-banner">
+        <div class="pr-left-logo-col">${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো">` : ''}</div>
+        <div class="pr-center-banner">
+          <div class="pr-inst-name">${esc(appData.institutionName)}</div>
+          <div class="pr-inst-addr">${esc(appData.institutionAddress)}</div>
+          <div class="pr-exam-title"><span id="prExamShow">${esc(pr.examType)}</span> • <span id="prArShow">${esc(pr.arabicYear)}</span> / <span id="prEnShow">${esc(pr.englishYear)}</span></div>
+          <div class="pr-sheet-badge">ব্যক্তিগত ফলাফলপত্র</div>
+        </div>
+      </div>
+
+      <div class="pr-top-split">
+        <table class="pr-info-table">
+          <tr><td class="pr-info-label">দাখিলা নং</td><td class="pr-info-colon">:</td><td class="pr-info-val num-en" id="pr_dak">${esc(pr.dakhilaNo)}</td></tr>
+          <tr><td class="pr-info-label">শিক্ষার্থীর নাম</td><td class="pr-info-colon">:</td><td class="pr-info-val" id="pr_name">${esc(pr.studentName)}</td></tr>
+          <tr><td class="pr-info-label">পিতার নাম</td><td class="pr-info-colon">:</td><td class="pr-info-val" id="pr_father">${esc(pr.fatherName)}</td></tr>
+          <tr><td class="pr-info-label">গ্রাম / ঠিকানা</td><td class="pr-info-colon">:</td><td class="pr-info-val" id="pr_village">${esc(pr.village)}</td></tr>
+          <tr><td class="pr-info-label">শ্রেণী</td><td class="pr-info-colon">:</td><td class="pr-info-val" id="pr_class_auto">${esc(pr.className || '')}</td></tr>
+          <tr><td class="pr-info-label">রোল নং</td><td class="pr-info-colon">:</td><td class="pr-info-val num-en" id="pr_roll">${esc(pr.rollNo || '')}</td></tr>
+          <tr><td class="pr-info-label">প্রাপ্ত মোট নম্বর</td><td class="pr-info-colon">:</td><td class="pr-info-val"><strong class="num-en" id="pr_top_tot">${anyMarkEntered ? totalObt : ''}</strong></td></tr>
+          <tr><td class="pr-info-label">গড় নম্বর</td><td class="pr-info-colon">:</td><td class="pr-info-val"><strong class="num-en" id="pr_top_avg">${esc(avgText)}</strong></td></tr>
+          <tr><td class="pr-info-label">স্তর</td><td class="pr-info-colon">:</td><td class="pr-info-val"><strong id="pr_top_merit" class="${isAvgFail ? 'fail-cell' : ''}">${esc(meritLabel)}</strong></td></tr>
+        </table>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;text-align:center;margin-bottom:2px;color:#0b2c59">মার্ক বণ্টন</div>
+          ${renderMarkDistributionTableHtml()}
+        </div>
+      </div>
+
+      <div class="sheet-wrap" style="margin-top:8px;position:relative;z-index:2">
+        <table class="sheet pr-subj-table">
+          <thead><tr><th style="width:48px">ক্রমিক</th><th style="width:54%">বিষয়</th><th style="width:18%">নম্বর</th><th style="width:20%">স্তর</th></tr></thead>
+          <tbody id="pr_subjects_tbody">${renderPersonalResultRowsHtml(pr)}</tbody>
+        </table>
+      </div>
+
+      <div class="admit-ref-signatures" style="position:relative;z-index:2">
+        <div>শ্রেণী শিক্ষক</div>
+        <div>মুহতামিম / প্রধান শিক্ষক</div>
+      </div>
+    </div>
+  `;
+}
+
+function onPersonalYearChange(kind, val) {
+  const pr = appData.personalResult;
+  if (!pr) return;
+  if (kind === 'en') {
+    pr.englishYear = val;
+    pr.arabicYear = getArabicYearForEnglish(val);
+  } else {
+    pr.arabicYear = val;
+    pr.englishYear = getEnglishYearForArabic(val);
+  }
+  const arSel = document.getElementById('prArSelect');
+  const enSel = document.getElementById('prEnSelect');
+  const arShow = document.getElementById('prArShow');
+  const enShow = document.getElementById('prEnShow');
+  if (arSel) arSel.value = pr.arabicYear;
+  if (enSel) enSel.value = pr.englishYear;
+  if (arShow) arShow.textContent = pr.arabicYear;
+  if (enShow) enShow.textContent = pr.englishYear;
+  saveData();
+}
+
+function renderPersonalResultRowsHtml(pr) {
+  const subs = Array.isArray(pr.subjects) ? pr.subjects : [];
+  const anyMark = subs.some(s => toEnDigits(String(s.obtained ?? '')).trim() !== '');
+  let totalObt = 0;
+  subs.forEach(s => { totalObt += parseNum(s.obtained); });
+  const avgNum = subs.length > 0 ? (totalObt / subs.length) : 0;
+  const avgText = anyMark ? formatSmartNumber(avgNum) : '';
+  const meritLabel = anyMark ? getMeritByAverageMark(avgNum) : '';
+  const isAvgFail = anyMark && avgNum <= 32;
+
+  return subs.map((sub, si) => {
+    const failed = isSubjectFailedMark(sub.obtained);
+    const subLevel = (toEnDigits(String(sub.obtained ?? '')).trim() === '') ? '' : getMeritByAverageMark(sub.obtained);
+    return `
+      <tr>
+        <td class="center num-en">${si + 1}</td>
+        <td>${esc(sub.name)}</td>
+        <td class="center num-en ${failed ? 'fail-cell' : ''}" id="pr_cell_obt_${si}">${esc(sub.obtained)}</td>
+        <td class="center ${failed ? 'fail-cell' : ''}" id="pr_cell_lvl_${si}" style="font-weight:700">${esc(subLevel)}</td>
+      </tr>
+    `;
+  }).join('') + `
+    <tr class="totalrow">
+      <td colspan="2" class="center">মোট নম্বর ও চূড়ান্ত স্তর (গড়: <span class="num-en" id="pr_bot_avg">${esc(avgText)}</span>)</td>
+      <td class="center num-en" id="pr_tot_obt">${anyMark ? totalObt : ''}</td>
+      <td class="center ${isAvgFail ? 'fail-cell' : ''}" id="pr_bot_merit">${esc(meritLabel)}</td>
+    </tr>
+  `;
+}
+
+function clearPersonalResultFields() {
+  const pr = appData.personalResult;
+  pr.className = ''; pr.dakhilaNo = ''; pr.rollNo = ''; pr.rankNo = ''; pr.studentName = ''; pr.fatherName = ''; pr.village = '';
+  pr.subjects = [];
+  ['pr_dak','pr_name','pr_father','pr_village','pr_class_auto','pr_roll'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ''; });
+  const topInp = document.getElementById('pr_top_dak_search');
+  if (topInp) topInp.value = '';
+  const tb = document.getElementById('pr_subjects_tbody');
+  if (tb) tb.innerHTML = renderPersonalResultRowsHtml(pr);
+  updatePersonalResultSummaryStats();
+  saveData();
+}
+
+function applyStudentAndResultByDakhila(st, resMatch) {
+  const pr = appData.personalResult;
+  pr.dakhilaNo = formatEnglishWithDashEvery5((resMatch && resMatch.dakhila) || (st && st.dakhila) || pr.dakhilaNo);
+  pr.studentName = (resMatch && resMatch.name) || (st && st.name) || '';
+  pr.fatherName = (resMatch && resMatch.father) || (st && st.father) || '';
+  pr.village = (resMatch && resMatch.village) || (st && st.village) || '';
+  pr.rollNo = formatEnglishDigits((resMatch && resMatch.examRoll) || (resMatch && resMatch.roll) || (st && st.roll) || '');
+  pr.className = (resMatch && resMatch.className) || (st && st.className) || '';
+  if (resMatch && Array.isArray(resMatch.subjects) && resMatch.subjects.length > 0) {
+    const resSheetNames = appData.sheets?.result?.subjectNames || [];
+    pr.subjects = resMatch.subjects.map((markVal, idx) => ({ name: resSheetNames[idx] || `বিষয়-${toBnDigits(idx + 1)}`, obtained: markVal || '' }));
+  } else {
+    pr.subjects = [];
+  }
+  const topInp = document.getElementById('pr_top_dak_search');
+  if (topInp) topInp.value = pr.dakhilaNo;
+  const dEl = document.getElementById('pr_dak'), nEl = document.getElementById('pr_name'), fEl = document.getElementById('pr_father'), vEl = document.getElementById('pr_village'), cEl = document.getElementById('pr_class_auto'), rEl = document.getElementById('pr_roll');
+  if (dEl) dEl.textContent = pr.dakhilaNo;
+  if (nEl) nEl.textContent = pr.studentName;
+  if (fEl) fEl.textContent = pr.fatherName;
+  if (vEl) vEl.textContent = pr.village;
+  if (cEl) cEl.textContent = pr.className;
+  if (rEl) rEl.textContent = pr.rollNo;
+  const tb = document.getElementById('pr_subjects_tbody');
+  if (tb) tb.innerHTML = renderPersonalResultRowsHtml(pr);
+  updatePersonalResultSummaryStats();
+  saveData();
+}
+
+function onPersonalResultDakhilaInput(inputEl) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  appData.personalResult.dakhilaNo = formatted;
+
+  if (!formatted.trim()) { clearPersonalResultFields(); hideAllDakhilaPopups(); return; }
+  const exactSt = findExactStudentByDakhila(formatted);
+  const exactRes = findSavedResultMarksByDakhila(formatted);
+  if (exactSt || exactRes) { applyStudentAndResultByDakhila(exactSt, exactRes); hideAllDakhilaPopups(); return; }
+
+  const resMatch = findSavedResultMarksByDakhila(formatted);
+  const stMatches = findMatchingStudentsByDakhila(formatted);
+  saveData(); hideAllDakhilaPopups();
+  if (!stMatches.length && !resMatch) return;
+
+  const popup = document.createElement('div');
+  popup.className = 'dakhila-suggest-box';
+  (stMatches.length ? stMatches : [resMatch]).slice(0, 6).forEach(st => {
+    const item = document.createElement('div');
+    item.className = 'dakhila-suggest-item';
+    item.textContent = `${st.name || 'নামহীন'} (দাখিলা: ${st.dakhila || '-'} | ${st.className || ''})`;
+    item.onclick = () => { applyStudentAndResultByDakhila(st, findSavedResultMarksByDakhila(st.dakhila || formatted)); hideAllDakhilaPopups(); };
+    popup.appendChild(item);
+  });
+  inputEl.parentElement.appendChild(popup);
+}
+
+function updatePersonalResultSummaryStats() {
+  const pr = appData.personalResult;
+  if (!pr) return;
+  const subs = Array.isArray(pr.subjects) ? pr.subjects : [];
+  const anyMark = subs.some(s => toEnDigits(String(s.obtained ?? '')).trim() !== '');
+  let to = 0;
+  subs.forEach((s, idx) => {
+    const failed = isSubjectFailedMark(s.obtained);
+    const lvlStr = (toEnDigits(String(s.obtained ?? '')).trim() === '') ? '' : getMeritByAverageMark(s.obtained);
+    const lvlEl = document.getElementById(`pr_cell_lvl_${idx}`);
+    if (lvlEl) { lvlEl.textContent = lvlStr; if (failed) lvlEl.classList.add('fail-cell'); else lvlEl.classList.remove('fail-cell'); }
+    to += parseNum(s.obtained);
+  });
+  const avgNum = subs.length > 0 ? (to / subs.length) : 0;
+  const avgText = anyMark ? formatSmartNumber(avgNum) : '';
+  const meritLabel = anyMark ? getMeritByAverageMark(avgNum) : '';
+  const isAvgFail = anyMark && avgNum <= 32;
+  const oEl = document.getElementById('pr_tot_obt'), topTotEl = document.getElementById('pr_top_tot'), topAvgEl = document.getElementById('pr_top_avg'), botAvgEl = document.getElementById('pr_bot_avg'), topMeritEl = document.getElementById('pr_top_merit'), botMeritEl = document.getElementById('pr_bot_merit');
+  if (oEl) oEl.textContent = anyMark ? String(to) : '';
+  if (topTotEl) topTotEl.textContent = anyMark ? String(to) : '';
+  if (topAvgEl) topAvgEl.textContent = avgText;
+  if (botAvgEl) botAvgEl.textContent = avgText;
+  [topMeritEl, botMeritEl].forEach(el => { if (!el) return; el.textContent = meritLabel; if (isAvgFail) el.classList.add('fail-cell'); else el.classList.remove('fail-cell'); });
+}
+
+function openAdmitModeSelect() {
+  setActiveHomeMenuHighlight('admit');
+  showScreen('content');
+  setTopBar(`<button type="button" class="back" onclick="goHome()">← মূল মেনু</button>`, false);
+  document.getElementById('viewContainer').innerHTML = `
+    <div id="admitModeCard">
+      <h2 class="screen-heading-print-hide">প্রবেশপত্র তৈরির পদ্ধতি নির্বাচন করুন</h2>
+      <div class="menu">
+        <button type="button" onclick="openSingleAdmit()">🪪 একটা একটা করে বের করুন</button>
+        <button type="button" onclick="openBulkFourAdmit()">🪪 একসঙ্গে চারটা করে বের করুন</button>
+      </div>
+    </div>
+  `;
+}
+
+function clearSingleAdmitFields() {
+  const a = appData.admit;
+  a.dakhilaNo = ''; a.studentName = ''; a.fatherName = ''; a.village = ''; a.rollNo = ''; a.seatNo = '';
+  ['single_dak','single_name','single_father','single_village','single_roll','single_seat'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  saveData();
+}
+
+function applyStudentToSingleAdmit(st) {
+  const a = appData.admit;
+  a.dakhilaNo = formatEnglishWithDashEvery5(st.dakhila || '');
+  a.studentName = st.name || '';
+  a.fatherName = st.father || '';
+  a.village = st.village || '';
+  a.rollNo = formatEnglishDigits(st.roll || '');
+  if (st.seat) a.seatNo = formatEnglishDigits(st.seat);
+  if (st.className) {
+    a.className = st.className;
+    const cSel = document.getElementById('singleAdmitClassSelect');
+    const cDisp = document.getElementById('singleAdmitClassDisp');
+    if (cSel && [...cSel.options].some(o => o.value === st.className)) cSel.value = st.className;
+    if (cDisp) cDisp.textContent = st.className;
+  }
+  const dEl = document.getElementById('single_dak'), nEl = document.getElementById('single_name'), fEl = document.getElementById('single_father'), vEl = document.getElementById('single_village'), rEl = document.getElementById('single_roll'), sEl = document.getElementById('single_seat');
+  if (dEl) dEl.value = a.dakhilaNo;
+  if (nEl) nEl.value = a.studentName;
+  if (fEl) fEl.value = a.fatherName;
+  if (vEl) vEl.value = a.village;
+  if (rEl) rEl.value = a.rollNo;
+  if (sEl) sEl.value = a.seatNo;
+  saveData();
+}
+
+function openSingleAdmit() {
+  setActiveHomeMenuHighlight('admit');
+  showScreen('content');
+  const a = appData.admit;
+  const years = getDynamicYears();
+  const allCls = ['সকল শ্রেণী', ...getAllClasses()];
+  if (!EXAM_TYPES_LIST.includes(a.examType)) a.examType = EXAM_TYPES_LIST[0];
+  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`, true);
+
+  document.getElementById('viewContainer').innerHTML = `
+    <h2 class="screen-heading-print-hide">একক প্রবেশপত্র</h2>
+    <div class="admit-controls no-print">
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px">
+        <div class="q-meta-pair">
+          <label>শ্রেণী:</label>
+          <select id="singleAdmitClassSelect" onchange="appData.admit.className=this.value;document.getElementById('singleAdmitClassDisp').textContent=this.value;saveData()">${allCls.map(c => `<option value="${esc(c)}" ${c === a.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>পরীক্ষা:</label>
+          <select onchange="appData.admit.examType=this.value;document.getElementById('singleAdmitExamDisp').textContent=this.value;saveData()">${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === a.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>হিজরী সন:</label>
+          <select id="singleArSelect" onchange="onSingleAdmitYearChange('ar',this.value)">${years.arabicList.map(y => `<option value="${esc(y)}" ${y === a.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>ইংরেজি সন:</label>
+          <select id="singleEnSelect" onchange="onSingleAdmitYearChange('en',this.value)">${years.englishList.map(y => `<option value="${esc(y)}" ${y === a.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="actions" style="justify-content:center;margin-bottom:0"><button type="button" class="action" onclick="saveData()">💾 সেভ করুন</button></div>
+    </div>
+
+    <div class="single-admit-stage">
+      <div class="admit-mini-card" id="singleAdmitCard">
+        ${renderAdmitCornersHtml()}
+        ${renderWatermarkHtml()}
+        <div class="admit-inner mini-head-row">
+          ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" class="mini-logo">` : ''}
+          <div class="mini-title-box">
+            <div class="mini-inst">${esc(appData.institutionName)}</div>
+            <div class="mini-addr">${esc(appData.institutionAddress)}</div>
+            <div class="mini-cls" id="singleAdmitClassDisp">${esc(a.className || 'সকল শ্রেণী')}</div>
+          </div>
+        </div>
+        <div class="admit-inner mini-exam-meta">
+          <div class="mini-exam" id="singleAdmitExamDisp">${esc(a.examType)}</div>
+        </div>
+        <div class="admit-inner mini-badge-row"><span class="mini-badge">প্রবেশপত্র</span></div>
+        <div class="admit-inner mini-years-line">
+          <span id="singleArDisp">${esc(a.arabicYear)}</span>
+          <span id="singleEnDisp">${esc(a.englishYear)}</span>
+        </div>
+        <div class="admit-inner mini-fields">
+          <div class="mini-field-item"><strong>পরীক্ষার্থীর নাম:</strong><input id="single_name" value="${esc(a.studentName)}" oninput="appData.admit.studentName=this.value;saveData()"></div>
+          <div class="mini-field-item" style="position:relative"><strong>দাখিলা নং:</strong><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="single_dak" value="${esc(a.dakhilaNo)}" oninput="onSingleAdmitDakhilaInput(this)"></div>
+          <div class="mini-field-item"><strong>পিতার নাম:</strong><input id="single_father" value="${esc(a.fatherName)}" oninput="appData.admit.fatherName=this.value;saveData()"></div>
+          <div class="mini-field-item"><strong>রোল নং:</strong><input type="text" inputmode="numeric" class="num-en" id="single_roll" value="${esc(a.rollNo)}" oninput="handleEnDigitsInput(this,v=>{ appData.admit.rollNo=v; saveData(); })"></div>
+          <div class="mini-field-item"><strong>গ্রাম:</strong><input id="single_village" value="${esc(a.village)}" oninput="appData.admit.village=this.value;saveData()"></div>
+          <div class="mini-field-item"><strong>সিট নং:</strong><input type="text" inputmode="numeric" class="num-en" id="single_seat" value="${esc(a.seatNo)}" oninput="handleEnDigitsInput(this,v=>{ appData.admit.seatNo=v; saveData(); })"></div>
+        </div>
+        <div class="admit-inner mini-sigs"><div>মুহতামিম সাহেবের স্বাক্ষর</div><div>নাজেমে তালিমাত সাহেবের স্বাক্ষর</div></div>
+        <div class="admit-inner mini-foot-note">${esc(a.note || 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।')}</div>
+      </div>
+    </div>
+  `;
+}
+
+function onSingleAdmitYearChange(kind, val) {
+  const a = appData.admit;
+  if (!a) return;
+  if (kind === 'en') {
+    a.englishYear = val;
+    a.arabicYear = getArabicYearForEnglish(val);
+  } else {
+    a.arabicYear = val;
+    a.englishYear = getEnglishYearForArabic(val);
+  }
+  const arSel = document.getElementById('singleArSelect');
+  const enSel = document.getElementById('singleEnSelect');
+  const arDisp = document.getElementById('singleArDisp');
+  const enDisp = document.getElementById('singleEnDisp');
+  if (arSel) arSel.value = a.arabicYear;
+  if (enSel) enSel.value = a.englishYear;
+  if (arDisp) arDisp.textContent = a.arabicYear;
+  if (enDisp) enDisp.textContent = a.englishYear;
+  saveData();
+}
+
+function onSingleAdmitDakhilaInput(inputEl) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  appData.admit.dakhilaNo = formatted;
+  if (!formatted.trim()) { clearSingleAdmitFields(); hideAllDakhilaPopups(); return; }
+  const exactSt = findExactStudentByDakhila(formatted);
+  if (exactSt) { applyStudentToSingleAdmit(exactSt); hideAllDakhilaPopups(); return; }
+  saveData(); hideAllDakhilaPopups();
+  const matches = findMatchingStudentsByDakhila(formatted);
+  if (!matches.length) return;
+  const popup = document.createElement('div');
+  popup.className = 'dakhila-suggest-box';
+  matches.slice(0, 6).forEach(st => {
+    const item = document.createElement('div');
+    item.className = 'dakhila-suggest-item';
+    item.textContent = `${st.name || 'নামহীন'} (দাখিলা: ${st.dakhila || '-'} | ${st.className || ''})`;
+    item.onclick = () => { applyStudentToSingleAdmit(st); hideAllDakhilaPopups(); };
+    popup.appendChild(item);
+  });
+  inputEl.parentElement.appendChild(popup);
+}
+
+function ensureBulkFourSlots() {
+  const a = appData.admit;
+  const defaultCls = a.className || 'সকল শ্রেণী';
+  if (!Array.isArray(a.bulkSlots) || a.bulkSlots.length < 4) {
+    a.bulkSlots = Array.from({ length: 4 }, (_, idx) => ({
+      id: 'b_slot_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+      enabled: true, className: defaultCls, dakhila: '', roll: '', name: '', father: '', village: '', seat: ''
+    }));
+    saveData();
+  }
+  return a.bulkSlots;
+}
+
+function renderBulkAdmitPagesHtml(slots, copiesCount) {
+  const a = appData.admit;
+  const activeSlots = slots.filter(s => s.enabled !== false);
+  const baseList = activeSlots.length > 0 ? activeSlots : slots;
+  const repeatTimes = Math.max(1, parseInt(toEnDigits(copiesCount || '1'), 10) || 1);
+  const expanded = [];
+  for (let c = 0; c < repeatTimes; c++) {
+    baseList.forEach(s => expanded.push(s));
+  }
+  if (expanded.length === 0) return '';
+  const pages = [];
+  for (let i = 0; i < expanded.length; i += 4) pages.push(expanded.slice(i, i + 4));
+
+  return pages.map(pageCards => `
+    <div class="admit-a4-page">
+      ${pageCards.map(st => `
+        <div class="admit-mini-card">
+          ${renderAdmitCornersHtml()}
+          ${renderWatermarkHtml()}
+          <div class="admit-inner mini-head-row">
+            ${appData.logoData ? `<img src="${appData.logoData}" alt="লোগো" class="mini-logo">` : ''}
+            <div class="mini-title-box">
+              <div class="mini-inst">${esc(appData.institutionName)}</div>
+              <div class="mini-addr">${esc(appData.institutionAddress)}</div>
+              <div class="mini-cls">${esc(st.className || 'সকল শ্রেণী')}</div>
+            </div>
+          </div>
+          <div class="admit-inner mini-exam-meta">
+            <div class="mini-exam">${esc(a.examType)}</div>
+          </div>
+          <div class="admit-inner mini-badge-row"><span class="mini-badge">প্রবেশপত্র</span></div>
+          <div class="admit-inner mini-years-line">
+            <span>${esc(a.arabicYear)}</span>
+            <span>${esc(a.englishYear)}</span>
+          </div>
+          <div class="admit-inner mini-fields">
+            <div class="mini-field-item"><strong>পরীক্ষার্থীর নাম:</strong> <span>${esc(st.name || '')}</span></div>
+            <div class="mini-field-item"><strong>দাখিলা নং:</strong> <span class="num-en">${esc(st.dakhila || '')}</span></div>
+            <div class="mini-field-item"><strong>পিতার নাম:</strong> <span>${esc(st.father || '')}</span></div>
+            <div class="mini-field-item"><strong>রোল নং:</strong> <span class="num-en">${esc(st.roll || '')}</span></div>
+            <div class="mini-field-item"><strong>গ্রাম:</strong> <span>${esc(st.village || '')}</span></div>
+            <div class="mini-field-item"><strong>সিট নং:</strong> <span class="num-en">${esc(st.seat || '')}</span></div>
+          </div>
+          <div class="admit-inner mini-sigs"><div>মুহতামিম সাহেবের স্বাক্ষর</div><div>নাজেমে তালিমাত সাহেবের স্বাক্ষর</div></div>
+          <div class="admit-inner mini-foot-note">${esc(a.note || 'বিঃদ্রঃ পরীক্ষার দিনগুলোতে প্রবেশপত্র সঙ্গে রাখতে হবে।')}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function refreshBulkAdmitPreviewDom() {
+  const holder = document.getElementById('bulkFourAdmitSheet');
+  if (!holder) return;
+  const slots = ensureBulkFourSlots();
+  const copiesVal = document.getElementById('bulkCopyCount')?.value || '1';
+  holder.innerHTML = renderBulkAdmitPagesHtml(slots, copiesVal);
+}
+
+function openBulkFourAdmit() {
+  setActiveHomeMenuHighlight('admit');
+  showScreen('content');
+  const a = appData.admit;
+  const years = getDynamicYears();
+  const allCls = ['সকল শ্রেণী', ...getAllClasses()];
+  if (!EXAM_TYPES_LIST.includes(a.examType)) a.examType = EXAM_TYPES_LIST[0];
+  const slots = ensureBulkFourSlots();
+  setTopBar(`<button type="button" class="back" onclick="openAdmitModeSelect()">← পদ্ধতি নির্বাচন</button>`, true);
+
+  document.getElementById('viewContainer').innerHTML = `
+    <h2 class="screen-heading-print-hide">একসঙ্গে চারটি করে প্রবেশপত্র</h2>
+    <div class="card no-print">
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px">
+        <div class="q-meta-pair">
+          <label>পরীক্ষা:</label>
+          <select onchange="appData.admit.examType=this.value;saveData();refreshBulkAdmitPreviewDom()">${EXAM_TYPES_LIST.map(ex => `<option value="${esc(ex)}" ${ex === a.examType ? 'selected' : ''}>${esc(ex)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>হিজরী সন:</label>
+          <select onchange="onBulkYearChange('ar',this.value)">${years.arabicList.map(y => `<option value="${esc(y)}" ${y === a.arabicYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>ইংরেজি সন:</label>
+          <select onchange="onBulkYearChange('en',this.value)">${years.englishList.map(y => `<option value="${esc(y)}" ${y === a.englishYear ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select>
+        </div>
+        <div class="q-meta-pair">
+          <label>কপি সংখ্যা:</label>
+          <input type="text" inputmode="numeric" class="num-en" id="bulkCopyCount" value="1" oninput="handleEnDigitsInput(this,v=>refreshBulkAdmitPreviewDom())">
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        ${slots.map((st, idx) => `
+          <div class="student-pick-item" id="bulk_card_${idx}">
+            <div class="student-pick-outer">
+              <div class="student-pick-body">
+                <div class="student-pick-grid">
+                  <div class="sp-row"><label>দাখিলা নং</label><input type="text" inputmode="numeric" class="num-en" data-dakhila-input="1" id="bulk_dak_${idx}" value="${esc(st.dakhila)}" oninput="onBulkSlotDakhilaInput(this,${idx})"></div>
+                  <div class="sp-row"><label>পরীক্ষার্থীর নাম</label><input id="bulk_name_${idx}" value="${esc(st.name)}" oninput="updateBulkSlotField(${idx},'name',this.value)"></div>
+                  <div class="sp-row"><label>পিতার নাম</label><input id="bulk_fat_${idx}" value="${esc(st.father)}" oninput="updateBulkSlotField(${idx},'father',this.value)"></div>
+                  <div class="sp-row"><label>রোল নং</label><input type="text" inputmode="numeric" class="num-en" id="bulk_roll_${idx}" value="${esc(st.roll)}" oninput="handleEnDigitsInput(this,v=>updateBulkSlotField(${idx},'roll',v))"></div>
+                  <div class="sp-row"><label>গ্রাম</label><input id="bulk_vil_${idx}" value="${esc(st.village)}" oninput="updateBulkSlotField(${idx},'village',this.value)"></div>
+                  <div class="sp-row"><label>সিট নং</label><input type="text" inputmode="numeric" class="num-en" id="bulk_seat_${idx}" value="${esc(st.seat || '')}" oninput="handleEnDigitsInput(this,v=>updateBulkSlotField(${idx},'seat',v))"></div>
+                  <div class="sp-row" style="grid-column:1 / -1"><label>শ্রেণী</label><select id="bulk_cls_${idx}" onchange="updateBulkSlotField(${idx},'className',this.value)">${allCls.map(c => `<option value="${esc(c)}" ${c === st.className ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+                </div>
+              </div>
+              <input type="checkbox" class="bulk-check-box" ${st.enabled !== false ? 'checked' : ''} onchange="toggleBulkSlotEnabled(${idx},this.checked)">
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="actions" style="margin-bottom:0">
+        <button type="button" class="action" onclick="addBulkFourSlot()">➕ আরও শিক্ষার্থী যোগ করুন</button>
+        <button type="button" class="action" onclick="saveData();refreshBulkAdmitPreviewDom()">💾 সেভ ও আপডেট</button>
+      </div>
+    </div>
+
+    <div id="bulkFourAdmitSheet" class="multi-admit-pages">
+      ${renderBulkAdmitPagesHtml(slots, '1')}
+    </div>
+  `;
+}
+
+function onBulkYearChange(kind, val) {
+  const a = appData.admit;
+  if (!a) return;
+  if (kind === 'en') {
+    a.englishYear = val;
+    a.arabicYear = getArabicYearForEnglish(val);
+  } else {
+    a.arabicYear = val;
+    a.englishYear = getEnglishYearForArabic(val);
+  }
+  saveData();
+  refreshBulkAdmitPreviewDom();
+}
+
+function applyStudentToBulkSlot(idx, st) {
+  const slots = ensureBulkFourSlots();
+  const target = slots[idx];
+  if (!target) return;
+  target.dakhila = formatEnglishWithDashEvery5(st.dakhila || '');
+  target.roll = formatEnglishDigits(st.roll || '');
+  target.name = st.name || '';
+  target.father = st.father || '';
+  target.village = st.village || '';
+  if (st.className) target.className = st.className;
+  const dEl = document.getElementById(`bulk_dak_${idx}`), rEl = document.getElementById(`bulk_roll_${idx}`), nEl = document.getElementById(`bulk_name_${idx}`), fEl = document.getElementById(`bulk_fat_${idx}`), vEl = document.getElementById(`bulk_vil_${idx}`), cEl = document.getElementById(`bulk_cls_${idx}`);
+  if (dEl) dEl.value = target.dakhila;
+  if (rEl) rEl.value = target.roll;
+  if (nEl) nEl.value = target.name;
+  if (fEl) fEl.value = target.father;
+  if (vEl) vEl.value = target.village;
+  if (cEl && target.className) cEl.value = target.className;
+  saveData();
+  refreshBulkAdmitPreviewDom();
+}
+
+function onBulkSlotDakhilaInput(inputEl, idx) {
+  const formatted = formatEnglishWithDashEvery5(inputEl.value);
+  if (inputEl.value !== formatted) inputEl.value = formatted;
+  const slots = ensureBulkFourSlots();
+  const st = slots[idx];
+  if (!st) return;
+  if (!formatted.trim()) {
+    st.dakhila = ''; st.roll = ''; st.name = ''; st.father = ''; st.village = ''; st.seat = '';
+    ['roll','name','fat','vil','seat'].forEach(f => { const el = document.getElementById(`bulk_${f}_${idx}`); if (el) el.value = ''; });
+    saveData(); refreshBulkAdmitPreviewDom(); hideAllDakhilaPopups(); return;
+  }
+  st.dakhila = formatted;
+  const exactSt = findExactStudentByDakhila(formatted);
+  if (exactSt) { applyStudentToBulkSlot(idx, exactSt); hideAllDakhilaPopups(); return; }
+  saveData(); refreshBulkAdmitPreviewDom(); hideAllDakhilaPopups();
+  const matches = findMatchingStudentsByDakhila(formatted);
+  if (!matches.length) return;
+  const popup = document.createElement('div');
+  popup.className = 'dakhila-suggest-box';
+  matches.slice(0, 6).forEach(mSt => {
+    const item = document.createElement('div');
+    item.className = 'dakhila-suggest-item';
+    item.textContent = `${mSt.name || 'নামহীন'} (দাখিলা: ${mSt.dakhila || '-'} | ${mSt.className || ''})`;
+    item.onclick = () => { applyStudentToBulkSlot(idx, mSt); hideAllDakhilaPopups(); };
+    popup.appendChild(item);
+  });
+  inputEl.parentElement.appendChild(popup);
+}
+
+function updateBulkSlotField(idx, field, val) {
+  const slots = ensureBulkFourSlots();
+  if (!slots[idx]) return;
+  slots[idx][field] = val;
+  saveData();
+  refreshBulkAdmitPreviewDom();
+}
+
+function toggleBulkSlotEnabled(idx, checked) {
+  const slots = ensureBulkFourSlots();
+  if (!slots[idx]) return;
+  slots[idx].enabled = checked;
+  saveData();
+  refreshBulkAdmitPreviewDom();
+}
+
+function addBulkFourSlot() {
+  const slots = ensureBulkFourSlots();
+  const defaultCls = appData.admit.className || 'সকল শ্রেণী';
+  slots.push({
+    id: 'b_slot_' + (slots.length + 1) + '_' + Math.random().toString(36).slice(2, 6),
+    enabled: true, className: defaultCls, dakhila: '', roll: '', name: '', father: '', village: '', seat: ''
+  });
+  saveData();
+  openBulkFourAdmit();
+}
 
 renderHomeFields();
 restoreMediaFromIDBOnStart();

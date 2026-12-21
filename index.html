@@ -962,9 +962,6 @@ function getAllSavedStudentsWithClass() {
   return out;
 }
 
-/* =========================================================
-   DAKHILA UNIQUENESS & AUTO-SUGGESTION HELPERS
-   ========================================================= */
 function findExistingStudentOwnerByDakhila(dakhilaVal, excludeClass, excludeIdx) {
   const targetKey = normalizeDakhilaKey(dakhilaVal);
   if (!targetKey) return null;
